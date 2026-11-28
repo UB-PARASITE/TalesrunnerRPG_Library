@@ -116,8 +116,8 @@ function renderPortraitBrowser(filter=''){
   const runtime=getPortraitTestSpine(folder);portraitTestRuntime=runtime;portraitTestRuntimePaused=false;runtime.setPaused(false);syncPause();runtime.mount(canvas);
   const fill=()=>{if(portraitTestFolder!==folder)return;const names=runtime.getAnimations();if(!names.length){if(runtime.hasFailed()){status.textContent=uiLang==='zh'?'載入失敗，請檢查該角色的 .skel / .atlas 資產。':'로드 실패: .skel / .atlas 리소스를 확인하세요.';return}requestAnimationFrame(fill);return}
    status.textContent=(uiLang==='zh'?'共 ':'총 ')+names.length+(uiLang==='zh'?' 個動畫':'개 애니메이션');
-   if(!list.childElementCount){names.forEach(name=>{const b=document.createElement('button');b.className='tab';b.textContent=name;b.title=name;b.onclick=()=>{runtime.playAnimation(name);portraitTestRuntimePaused=false;syncPause();portraitTestAnimation=name;list.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};list.append(b)});
-    const preferred=names.find(n=>/^idel$/i.test(n))||names.find(n=>/^idle$/i.test(n))||names.find(n=>/^normal$/i.test(n))||names[0];const initial=[...list.querySelectorAll('button')].find(b=>b.textContent===preferred);if(initial)initial.click();
+   if(!list.childElementCount){names.forEach(name=>{const b=document.createElement('button');b.className='tab';b.dataset.animation=name;b.textContent=/^idel$/i.test(name)?'Idle':name;b.title=name;b.onclick=()=>{runtime.playAnimation(name);portraitTestRuntimePaused=false;syncPause();portraitTestAnimation=name;list.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};list.append(b)});
+    const preferred=names.find(n=>/^idle$/i.test(n))||names.find(n=>/^idel$/i.test(n))||names.find(n=>/^normal$/i.test(n))||names[0];const initial=[...list.querySelectorAll('button')].find(b=>b.dataset.animation===preferred);if(initial)initial.click();
    }
   };fill();return;
  }
