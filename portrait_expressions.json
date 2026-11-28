@@ -1,0 +1,5381 @@
+{
+ "_note": "Expression codes OBSERVED in dialog (E steps) and Talk rows per portraitId. This is usage-derived, not the Spine asset's own animation/skin list, so a character may have more expressions than shown. Names come from the global code table (200+ = PortraitEmotion index + 200).",
+ "entries": {
+  "-1": {
+   "name": "",
+   "res": "",
+   "expressions": [
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "0": {
+   "name": "초원",
+   "res": "Chowon",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 86,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 47,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 78,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 79,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 113,
+     "talk": 19
+    }
+   ]
+  },
+  "1": {
+   "name": "헬리아",
+   "res": "Helya",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 113,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 68,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 112,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 116,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 133,
+     "talk": 19
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "2": {
+   "name": "루나",
+   "res": "Luna",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 74,
+     "talk": 8
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 42,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 42,
+     "talk": 12
+    }
+   ]
+  },
+  "3": {
+   "name": "엘린",
+   "res": "Ellin",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 83,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 33,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 73,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 38,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 99,
+     "talk": 22
+    }
+   ]
+  },
+  "4": {
+   "name": "퀸 하트",
+   "res": "QueenHeart",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 61,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 26,
+     "talk": 3
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 39,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 37,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 59,
+     "talk": 20
+    }
+   ]
+  },
+  "5": {
+   "name": "밍밍",
+   "res": "MingMing",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 62,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 35,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 59,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 31,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 79,
+     "talk": 23
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "6": {
+   "name": "앨리스",
+   "res": "Alice",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 30,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 20,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 30,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 60,
+     "talk": 9
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 46,
+     "talk": 4
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 50,
+     "talk": 4
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 45,
+     "talk": 0
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 22,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 61,
+     "talk": 3
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 49,
+     "talk": 2
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 8,
+     "talk": 0
+    }
+   ]
+  },
+  "7": {
+   "name": "빅보",
+   "res": "BigBo",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 45,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 7,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 33,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 22,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 44,
+     "talk": 22
+    }
+   ]
+  },
+  "8": {
+   "name": "라라",
+   "res": "LaLa",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 108,
+     "talk": 4
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 60,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 63,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 115,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 153,
+     "talk": 17
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "9": {
+   "name": "엘림스 스마일",
+   "res": "Elims",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 77,
+     "talk": 6
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 32,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 90,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 9,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 33,
+     "talk": 5
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 10,
+     "talk": 1
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 50,
+     "talk": 3
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 28,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 36,
+     "talk": 3
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 41,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "10": {
+   "name": "제인 도우",
+   "res": "JaneDoeHunter",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 27,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 25,
+     "talk": 7
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 43,
+     "talk": 7
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 21,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 10,
+     "talk": 10
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 8,
+     "talk": 1
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 32,
+     "talk": 4
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 7,
+     "talk": 0
+    }
+   ]
+  },
+  "11": {
+   "name": "피노키오",
+   "res": "Pinocchio",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 23,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 26,
+     "talk": 3
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 29,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 55,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 29,
+     "talk": 10
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 33,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 61,
+     "talk": 4
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 45,
+     "talk": 4
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 41,
+     "talk": 1
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 4,
+     "talk": 1
+    }
+   ]
+  },
+  "12": {
+   "name": "리나",
+   "res": "Lina",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 10,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 47,
+     "talk": 23
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 53,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 15,
+     "talk": 0
+    }
+   ]
+  },
+  "13": {
+   "name": "스칼렛",
+   "res": "Scarlet",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 31,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 23,
+     "talk": 3
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 25,
+     "talk": 13
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 2,
+     "talk": 1
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 12,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 37,
+     "talk": 4
+    }
+   ]
+  },
+  "14": {
+   "name": "그레텔",
+   "res": "Gretel",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 50,
+     "talk": 5
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 69,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 71,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 18,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 42,
+     "talk": 8
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 34,
+     "talk": 2
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 22,
+     "talk": 2
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 14,
+     "talk": 1
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 21,
+     "talk": 5
+    }
+   ]
+  },
+  "15": {
+   "name": "아라모드",
+   "res": "Chocola",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 72,
+     "talk": 3
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 28,
+     "talk": 3
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 80,
+     "talk": 19
+    }
+   ]
+  },
+  "16": {
+   "name": "헨젤",
+   "res": "Hansel",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 59,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 45,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 42,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 28,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 36,
+     "talk": 12
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 33,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 67,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 25,
+     "talk": 6
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 17,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 38,
+     "talk": 0
+    }
+   ]
+  },
+  "17": {
+   "name": "체셔",
+   "res": "CheshireCat",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 43,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 55,
+     "talk": 3
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 70,
+     "talk": 18
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 21,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 35,
+     "talk": 2
+    }
+   ]
+  },
+  "18": {
+   "name": "플레어",
+   "res": "Flare",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 44,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 33,
+     "talk": 9
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 11,
+     "talk": 5
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 38,
+     "talk": 7
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 21,
+     "talk": 1
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 11,
+     "talk": 1
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 14,
+     "talk": 2
+    }
+   ]
+  },
+  "19": {
+   "name": "브라이어 로즈",
+   "res": "BriarRose",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 59,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 150,
+     "talk": 5
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 161,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 98,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 109,
+     "talk": 7
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 83,
+     "talk": 1
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 78,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 39,
+     "talk": 1
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 94,
+     "talk": 3
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 27,
+     "talk": 3
+    }
+   ]
+  },
+  "20": {
+   "name": "멜피",
+   "res": "Malfi",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 35,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 37,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 60,
+     "talk": 7
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 27,
+     "talk": 5
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 56,
+     "talk": 2
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 34,
+     "talk": 5
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 37,
+     "talk": 4
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 65,
+     "talk": 4
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 21,
+     "talk": 0
+    }
+   ]
+  },
+  "21": {
+   "name": "제페토",
+   "res": "Zepeto",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 27,
+     "talk": 2
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 21,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 31,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 41,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 21,
+     "talk": 15
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 37,
+     "talk": 3
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 33,
+     "talk": 1
+    }
+   ]
+  },
+  "22": {
+   "name": "DnD",
+   "res": "DnD",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 66,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 28,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 17,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 71,
+     "talk": 22
+    }
+   ]
+  },
+  "23": {
+   "name": "사샤",
+   "res": "Sasha",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 29,
+     "talk": 4
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 21,
+     "talk": 2
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 33,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 16,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 72,
+     "talk": 14
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 52,
+     "talk": 3
+    }
+   ]
+  },
+  "24": {
+   "name": "드로셀마이어",
+   "res": "Drosselmeyer",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 85,
+     "talk": 2
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 51,
+     "talk": 6
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 72,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 26,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 29,
+     "talk": 9
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 22,
+     "talk": 0
+    }
+   ]
+  },
+  "25": {
+   "name": "세실리아",
+   "res": "Cecilia",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 144,
+     "talk": 2
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 127,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 144,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 119,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 35,
+     "talk": 4
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 224,
+     "talk": 8
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 14,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 52,
+     "talk": 2
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 15,
+     "talk": 0
+    }
+   ]
+  },
+  "26": {
+   "name": "마리",
+   "res": "Marie",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 101,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 125,
+     "talk": 3
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 56,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 86,
+     "talk": 10
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 93,
+     "talk": 5
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 0,
+     "talk": 4
+    }
+   ]
+  },
+  "27": {
+   "name": "디에터",
+   "res": "Dieter",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 37,
+     "talk": 2
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 30,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 52,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 48,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 50,
+     "talk": 15
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 29,
+     "talk": 3
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 26,
+     "talk": 0
+    }
+   ]
+  },
+  "28": {
+   "name": "아이르",
+   "res": "Aire",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 50,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 81,
+     "talk": 2
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 77,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 55,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 21,
+     "talk": 6
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 55,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 20,
+     "talk": 1
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 80,
+     "talk": 0
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 12,
+     "talk": 1
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 95,
+     "talk": 4
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 77,
+     "talk": 7
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 57,
+     "talk": 0
+    }
+   ]
+  },
+  "29": {
+   "name": "플로렌스",
+   "res": "Florence",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 82,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 75,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 58,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 85,
+     "talk": 20
+    }
+   ]
+  },
+  "30": {
+   "name": "베라",
+   "res": "Vera",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 67,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 61,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 51,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 52,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 101,
+     "talk": 23
+    }
+   ]
+  },
+  "31": {
+   "name": "키스멧",
+   "res": "Kismet",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 39,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 17,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 49,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 27,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 69,
+     "talk": 8
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 30,
+     "talk": 2
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 39,
+     "talk": 4
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 86,
+     "talk": 8
+    }
+   ]
+  },
+  "32": {
+   "name": "마녀 세실리아",
+   "res": "WitchCecilia",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 9,
+     "talk": 4
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 15,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 8,
+     "talk": 8
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 9,
+     "talk": 10
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 6,
+     "talk": 1
+    }
+   ]
+  },
+  "33": {
+   "name": "하루",
+   "res": "Haru",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 60,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 35,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 62,
+     "talk": 3
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 40,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 41,
+     "talk": 16
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 18,
+     "talk": 0
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "34": {
+   "name": "카이",
+   "res": "Kai",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 68,
+     "talk": 2
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 64,
+     "talk": 11
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 21,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 22,
+     "talk": 8
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 37,
+     "talk": 1
+    }
+   ]
+  },
+  "35": {
+   "name": "루시안",
+   "res": "Lucian",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 32,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 13,
+     "talk": 3
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 24,
+     "talk": 5
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 18,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 18,
+     "talk": 13
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 18,
+     "talk": 1
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 11,
+     "talk": 1
+    }
+   ]
+  },
+  "36": {
+   "name": "레일라",
+   "res": "Leila",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 44,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 17,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 35,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 17,
+     "talk": 13
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 20,
+     "talk": 8
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "37": {
+   "name": "막시밀리안",
+   "res": "Maximilien",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 61,
+     "talk": 12
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 45,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 22,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 29,
+     "talk": 10
+    }
+   ]
+  },
+  "38": {
+   "name": "올리비에",
+   "res": "Olivier",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 56,
+     "talk": 5
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 46,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 62,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 56,
+     "talk": 15
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 22,
+     "talk": 1
+    }
+   ]
+  },
+  "39": {
+   "name": "오필리아",
+   "res": "Ophelia",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 20,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 29,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 35,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 41,
+     "talk": 13
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 17,
+     "talk": 3
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 43,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 47,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 9,
+     "talk": 0
+    }
+   ]
+  },
+  "40": {
+   "name": "아나스타샤",
+   "res": "Anastasia",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 65,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 31,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 30,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 61,
+     "talk": 13
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 41,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 20,
+     "talk": 6
+    }
+   ]
+  },
+  "41": {
+   "name": "피치 크러시",
+   "res": "PeachCrush",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 35,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 25,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 35,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 34,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 55,
+     "talk": 18
+    }
+   ]
+  },
+  "42": {
+   "name": "자르갈",
+   "res": "Jargal",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 27,
+     "talk": 1
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 53,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 40,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 38,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 37,
+     "talk": 14
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 45,
+     "talk": 3
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 36,
+     "talk": 1
+    }
+   ]
+  },
+  "43": {
+   "name": "닉스",
+   "res": "JaneDoe",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 17,
+     "talk": 3
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 4,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 12,
+     "talk": 16
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 15,
+     "talk": 2
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 17,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 14,
+     "talk": 1
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "44": {
+   "name": "사야",
+   "res": "Saya",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 123,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 37,
+     "talk": 4
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 43,
+     "talk": 4
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 27,
+     "talk": 11
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 9,
+     "talk": 2
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 10,
+     "talk": 1
+    }
+   ]
+  },
+  "45": {
+   "name": "바다",
+   "res": "Bada",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 37,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 44,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 62,
+     "talk": 7
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 29,
+     "talk": 3
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 49,
+     "talk": 12
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 21,
+     "talk": 1
+    }
+   ]
+  },
+  "46": {
+   "name": "릴리스",
+   "res": "Lilith",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 15,
+     "talk": 2
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 29,
+     "talk": 6
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 26,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 13,
+     "talk": 3
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 15,
+     "talk": 1
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 7,
+     "talk": 6
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 9,
+     "talk": 4
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 11,
+     "talk": 1
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 2,
+     "talk": 1
+    }
+   ]
+  },
+  "47": {
+   "name": "아크 포리프",
+   "res": "Arc",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 75,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 2
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 30,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 31,
+     "talk": 18
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 42,
+     "talk": 3
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 5,
+     "talk": 1
+    }
+   ]
+  },
+  "48": {
+   "name": "모니카",
+   "res": "Monica",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 21,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 8,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 38,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 5,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 18,
+     "talk": 11
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 19,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 12,
+     "talk": 4
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 16,
+     "talk": 1
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 15,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 24,
+     "talk": 2
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 4,
+     "talk": 0
+    }
+   ]
+  },
+  "49": {
+   "name": "메이메이",
+   "res": "MeiMei",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 7,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 34,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 13,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 35,
+     "talk": 13
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 31,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 19,
+     "talk": 1
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 9,
+     "talk": 4
+    }
+   ]
+  },
+  "50": {
+   "name": "하랑",
+   "res": "Harang",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 69,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 34,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 28,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 59,
+     "talk": 11
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 21,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 45,
+     "talk": 4
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 25,
+     "talk": 3
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 25,
+     "talk": 2
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 38,
+     "talk": 3
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 9,
+     "talk": 0
+    }
+   ]
+  },
+  "51": {
+   "name": "클로드",
+   "res": "Clode",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 25,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 7,
+     "talk": 8
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 18,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 10,
+     "talk": 2
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 12,
+     "talk": 1
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 23,
+     "talk": 1
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 18,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 16,
+     "talk": 1
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 16,
+     "talk": 6
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 4,
+     "talk": 4
+    },
+    {
+     "code": 221,
+     "name": "Special3",
+     "dialog": 3,
+     "talk": 1
+    }
+   ]
+  },
+  "52": {
+   "name": "러프",
+   "res": "Rough",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 18,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 12,
+     "talk": 8
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 32,
+     "talk": 7
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 11,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 31,
+     "talk": 1
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 19,
+     "talk": 11
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 11,
+     "talk": 0
+    }
+   ]
+  },
+  "53": {
+   "name": "카인",
+   "res": "Cain",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 13,
+     "talk": 10
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 23,
+     "talk": 1
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 18,
+     "talk": 5
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 8,
+     "talk": 4
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 4,
+     "talk": 1
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 18,
+     "talk": 2
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 10,
+     "talk": 2
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "54": {
+   "name": "미호",
+   "res": "Miho",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 30,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 32,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 19,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 20,
+     "talk": 12
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 17,
+     "talk": 1
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 20,
+     "talk": 0
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 28,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 46,
+     "talk": 7
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 9,
+     "talk": 1
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 11,
+     "talk": 0
+    }
+   ]
+  },
+  "55": {
+   "name": "라리사",
+   "res": "Larissa",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 32,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 38,
+     "talk": 6
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 11,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 8,
+     "talk": 9
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 21,
+     "talk": 5
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 14,
+     "talk": 3
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 6,
+     "talk": 1
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 2,
+     "talk": 2
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "56": {
+   "name": "아멜리",
+   "res": "Ameli",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 32,
+     "talk": 8
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 13,
+     "talk": 2
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 18,
+     "talk": 1
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 0,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 38,
+     "talk": 9
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 23,
+     "talk": 1
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 24,
+     "talk": 3
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "57": {
+   "name": "연오",
+   "res": "Yeono",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 36,
+     "talk": 4
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 21,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 22,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 38,
+     "talk": 4
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 21,
+     "talk": 1
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 19,
+     "talk": 5
+    },
+    {
+     "code": 208,
+     "name": "Normal2",
+     "dialog": 62,
+     "talk": 2
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 30,
+     "talk": 1
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 44,
+     "talk": 7
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 29,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 10,
+     "talk": 4
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 7,
+     "talk": 0
+    }
+   ]
+  },
+  "58": {
+   "name": "미하일",
+   "res": "Mikhail",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 20,
+     "talk": 7
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 15,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 15,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 19,
+     "talk": 6
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 32,
+     "talk": 8
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 10,
+     "talk": 2
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 10,
+     "talk": 2
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 5,
+     "talk": 1
+    }
+   ]
+  },
+  "59": {
+   "name": "시호",
+   "res": "Siho",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 31,
+     "talk": 9
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 22,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 53,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 11,
+     "talk": 4
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 27,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 29,
+     "talk": 6
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 40,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 27,
+     "talk": 3
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 24,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 6,
+     "talk": 0
+    }
+   ]
+  },
+  "60": {
+   "name": "살라딘",
+   "res": "Saladin",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 30,
+     "talk": 10
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 11,
+     "talk": 3
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 21,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 7,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 16,
+     "talk": 5
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 16,
+     "talk": 2
+    }
+   ]
+  },
+  "61": {
+   "name": "셰라자드",
+   "res": "Sherazard",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 16,
+     "talk": 7
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 12,
+     "talk": 5
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 3
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 8,
+     "talk": 8
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 12,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 2,
+     "talk": 3
+    }
+   ]
+  },
+  "62": {
+   "name": "크리스티앙",
+   "res": "Chrystian",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 12,
+     "talk": 8
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 8,
+     "talk": 1
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 4,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 10,
+     "talk": 5
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 6,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 3,
+     "talk": 3
+    }
+   ]
+  },
+  "63": {
+   "name": "죠안",
+   "res": "Joan",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 7,
+     "talk": 7
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 11,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 4,
+     "talk": 4
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 4,
+     "talk": 6
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 7,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 0,
+     "talk": 2
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 1,
+     "talk": 2
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 6,
+     "talk": 3
+    }
+   ]
+  },
+  "64": {
+   "name": "악마 카인",
+   "res": "CainDevil",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 10,
+     "talk": 4
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 5,
+     "talk": 2
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 26,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 8,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 8,
+     "talk": 3
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 24,
+     "talk": 1
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 19,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 0,
+     "talk": 1
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 7,
+     "talk": 2
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 21,
+     "talk": 4
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 10,
+     "talk": 3
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 9,
+     "talk": 3
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 13,
+     "talk": 2
+    }
+   ]
+  },
+  "65": {
+   "name": "소피",
+   "res": "Sophie",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 104,
+     "talk": 7
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 26,
+     "talk": 2
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 21,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 31,
+     "talk": 5
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 23,
+     "talk": 2
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 59,
+     "talk": 2
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 36,
+     "talk": 3
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 2,
+     "talk": 1
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 34,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 27,
+     "talk": 3
+    }
+   ]
+  },
+  "66": {
+   "name": "타브리스",
+   "res": "Tabris",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 21,
+     "talk": 5
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 18,
+     "talk": 5
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 4,
+     "talk": 4
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 12,
+     "talk": 5
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 14,
+     "talk": 6
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 3,
+     "talk": 1
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 2,
+     "talk": 2
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 3,
+     "talk": 1
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 2,
+     "talk": 2
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 221,
+     "name": "Special3",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "67": {
+   "name": "티나",
+   "res": "Tina",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 24,
+     "talk": 4
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 21,
+     "talk": 1
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 11,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 6,
+     "talk": 1
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 14,
+     "talk": 1
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 21,
+     "talk": 2
+    },
+    {
+     "code": 211,
+     "name": "Smiling3",
+     "dialog": 2,
+     "talk": 1
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 6,
+     "talk": 1
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 2,
+     "talk": 2
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 11,
+     "talk": 1
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 13,
+     "talk": 1
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 2,
+     "talk": 2
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "1327": {
+   "name": "이든",
+   "res": "Eden",
+   "expressions": [
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 208,
+     "name": "Normal2",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "2000": {
+   "name": "작가",
+   "res": "%WriterGender",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 1374,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 211,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 807,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 1057,
+     "talk": 1
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 478,
+     "talk": 6
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 234,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 1481,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 253,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 1320,
+     "talk": 1
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 823,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3002": {
+   "name": "에프라트",
+   "res": "Efrat_Mask",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 20,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "3003": {
+   "name": "트럼프 병사",
+   "res": "TrumpSoldier",
+   "expressions": [
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3009": {
+   "name": "에프라트",
+   "res": "EfratCat",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 105,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 77,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 33,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 48,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 92,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 119,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 146,
+     "talk": 0
+    }
+   ]
+  },
+  "3010": {
+   "name": "스페이드",
+   "res": "QueenSpade",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "3023": {
+   "name": "피노키오?",
+   "res": "Pinocchio",
+   "expressions": [
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3032": {
+   "name": "검은 양 1",
+   "res": "BlackSheep",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "3033": {
+   "name": "검은 양 2",
+   "res": "BlackSheep",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3034": {
+   "name": "검은 양 3",
+   "res": "BlackSheep",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3036": {
+   "name": "왕",
+   "res": "NpcKing1",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "3039": {
+   "name": "라펠",
+   "res": "NpcRapel",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 35,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 24,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 23,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 48,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 13,
+     "talk": 0
+    }
+   ]
+  },
+  "3045": {
+   "name": "사샤의 할머니",
+   "res": "SashaGrandma",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 25,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 7,
+     "talk": 0
+    }
+   ]
+  },
+  "3046": {
+   "name": "검은 병사",
+   "res": "Drosselmeyer",
+   "expressions": [
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3047": {
+   "name": "생쥐 대왕",
+   "res": "Dieter",
+   "expressions": [
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3048": {
+   "name": "소녀",
+   "res": "Marie",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "3059": {
+   "name": "에프라트",
+   "res": "Efrat",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "3060": {
+   "name": "남자",
+   "res": "NpcEdward",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3061": {
+   "name": "인어?",
+   "res": "Aire",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 214,
+     "name": "Shy",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "3065": {
+   "name": "도너찌",
+   "res": "DonutziBerry",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3067": {
+   "name": "왕자",
+   "res": "NpcEdward",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3068": {
+   "name": "에드워드",
+   "res": "NpcEdward",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 19,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 28,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 12,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "3069": {
+   "name": "레이나",
+   "res": "NpcReina",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 10,
+     "talk": 0
+    }
+   ]
+  },
+  "3083": {
+   "name": "소녀",
+   "res": "Florence",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 4,
+     "talk": 0
+    }
+   ]
+  },
+  "3118": {
+   "name": "닥터헬",
+   "res": "DrHell",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 215,
+     "name": "Upset",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "3134": {
+   "name": "쥬쥬",
+   "res": "VeraJuJu",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 2,
+     "talk": 0
+    }
+   ]
+  },
+  "3136": {
+   "name": "왕눈이",
+   "res": "VeraWangnoon",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 3,
+     "talk": 0
+    }
+   ]
+  },
+  "3167": {
+   "name": "호선",
+   "res": "Hoseon",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 14,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 212,
+     "name": "Laugh",
+     "dialog": 13,
+     "talk": 0
+    },
+    {
+     "code": 213,
+     "name": "Embarrassed",
+     "dialog": 16,
+     "talk": 0
+    },
+    {
+     "code": 216,
+     "name": "Shocked",
+     "dialog": 10,
+     "talk": 0
+    }
+   ]
+  },
+  "3168": {
+   "name": "운디네 1",
+   "res": "Undine",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3169": {
+   "name": "운디네 2",
+   "res": "Undine",
+   "expressions": [
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3172": {
+   "name": "천년호",
+   "res": "CheonNyeonHo",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 4,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 15,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 9,
+     "talk": 0
+    },
+    {
+     "code": 206,
+     "name": "Crying2",
+     "dialog": 8,
+     "talk": 0
+    },
+    {
+     "code": 207,
+     "name": "Smiling2",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 7,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 17,
+     "talk": 0
+    },
+    {
+     "code": 219,
+     "name": "Special",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 220,
+     "name": "Special2",
+     "dialog": 11,
+     "talk": 0
+    },
+    {
+     "code": 221,
+     "name": "Special3",
+     "dialog": 9,
+     "talk": 0
+    }
+   ]
+  },
+  "3180": {
+   "name": "얀 지슈카",
+   "res": "YanZisuka",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 10,
+     "talk": 0
+    },
+    {
+     "code": 202,
+     "name": "Blank",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 205,
+     "name": "Angry2",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 210,
+     "name": "Mad",
+     "dialog": 3,
+     "talk": 0
+    },
+    {
+     "code": 218,
+     "name": "Damaged",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  },
+  "3182": {
+   "name": "철가면",
+   "res": "IronMask",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 20,
+     "talk": 0
+    }
+   ]
+  },
+  "3187": {
+   "name": "철가면",
+   "res": "IronMask2",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 6,
+     "talk": 0
+    },
+    {
+     "code": 201,
+     "name": "Angry",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 203,
+     "name": "Crying",
+     "dialog": 1,
+     "talk": 0
+    },
+    {
+     "code": 204,
+     "name": "Smiling",
+     "dialog": 5,
+     "talk": 0
+    },
+    {
+     "code": 209,
+     "name": "Surprised",
+     "dialog": 2,
+     "talk": 0
+    },
+    {
+     "code": 217,
+     "name": "Closed",
+     "dialog": 4,
+     "talk": 0
+    }
+   ]
+  },
+  "3196": {
+   "name": "신부?",
+   "res": "Tabris",
+   "expressions": [
+    {
+     "code": 200,
+     "name": "Normal",
+     "dialog": 1,
+     "talk": 0
+    }
+   ]
+  }
+ }
+}
