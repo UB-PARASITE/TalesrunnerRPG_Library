@@ -191,27 +191,6 @@ function createSpinePortrait(name,folder,testMode=false){
  }
  function poll(){if(!assetManager.isLoadingComplete()){if(assetManager.hasErrors()){failed=true;loading=false;console.error(name+' Spine assets failed:',assetManager.getErrors());return}setTimeout(poll,80);return}
   try{const atlas=assetManager.require(name+'.atlas'),loader=new spine.SkeletonBinary(new spine.AtlasAttachmentLoader(atlas));loader.scale=1;const data=loader.readSkeletonData(assetManager.require(name+'.skel'));skeleton=new spine.Skeleton(data);bounds=(()=>{skeleton.setToSetupPose();skeleton.updateWorldTransform();const offset=new spine.Vector2(),size=new spine.Vector2();skeleton.getBounds(offset,size,[]);return{offset,size}})();const sd=new spine.AnimationStateData(data);state=new spine.AnimationState(sd);faceSlots=[];const skin=skeleton.data.defaultSkin;if(skin)skeleton.slots.forEach(slot=>{const current=slot.getAttachment(),attachments=[];skin.getAttachmentsForSlot(slot.data.index,attachments);const names=attachments.map(a=>a.name);const facialName=/^(?:angry|angry2|blank|closed|crying|crying2|shy|shy-surprised|smiling|smiling2|surprised)(?:\s|_|$)|^(?:mouth|eyebrows?|eyeline|eyelashes|pupil|white(?:_|$)|eye(?:'s|_|\s|$)|iris|eyelid|under[_\s-]*eyeline|lower[_\s-]*eyeline)/i;const facial=facialName.test(slot.data.name)||names.some(n=>facialName.test(n));const isIris=/^(?:pupil|iris|white|eyeball)(?:_|$)|^eye'?s_light(?:_|$)/i.test(slot.data.name)||names.some(n=>/^(?:pupil|iris|white|eyeball)(?:_|$)|^eye'?s_light(?:_|$)/i.test(n));const isEyeLine=/(?:eye[\s_-]*line|eyeline)/i.test(slot.data.name)||names.some(n=>/(?:eye[\s_-]*line|eyeline)/i.test(n));const lowerEyeLinePattern=/(?:under|lower|bottom|down)[\s_-]*(?:eye[\s_-]*line|eyeline)|(?:eye[\s_-]*line|eyeline).*(?:[_\s-](?:D|DOWN|LOWER|BOTTOM))$/i;const isLowerEyeLine=lowerEyeLinePattern.test(slot.data.name)||names.some(n=>lowerEyeLinePattern.test(n));const isLash=/^eyelashes/i.test(slot.data.name)||names.some(n=>/^eyelashes/i.test(n));if(facial)faceSlots.push({slot:slot.data.name,base:current?.name||null,names,isIris,isEyeLine,isLowerEyeLine,isLash,renderTarget:current?.name||null})});
-   // Preserve all eye-related slot timelines: some characters implement blinking
-   // by swapping eye/eyelid attachments rather than animating bones.
-   // Only suppress non-eye facial expression slots (mouth/brow/emotion attachments),
-   // which remain controlled by applyExpression().
-   const eyeSlotPattern=/(?:eye|eyelid|eyelash|pupil|iris|eyeline|eyeline)/i;
-   const expressionSlotPattern=/(?:mouth|brow|eyebrow|angry|crying|shy|smiling|surprised)/i;
-   const expressionSlotIndexes=new Set();
-   skeleton.data.slots.forEach((slot,index)=>{
-    const names=[slot.name];
-    const attachments=[];
-    if(skin)skin.getAttachmentsForSlot(index,attachments);
-    attachments.forEach(attachment=>names.push(attachment.name));
-    const isEyeSlot=names.some(value=>eyeSlotPattern.test(value));
-    const isExpressionSlot=names.some(value=>expressionSlotPattern.test(value));
-    if(!isEyeSlot&&isExpressionSlot)expressionSlotIndexes.add(index);
-   });
-   if(!testMode)for(const animation of data.animations){
-    animation.timelines=animation.timelines.filter(timeline=>
-     !(Number.isInteger(timeline.slotIndex)&&expressionSlotIndexes.has(timeline.slotIndex))
-    );
-   }
    const names=data.animations.map(a=>a.name);const initial=names.includes('Idle')?'Idle':names.includes('Normal')?'Normal':names[0];if(initial){state.setAnimation(0,initial,true);activeExpressionAnimation=initial}ready=true;loading=false;if(!testMode)applyExpression(expression,expressionPortraitId);last=performance.now()/1000;render()}catch(e){failed=true;loading=false;console.error(name+' Spine parse failed:',e)}
  }
  function render(){if(!ready||!mounted)return;if(!canvas?.isConnected){frame=requestAnimationFrame(render);return}const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),pixelRatio=Math.min(devicePixelRatio*DISPLAY_SCALE,2);if(canvas.width!==Math.round(w*pixelRatio)||canvas.height!==Math.round(h*pixelRatio)){canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio)}const gl=ctx.gl;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const now=performance.now()/1000,delta=Math.min(.05,Math.max(0,now-last));last=now;state.update(delta);state.apply(skeleton);skeleton.updateWorldTransform();const cx=bounds.offset.x+bounds.size.x/2,visibleH=Math.max(1,h-(testMode?0:150)),referenceW=Math.min(window.innerWidth*1.12,800);if(!fixedScale)fixedScale=Math.min((referenceW/1.6)/Math.max(bounds.size.x,1),visibleH/Math.max(bounds.size.y,1))*(name==='Chocola'?.95:1.35);const scale=fixedScale,viewW=w/scale,viewH=h/scale,cy=bounds.offset.y+bounds.size.y/2;const mvp=new spine.Matrix4();mvp.ortho2d(cx-viewW/2,cy-viewH/2,viewW,viewH);shader.bind();shader.setUniformi(spine.Shader.SAMPLER,0);shader.setUniform4x4f(spine.Shader.MVP_MATRIX,mvp.values);batcher.begin(shader);skeletonRenderer.premultipliedAlpha=true;skeletonRenderer.draw(batcher,skeleton);batcher.end();shader.unbind();frame=requestAnimationFrame(render)}
@@ -219,37 +198,11 @@ function createSpinePortrait(name,folder,testMode=false){
  function setExpression(id,portraitId=null){expression=Number(id);expressionPortraitId=portraitId==null?null:String(portraitId);if(ready){applyExpression(expression,expressionPortraitId);drawOnce()}}
  function expressionInfo(id,portraitId){const entries=PORTRAIT_EXPRESSION_DATA?.entries||{};const local=portraitId==null?null:entries[String(portraitId)]?.expressions?.find(item=>Number(item.code)===Number(id));if(local?.name)return local;for(const entry of Object.values(entries)){const found=(entry.expressions||[]).find(item=>Number(item.code)===Number(id));if(found?.name)return found}return null}
  function applyExpression(id,portraitId=null){
-  const info=expressionInfo(id,portraitId),expressionName=info?.name||'',legacyMap={200:'blank',201:'angry',202:'blank',203:'crying',204:'smiling',205:'angry2',206:'crying2',207:'smiling2',208:'blank',209:'surprised',210:'angry2'},key=expressionName?expressionName.toLowerCase():legacyMap[id]||'blank',isWriter=name==='WriterMale'||name==='WriterFemale',attachmentKey=isWriter&&key==='smiling2'?'laugh':key,aliasMap={smiling:['smiling','smile'],smiling2:['smiling2','smile2'],laugh:['laugh','laughter'],crying:['crying','sadness'],normal:['normal','nomal'],surprised:['surprised','suprised']},aliases=aliasMap[attachmentKey]||[attachmentKey],closedEye=expressionName.toLowerCase()==='closed';expressionClosed=closedEye;
-  const animationNames=skeleton.data.animations.map(a=>a.name),requested=expressionName?animationNames.find(a=>a.toLowerCase()===expressionName.toLowerCase()):null,idle=animationNames.find(a=>a.toLowerCase()==='idle'),nextAnimation=requested||idle||null;
-  if(nextAnimation&&activeExpressionAnimation!==nextAnimation){state.setAnimation(0,nextAnimation,true);activeExpressionAnimation=nextAnimation}
-
-  const parts=n=>n.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),direction=()=>closedEye?'D':'U';
-  const choose=items=>{const suffix='_'+direction();return items.find(n=>n.toUpperCase().endsWith(suffix))||items.find(n=>! /_[DU]$/i.test(n))||items[0]||null};
-  for(const f of faceSlots){
-    let target=null;
-    if(closedEye&&(f.isIris||f.isLowerEyeLine))target=null;
-    else if(isWriter){
-      const candidates=f.names.filter(n=>aliases.some(alias=>parts(n).includes(alias)||n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(alias.replace(/[^a-z0-9]/g,''))));
-      if(closedEye&&f.isEyeLine)target=f.names.find(n=>/(?:close|closed)/i.test(n))||null;
-      else if(candidates.length)target=choose(candidates);
-      else if((f.isEyeLine||f.isLash)&&!closedEye){const directional=f.names.filter(n=>n.toUpperCase().endsWith('_'+direction()));if(directional.length)target=choose(directional)}
-    }else{
-      if(closedEye&&(f.isEyeLine||f.isIris||f.isLowerEyeLine))target=f.isEyeLine?f.names.find(n=>/(?:close|closed)/i.test(n))||null:null;
-      else{
-        const norm=n=>n.toLowerCase().replace(/[^a-z0-9]/g,'');
-        if(key==='blank'&&f.names.includes('blank'))target='blank';
-        else{const candidates=f.names.filter(n=>aliases.some(alias=>norm(n).includes(norm(alias))));if(candidates.length)target=candidates[0];else if(key==='angry2'){target=f.names.find(n=>/angry2/i.test(n))||f.names.find(n=>/angry/i.test(n))}else if(key==='crying'){target=f.names.find(n=>/crying2?/i.test(n))||f.names.find(n=>/sadness/i.test(n))}}
-      }
-    }
-    const eyeRelated=f.isIris||f.isEyeLine||f.isLowerEyeLine||f.isLash;
-    if(eyeRelated)f.renderTarget=closedEye?(f.isIris||f.isLowerEyeLine?null:target||null):(target||f.base);
-    try{
-      if(closedEye&&(f.isIris||f.isLowerEyeLine))skeleton.setAttachment(f.slot,null);
-      else if(target)skeleton.setAttachment(f.slot,target);
-      else if(closedEye&&f.isEyeLine)skeleton.setAttachment(f.slot,null);
-      else if(f.base)skeleton.setAttachment(f.slot,f.base);
-    }catch(e){}
-  }
+  const info=expressionInfo(id,portraitId),expressionName=info?.name||'';
+  if(!expressionName)return;
+  const animation=skeleton.data.animations.find(a=>a.name.toLowerCase()===expressionName.toLowerCase());
+  if(!animation)return;
+  if(activeExpressionAnimation!==animation.name){state.setAnimation(0,animation.name,true);activeExpressionAnimation=animation.name}
  }
  return{mount,unmount:()=>{mounted=false;if(frame)cancelAnimationFrame(frame);frame=0},setExpression,getAnimations:()=>ready?skeleton.data.animations.map(a=>a.name):[],hasFailed:()=>failed,playAnimation:animation=>{if(!ready)return false;state.clearTracks();skeleton.setToSetupPose();if(animation)state.setAnimation(0,animation,true);last=performance.now()/1000;return true}};
 }
