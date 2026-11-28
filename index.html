@@ -41,8 +41,8 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #st{position:relative;flex:1;overflow:hidden;transition:background .6s}
 #bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center}#bg .bg-blur{position:absolute;inset:-28px;display:flex;filter:blur(24px);opacity:.9;transform:scale(1.04)}#bg .bg-blur img{width:50%;height:100%;flex:1 1 50%;object-fit:cover}#bg>img{position:relative;z-index:1;top:auto;left:auto;right:auto;display:block;flex:none;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain}#bgn{position:absolute;left:10px;top:8px;font-size:11px;opacity:.45;z-index:1}
 #chars{position:absolute;inset:0 0 clamp(159px,calc(75px + 12.6vw),186px) 0}
-.ch{position:absolute;bottom:0;transform:translateX(-50%) scale(.5);transform-origin:center bottom;width:min(30vw,170px);text-align:center;transition:left .4s,opacity .3s,filter .3s;opacity:.55;filter:brightness(.6)}
-.ch.sp{opacity:1;filter:none}
+.ch{position:absolute;bottom:0;transform:translateX(-50%) scale(.5);transform-origin:center bottom;width:min(30vw,170px);text-align:center;transition:left .4s,transform .18s ease,opacity .3s,filter .3s;opacity:.55;filter:brightness(.6)}
+.ch.sp{transform:translateX(-50%) scale(.525);opacity:1;filter:none}
 .ch.spine-ch{width:min(168vw,1200px);height:calc(120% + 1440px);bottom:-1100px;filter:none;opacity:1;pointer-events:none;transform-origin:center center;transition:transform .18s ease}
 .ch.spine-ch.speaking{transform:translateX(-50%) scale(1.045)}
 .ch.spine-ch .spine-stage{position:absolute;inset:0;width:100%;height:100%;display:block}
