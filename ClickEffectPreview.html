@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Click Effect Preview</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#10131c;color:#e9edf7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,1000px)}h1{font-size:22px;margin:0 0 6px}p{color:#aeb8ca;margin:0 0 18px;font-size:14px}
+#stage{height:min(66vh,560px);min-height:360px;position:relative;overflow:hidden;border:1px solid #394256;border-radius:14px;background:radial-gradient(ellipse at center,#283149 0%,#171d2b 55%,#101521 100%);cursor:crosshair;touch-action:manipulation}
+#gl{width:100%;height:100%;display:block}
+.hint{position:absolute;inset:auto 0 18px;text-align:center;color:#aab6ce;font-size:13px;pointer-events:none;text-shadow:0 1px 4px #000}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid #53617a;background:#27334a;color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
+button:hover{background:#34435e}
+label{font-size:13px;color:#b9c4d8;display:flex;align-items:center;gap:8px}
+input{accent-color:#d9b75e}
+.status{font-size:12px;color:#8e9bb2;margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Click Effect Preview</h1>
+<p>使用 ClickEffect 原始貼圖與音效；不載入 Distortion Shader，也不使用 Unity ParticleSystem。</p>
+<div id="stage" aria-label="點擊此區域測試點擊特效">
+<canvas id="gl"></canvas>
+<div class="hint">在此區域點擊或觸控，測試點擊特效</div>
+</div>
+<div class="controls">
+<button id="replay">播放中央特效</button>
+<label><input id="sound" type="checkbox" checked> 音效</label>
+<label>效果倍率 <input id="scale" type="range" min=".6" max="1.8" step=".1" value="1"></label>
+<span class="status" id="status">WebGL 初始化中…</span>
+</div>
+</main>
+<script>
+(()=>{
+const ROOT="https://raw.githubusercontent.com/UB-PARASITE/TalesrunnerRPG_Library/main/ClickEffect/";
+const canvas=document.getElementById("gl"),stage=document.getElementById("stage"),status=document.getElementById("status");
+const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});
+if(!gl){status.textContent="此瀏覽器不支援 WebGL";return;}
+const vs=`
+attribute vec2 aPos; attribute vec2 aUv; varying vec2 vUv;
+void main(){gl_Position=vec4(aPos,0.0,1.0);vUv=aUv;}`;
+const fs=`
+precision mediump float; varying vec2 vUv;
+uniform sampler2D uTex; uniform vec4 uTint; uniform float uAlpha;
+uniform float uCoreBlur; uniform float uOutsideBlur; uniform vec2 uFlow;
+void main(){
+ vec2 uv=fract(vUv+uFlow);
+ vec4 tex=texture2D(uTex,uv);
+ float a=tex.a;
+ float edge=clamp(0.72+uOutsideBlur*0.18-uCoreBlur*0.10,0.45,0.95);
+ a=pow(max(a,0.0),mix(1.0,1.65,1.0-uCoreBlur));
+ a=smoothstep(0.015,edge,a);
+ gl_FragColor=vec4(tex.rgb*uTint.rgb,uTint.a*a*uAlpha);
+}`;
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS)){status.textContent="Shader 連結失敗";return;}
+gl.useProgram(program);
+const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+const aPos=gl.getAttribLocation(program,"aPos"),aUv=gl.getAttribLocation(program,"aUv");
+gl.enableVertexAttribArray(aPos);gl.enableVertexAttribArray(aUv);
+gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,16,0);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,16,8);
+const uTex=gl.getUniformLocation(program,"uTex"),uTint=gl.getUniformLocation(program,"uTint"),uAlpha=gl.getUniformLocation(program,"uAlpha");
+const uCore=gl.getUniformLocation(program,"uCoreBlur"),uOutside=gl.getUniformLocation(program,"uOutsideBlur"),uFlow=gl.getUniformLocation(program,"uFlow");
+gl.uniform1i(uTex,0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+const textures={};
+function loadTexture(name,file){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);textures[name]={tex,w:img.naturalWidth,h:img.naturalHeight};resolve();};img.onerror=reject;img.src=ROOT+file;});}
+const audio=new Audio(ROOT+"Click.wav");audio.preload="auto";
+const events=[];let last=0;
+function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=stage.clientWidth,h=stage.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);gl.viewport(0,0,canvas.width,canvas.height);}
+new ResizeObserver(resize).observe(stage);resize();
+function spawn(x,y){const t=performance.now(),mult=Number(document.getElementById("scale").value);events.push({kind:"pulse",x,y,t,d:560,s:mult});for(let i=0;i<7;i++){const a=(Math.PI*2*i/7)+Math.random()*.32,speed=55+Math.random()*65;events.push({kind:"star",x,y,t,d:680+Math.random()*180,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,rot:Math.random()*6.28,size:(22+Math.random()*16)*mult});}events.push({kind:"flash",x,y,t,d:440,s:mult});if(document.getElementById("sound").checked){try{audio.currentTime=0;audio.play().catch(()=>{});}catch(e){}}}
+function drawSprite(name,cx,cy,w,h,rotation,alpha,core,outside,flowX=0){
+ const item=textures[name];if(!item)return;
+ const c=Math.cos(rotation),s=Math.sin(rotation),pts=[[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2]];
+ const verts=[];for(const [px,py] of pts){const x=c*px-s*py+cx,y=s*px+c*py+cy;verts.push(x/canvas.width*2-1,1-y/canvas.height*2,px/w+0.5,0.5-py/h);}
+ const data=[...verts.slice(0,4),...verts.slice(8,12),...verts.slice(4,8),...verts.slice(4,8),...verts.slice(8,12),...verts.slice(12,16)];
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STREAM_DRAW);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,item.tex);
+ gl.uniform4f(uTint,1,1,1,1);gl.uniform1f(uAlpha,alpha);gl.uniform1f(uCore,core);gl.uniform1f(uOutside,outside);gl.uniform2f(uFlow,flowX,0);
+ gl.drawArrays(gl.TRIANGLES,0,6);
+}
+function frame(now){const w=canvas.width,h=canvas.height;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ const live=[];for(const e of events){const p=(now-e.t)/e.d;if(p<0||p>=1)continue;live.push(e);const x=e.x,y=e.y;
+ if(e.kind==="pulse"){const q=p;const size=(24+q*112)*e.s;drawSprite("Pulse01",x,y,size*1.4,size*1.4,0,(1-q)*.9,.7,1);}
+ if(e.kind==="star"){const q=p,px=x+e.vx*q*.42,py=y+e.vy*q*.42;drawSprite("CuteStarGoldTile",px,py,e.size*(1-q*.45),e.size*(1-q*.45),e.rot+q*2.4,Math.sin(Math.PI*q)*.95,.7,1);}
+ if(e.kind==="flash"){const q=p;drawSprite("RectangleStar",x,y,(18+q*95)*e.s,Math.max(8,(12+q*16)*e.s),q*1.1,(1-q)*.85,0,1,q*.18);}
+ }events.splice(0,events.length,...live);requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+stage.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect();spawn((e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height);});
+document.getElementById("replay").addEventListener("click",()=>spawn(canvas.width/2,canvas.height/2));
+Promise.all([loadTexture("Pulse01","Pulse01.png"),loadTexture("CuteStarGoldTile","CuteStarGoldTile.png"),loadTexture("RectangleStar","RectangleStar.png")]).then(()=>status.textContent="三張貼圖已載入 · WebGL").catch(()=>status.textContent="貼圖載入失敗，請檢查網路或 GitHub Raw 存取");
+})();
+</script>
+</body>
+</html>
