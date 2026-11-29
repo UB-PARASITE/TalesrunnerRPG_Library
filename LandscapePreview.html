@@ -27,7 +27,7 @@ button.active{background:#7658c9;border-color:#9c82ec}
 </style>
 </head>
 <body>
-<header><h1>Landscape 渲染原型</h1><p>將 LobbyLandscape0–6 貼圖包覆成環形背景；沿 Y 軸旋轉循環，不載入 ParticleSystem。</p></header>
+<header><h1>Landscape 渲染原型</h1><p>使用 UI/LobbyLandscape_ring.png 作為單張環景貼圖，包覆圓柱內壁並沿 Y 軸旋轉；不載入 ParticleSystem。</p></header>
 <main>
 <section id="viewport"><canvas id="scene"></canvas><div id="status">正在載入環形背景貼圖…</div></section>
 <aside>
@@ -36,7 +36,7 @@ button.active{background:#7658c9;border-color:#9c82ec}
 <label>Horizon（垂直位置）<span class="output" id="horizonValue">0.5</span></label><input id="horizon" type="range" min="-2" max="2" step=".05" value=".5">
 <label>Speed（旋轉速度）<span class="output" id="speedValue">0.5</span></label><input id="speed" type="range" min="0" max="1.5" step=".05" value=".5">
 <div class="actions"><button id="pause" class="active">暫停旋轉</button><button id="reset">重設視角</button></div>
-<p class="note">目前以 7 個弧形網格片段組成完整圓柱內壁，每張 LobbyLandscape 貼圖依序覆蓋一段圓弧；旋轉整個圓柱即可讓背景沿環形連續循環。Radius、Horizon、Speed 初始值取自 Landscape.json。這是網頁端的環形重建，尚未確認 Unity 原始腳本是否採用相同幾何與旋轉方式。</p>
+<p class="note">目前以單張 LobbyLandscape_ring 貼圖覆蓋完整 360 度圓柱內壁；旋轉整個圓柱即可讓環景循環。Radius、Horizon、Speed 初始值取自 Landscape.json。這是網頁端的環形重建，尚未確認 Unity 原始腳本是否採用相同幾何與旋轉方式。</p>
 </aside>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -69,25 +69,21 @@ button.active{background:#7658c9;border-color:#9c82ec}
   g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
   g.setIndex(indices);g.computeVertexNormals();return g;
  }
- const texturePromises=Array.from({length:7},(_,i)=>new Promise((resolve,reject)=>loader.load('./Background/LobbyLandscape'+i+'.png',texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;resolve(texture)},undefined,reject)));
+ const texturePromise=new Promise((resolve,reject)=>loader.load('./UI/LobbyLandscape_ring.png',texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;resolve(texture)},undefined,reject));
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  const observer=new ResizeObserver(resize);observer.observe(canvas.parentElement);resize();
  function updateRing(){
-  const radius=Number(radiusInput.value),horizon=Number(horizonInput.value),count=7;
-  const segmentAngle=Math.PI*2/count,height=radius*.72;
+  const radius=Number(radiusInput.value),horizon=Number(horizonInput.value);
+  const height=radius*.72;
   ring.children.forEach(panel=>{panel.geometry.dispose();panel.material.dispose()});ring.clear();
-  for(let i=0;i<count;i++){
-   const start=(i-.5)*segmentAngle,end=(i+.5)*segmentAngle;
-   const geometry=makeArcSegment(radius,height,start,end,32);
-   const material=new THREE.MeshBasicMaterial({map:window.landscapeTextures[i],side:THREE.DoubleSide});
-   const panel=new THREE.Mesh(geometry,material);
-   ring.add(panel);
-  }
+  const geometry=makeArcSegment(radius,height,0,Math.PI*2,224);
+  const material=new THREE.MeshBasicMaterial({map:window.landscapeTexture,side:THREE.DoubleSide});
+  ring.add(new THREE.Mesh(geometry,material));
   camera.position.set(0,horizon,0);camera.lookAt(0,horizon,1);
   outputs.radius.textContent=radius.toFixed(1);outputs.horizon.textContent=horizon.toFixed(2);outputs.speed.textContent=Number(speedInput.value).toFixed(2);
  }
- Promise.all(texturePromises).then(textures=>{
-  window.landscapeTextures=textures;updateRing();status.textContent='已載入 7 張貼圖並建立完整環形背景；ParticleSystem：未載入。';
+ texturePromise.then(texture=>{
+  window.landscapeTexture=texture;updateRing();status.textContent='已載入 UI/LobbyLandscape_ring.png 並建立完整環形背景；ParticleSystem：未載入。';
  }).catch(error=>{status.textContent='載入失敗：'+error.message;status.classList.add('error');console.error(error)});
  [radiusInput,horizonInput,speedInput].forEach(input=>input.addEventListener('input',()=>{outputs[input.id].textContent=Number(input.value).toFixed(input.id==='horizon'?2:1);if(input!==speedInput)updateRing()}));
  document.querySelector('#pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.classList.toggle('active',paused);e.currentTarget.textContent=paused?'繼續旋轉':'暫停旋轉'});
