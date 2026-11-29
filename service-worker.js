@@ -12,7 +12,22 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  const isLiveStoryData = /\\/(?:story_tree|story_scripts|audio_names)\\.json$/.test(url.pathname);
   event.respondWith((async () => {
+    if (isLiveStoryData) {
+      try {
+        const fresh = await fetch(new Request(request, { cache: 'no-store' }));
+        if (fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, fresh.clone());
+        }
+        return fresh;
+      } catch (error) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        throw error;
+      }
+    }
     const cached = await caches.match(request);
     if (cached) return cached;
     return fetch(request);
