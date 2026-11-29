@@ -139,6 +139,9 @@ function renderPortraitDebug(){
  PORTRAIT_TEST_CHARACTERS.forEach(folder=>{const option=document.createElement('option');option.value=folder;option.textContent=portraitLabel(folder);select.append(option)});
  const scaleLabel=document.createElement('label');scaleLabel.textContent='角色縮放倍率';panel.append(scaleLabel);
  const scaleValue=document.createElement('div');scaleValue.className='portrait-debug-scale';panel.append(scaleValue);
+ const scaleNumberRow=document.createElement('div');scaleNumberRow.className='portrait-debug-number-row';
+ const scaleInput=document.createElement('input');scaleInput.type='number';scaleInput.min='0.1';scaleInput.max='2.5';scaleInput.step='0.005';scaleInput.inputMode='decimal';scaleInput.setAttribute('aria-label','角色縮放倍率');scaleNumberRow.append(scaleInput);
+ const scaleUnit=document.createElement('span');scaleUnit.textContent='x';scaleNumberRow.append(scaleUnit);panel.append(scaleNumberRow);
  const slider=document.createElement('input');slider.type='range';slider.min='0.1';slider.max='2.5';slider.step='0.005';panel.append(slider);
  const bottomLabel=document.createElement('label');bottomLabel.textContent='立繪位置（bottom）';panel.append(bottomLabel);
  const bottomRow=document.createElement('div');bottomRow.className='portrait-debug-number-row';
@@ -159,8 +162,12 @@ function renderPortraitDebug(){
  addPortrait(WriterFemaleSpine,'25%',1.045,defaultBottom);
  const leftTitle=document.createElement('div');leftTitle.textContent='WriterFemale · L';leftTitle.style.cssText='position:absolute;left:12px;top:12px;color:#fff;background:#0009;padding:4px 8px;border-radius:6px;font-size:12px';stage.append(leftTitle);
  let rightPortrait=null,rightWrapper=null,currentFolder=null;
- function updateScale(){
-  const value=Number(slider.value);scaleValue.textContent=formatScale(value);
+ function updateScale(rawValue,fromInput=false){
+  if(String(rawValue).trim()==='')return;
+  const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;
+  const value=Math.min(2.5,Math.max(0.1,parsed));slider.value=String(value);
+  if(!fromInput)scaleInput.value=String(value);
+  scaleValue.textContent=formatScale(value);
   if(rightWrapper)rightWrapper.style.transform='translateX(-50%) scale('+value+')';
   if(currentFolder){scales[currentFolder]=value;try{localStorage.setItem('portraitDebugScales',JSON.stringify(scales))}catch(e){}}
  }
@@ -175,14 +182,16 @@ function renderPortraitDebug(){
   if(rightPortrait){rightPortrait.unmount();rightPortrait=null}
   if(rightWrapper){rightWrapper.remove();rightWrapper=null}
   currentFolder=folder;const value=Number(scales[folder]??defaultScale),bottom=clampBottom(bottoms[folder]??defaultBottom);
-  slider.value=String(value);scaleValue.textContent=formatScale(value);bottomInput.value=String(bottom);bottomSlider.value=String(bottom);
+  slider.value=String(value);scaleInput.value=String(value);scaleValue.textContent=formatScale(value);bottomInput.value=String(bottom);bottomSlider.value=String(bottom);
   const name=folder.split('/').pop();rightPortrait=createSpinePortrait(name,folder,false);
   rightWrapper=addPortrait(rightPortrait,'75%',value,bottom);
   status.textContent='載入中：'+portraitLabel(folder);
   const check=()=>{if(currentFolder!==folder||!rightPortrait)return;if(rightPortrait.hasFailed()){status.textContent='載入失敗：請檢查 '+folder+' 的 .skel / .atlas 資產。';return}const animations=rightPortrait.getAnimations();if(animations.length){status.textContent='已載入：'+portraitLabel(folder)+'\n動畫數量：'+animations.length;return}requestAnimationFrame(check)};check();
  }
  select.onchange=()=>choose(select.value);
- slider.oninput=updateScale;
+ slider.oninput=()=>updateScale(slider.value);
+ scaleInput.oninput=()=>updateScale(scaleInput.value,true);
+ scaleInput.onchange=()=>{if(scaleInput.value.trim()==='')scaleInput.value=slider.value;else updateScale(scaleInput.value)};
  bottomSlider.oninput=()=>updateBottom(bottomSlider.value);
  bottomInput.oninput=()=>updateBottom(bottomInput.value);
  bottomInput.onchange=()=>{if(bottomInput.value.trim()==='')bottomInput.value=bottomSlider.value};
