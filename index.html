@@ -63,7 +63,6 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #end{position:absolute;inset:0;z-index:5;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:20px}
 #end button{background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:8px 18px}
 #volctl{display:flex;align-items:center;gap:5px;background:#ffffff1f;border-radius:8px;padding:2px 7px;color:#fff;font-size:12px;white-space:nowrap}#vol{width:82px;accent-color:var(--ac);cursor:pointer}#preload:disabled{opacity:.65;cursor:wait}
-.portrait-debug-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;width:100%;height:100vh;max-width:none;margin:0;padding:0;overflow:hidden;background:#111;color:#fff}.portrait-debug-stage{position:relative;min-width:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#393545,#111)}.portrait-debug-stage .debug-portrait-wrapper{position:absolute;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);transform:translateX(-50%) scale(1.045);transform-origin:center center;pointer-events:none;transition:transform .12s ease}.portrait-debug-stage .debug-portrait-wrapper .spine-stage{position:absolute;inset:0;width:100%;height:100%;display:block}.portrait-debug-panel{overflow:auto;padding:18px;background:var(--sf);color:var(--tx);border-left:1px solid var(--bd)}.portrait-debug-panel h2{font-size:18px;margin:0 0 16px}.portrait-debug-panel label{display:block;font-weight:600;margin:18px 0 6px}.portrait-debug-panel select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}.portrait-debug-panel input[type=range]{width:100%;accent-color:var(--ac)}.portrait-debug-number-row{display:flex;align-items:center;gap:8px}.portrait-debug-number-row input[type=number]{width:112px;max-width:55%;padding:7px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-variant-numeric:tabular-nums}.portrait-debug-number-row span{font-size:12px;color:var(--mu)}.portrait-debug-scale{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}.portrait-debug-status{font-size:12px;color:var(--mu);margin-top:14px;white-space:pre-wrap}.portrait-debug-mode header{display:none}.portrait-debug-mode #mn{max-width:none;margin:0;padding:0}@media(max-width:720px){.portrait-debug-layout{grid-template-columns:minmax(0,1fr) 42%;}.portrait-debug-panel{padding:12px 10px}.portrait-debug-panel h2{font-size:16px}.portrait-debug-stage .debug-portrait-wrapper{width:min(220vw,1200px)}}
 .portrait-test-character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}.portrait-test-stage{position:relative;height:min(62vh,620px);min-height:340px;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
 
 #bg{display:block}
@@ -73,8 +72,30 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #bg .bg-image-layer .bg-blur img{width:50%;height:100%;flex:1 1 50%;object-fit:cover}
 #bg .bg-image-layer>img{position:relative;z-index:1;display:block;flex:none;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain}
 #bg .bg-spine-layer canvas{display:block;width:100%;height:100%}#im{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}#im img{display:block;max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;transform:scale(.75);transform-origin:bottom center}
-</style></head><body>
-<header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button><button class="tab" id="debugBtn" type="button">立繪調試</button></div><div class="tabs" id="tabs"></div></header>
+
+body{background:transparent}
+#siteBg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#17151d;pointer-events:none}
+.site-library-pair{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
+.site-library-pair img{height:100%;width:50%;object-fit:cover;min-width:0}
+.site-lobby-track{display:flex;width:max-content;height:100%;animation:siteLobbyScroll 100s linear infinite}
+.site-lobby-track img{display:block;height:100%;width:auto;max-width:none;flex:none;object-fit:contain}
+@keyframes siteLobbyScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+.home-page{min-height:calc(100vh - 150px);display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:stretch}
+.home-slideshow{position:relative;min-height:420px;height:min(72vh,760px);overflow:hidden;border:1px solid #ffffff40;border-radius:16px;background:#17151d}
+.home-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0;opacity:0;transition:opacity 1.2s ease}
+.home-slide.active{opacity:1}
+.home-slide img{height:100%;width:50%;object-fit:contain;min-width:0}
+.home-controls{align-self:start;padding:16px;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:14px}
+.home-controls h2{font-size:18px;margin:0 0 14px}
+.home-controls label{display:block;font-size:13px;color:var(--mu);margin:14px 0 6px}
+.home-controls select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.home-control-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.home-control-row input[type=range]{flex:1;min-width:100px;accent-color:var(--ac)}
+.home-control-row span{font-variant-numeric:tabular-nums;font-size:13px}
+@media(max-width:720px){.home-page{grid-template-columns:1fr;min-height:auto}.home-slideshow{height:48vh;min-height:260px}.home-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.home-controls h2{grid-column:1/-1}.home-controls label{margin-top:8px}.home-controls .home-control-row{grid-column:1/-1}}
+</style></head><body><div id="siteBg" aria-hidden="true"></div>
+<header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button></div><div class="tabs" id="tabs"></div></header>
 <main id="mn"><p id="loadingText">데이터 불러오는 중…</p></main>
 <div id="pl"><div id="bar"><button id="bk">← 목록</button><span id="ttl"></span><button id="guideBtn" type="button" hidden>導覽</button><button id="pv">◀ 이전 화</button><button id="b1">↩ 되돌리기</button><button id="b2">로그</button><button id="b3">오토</button><button id="b4">스킵</button><button id="b5">주인공 ♂</button><label id="volctl" title="전체 음량">🔊 <input id="vol" type="range" min="0" max="1" step="0.05" value="1"><span id="volpct">100%</span></label><button id="nxs">다음 화 ▶</button></div><div id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-card"><div class="guide-head"><span id="guideTitle">劇情導覽</span><button id="guideClose" type="button">關閉</button></div><div id="guideText"></div></div></div><div id="prog"><i></i></div>
 <div id="st"><div id="bg"></div><div id="im"></div><span id="bgn"></span><div id="chars"></div><div id="cur"></div><div id="ov"></div>
@@ -135,99 +156,16 @@ function renderPortraitBrowser(filter=''){
  const info=document.createElement('p');info.className='portrait-test-status';info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+PORTRAIT_TEST_CHARACTERS.length;m.append(info);
  const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);const path=document.createElement('span');path.textContent=folder.startsWith('Story/')?'Characters/'+folder+'/':'Characters/'+folder+'/';b.append(name,path);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value)};grid.append(b)});m.append(grid);
 }
-function renderPortraitDebug(){
- document.body.classList.add('portrait-debug-mode');
- const main=$('#mn');main.innerHTML='';
- const layout=document.createElement('div');layout.className='portrait-debug-layout';
- const stage=document.createElement('div');stage.className='portrait-debug-stage';
- const panel=document.createElement('aside');panel.className='portrait-debug-panel';
- const heading=document.createElement('h2');heading.textContent='立繪縮放調試';panel.append(heading);
- const selectLabel=document.createElement('label');selectLabel.textContent='R 位置角色';panel.append(selectLabel);
- const select=document.createElement('select');selectLabel.append(select);
- PORTRAIT_TEST_CHARACTERS.forEach(folder=>{const option=document.createElement('option');option.value=folder;option.textContent=portraitLabel(folder);select.append(option)});
- const scaleLabel=document.createElement('label');scaleLabel.textContent='角色縮放倍率';panel.append(scaleLabel);
- const scaleValue=document.createElement('div');scaleValue.className='portrait-debug-scale';panel.append(scaleValue);
- const scaleNumberRow=document.createElement('div');scaleNumberRow.className='portrait-debug-number-row';
- const scaleInput=document.createElement('input');scaleInput.type='number';scaleInput.min='0.1';scaleInput.max='2.5';scaleInput.step='0.005';scaleInput.inputMode='decimal';scaleInput.setAttribute('aria-label','角色縮放倍率');scaleNumberRow.append(scaleInput);
- const scaleUnit=document.createElement('span');scaleUnit.textContent='x';scaleNumberRow.append(scaleUnit);panel.append(scaleNumberRow);
- const slider=document.createElement('input');slider.type='range';slider.min='0.1';slider.max='2.5';slider.step='0.005';panel.append(slider);
- const bottomLabel=document.createElement('label');bottomLabel.textContent='立繪位置（bottom）';panel.append(bottomLabel);
- const bottomRow=document.createElement('div');bottomRow.className='portrait-debug-number-row';
- const bottomInput=document.createElement('input');bottomInput.type='number';bottomInput.min='-3000';bottomInput.max='1000';bottomInput.step='1';bottomInput.inputMode='numeric';bottomInput.setAttribute('aria-label','bottom（px）');bottomRow.append(bottomInput);
- const bottomUnit=document.createElement('span');bottomUnit.textContent='px';bottomRow.append(bottomUnit);panel.append(bottomRow);
- const bottomSlider=document.createElement('input');bottomSlider.type='range';bottomSlider.min='-3000';bottomSlider.max='1000';bottomSlider.step='1';bottomSlider.setAttribute('aria-label','bottom位置滑桿');panel.append(bottomSlider);
- const renderLabel=document.createElement('label');renderLabel.textContent='渲染倍率（Render scale）';panel.append(renderLabel);
- const renderValue=document.createElement('div');renderValue.className='portrait-debug-scale';panel.append(renderValue);
- const renderNumberRow=document.createElement('div');renderNumberRow.className='portrait-debug-number-row';
- const renderInput=document.createElement('input');renderInput.type='number';renderInput.min='0.25';renderInput.max='3';renderInput.step='0.05';renderInput.inputMode='decimal';renderInput.setAttribute('aria-label','渲染倍率');renderNumberRow.append(renderInput);
- const renderUnit=document.createElement('span');renderUnit.textContent='x';renderNumberRow.append(renderUnit);panel.append(renderNumberRow);
- const renderSlider=document.createElement('input');renderSlider.type='range';renderSlider.min='0.25';renderSlider.max='3';renderSlider.step='0.05';renderSlider.setAttribute('aria-label','渲染倍率滑桿');panel.append(renderSlider);
- const status=document.createElement('div');status.className='portrait-debug-status';panel.append(status);
- layout.append(stage,panel);main.append(layout);
- let scales={};try{scales=JSON.parse(localStorage.getItem('portraitDebugScalesTable')||'{}')}catch(e){}
- let bottoms={};try{bottoms=JSON.parse(localStorage.getItem('portraitDebugBottomsTable')||'{}')}catch(e){}
- let renderScales={};try{renderScales=JSON.parse(localStorage.getItem('portraitDebugRenderScalesTable')||'{}')}catch(e){}
- 
- const formatScale=value=>Number(value).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+'x';
- const clampBottom=value=>Math.min(1000,Math.max(-3000,Math.round(Number(value))));
- function addPortrait(portrait,position,scale,bottom=defaultBottom){
-  const wrapper=document.createElement('div');wrapper.className='debug-portrait-wrapper';wrapper.style.left=position;wrapper.style.bottom=bottom+'px';wrapper.style.transform='translateX(-50%) scale('+scale+')';
-  const placeholder=document.createElement('div');wrapper.append(placeholder);stage.append(wrapper);portrait.mount(placeholder);return wrapper;
- }
- const writerSettings=getPortraitSizeSettings('WriterFemale');WriterFemaleSpine.setRenderMultiplier(writerSettings.renderScale);addPortrait(WriterFemaleSpine,'25%',writerSettings.scale,writerSettings.bottom);
- const leftTitle=document.createElement('div');leftTitle.textContent='WriterFemale · L';leftTitle.style.cssText='position:absolute;left:12px;top:12px;color:#fff;background:#0009;padding:4px 8px;border-radius:6px;font-size:12px';stage.append(leftTitle);
- let rightPortrait=null,rightWrapper=null,currentFolder=null;
- function updateScale(rawValue,fromInput=false){
-  if(String(rawValue).trim()==='')return;
-  const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;
-  const value=Math.min(2.5,Math.max(0.1,parsed));slider.value=String(value);
-  if(!fromInput)scaleInput.value=String(value);
-  scaleValue.textContent=formatScale(value);
-  if(rightWrapper)rightWrapper.style.transform='translateX(-50%) scale('+value+')';
-  if(currentFolder){scales[currentFolder]=value;try{localStorage.setItem('portraitDebugScalesTable',JSON.stringify(scales))}catch(e){}}
- }
- function updateBottom(rawValue){
-  if(String(rawValue).trim()==='')return;
-  const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;
-  const value=clampBottom(parsed);bottomInput.value=String(value);bottomSlider.value=String(value);
-  if(rightWrapper)rightWrapper.style.bottom=value+'px';
-  if(currentFolder){bottoms[currentFolder]=value;try{localStorage.setItem('portraitDebugBottomsTable',JSON.stringify(bottoms))}catch(e){}}
- }
- function updateRenderScale(rawValue,fromInput=false){
-  if(String(rawValue).trim()==='')return;const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;const value=Math.min(3,Math.max(.25,parsed));renderSlider.value=String(value);if(!fromInput)renderInput.value=String(value);renderValue.textContent=value.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'x';if(rightPortrait)rightPortrait.setRenderMultiplier(value);if(currentFolder){renderScales[currentFolder]=value;try{localStorage.setItem('portraitDebugRenderScalesTable',JSON.stringify(renderScales))}catch(e){}}
- }
- function choose(folder){
-  if(rightPortrait){rightPortrait.unmount();rightPortrait=null}
-  if(rightWrapper){rightWrapper.remove();rightWrapper=null}
-  currentFolder=folder;const tableSettings=getPortraitSizeSettings(folder),value=Number(scales[folder]??tableSettings.scale),bottom=clampBottom(bottoms[folder]??tableSettings.bottom),renderScale=Math.min(3,Math.max(.25,Number(renderScales[folder]??tableSettings.renderScale)));
-  slider.value=String(value);scaleInput.value=String(value);scaleValue.textContent=formatScale(value);bottomInput.value=String(bottom);bottomSlider.value=String(bottom);renderSlider.value=String(renderScale);renderInput.value=String(renderScale);renderValue.textContent=renderScale.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'x';
-  const name=folder.split('/').pop();rightPortrait=createSpinePortrait(name,folder,false);rightPortrait.setRenderMultiplier(renderScale);
-  rightWrapper=addPortrait(rightPortrait,'75%',value,bottom);
-  status.textContent='載入中：'+portraitLabel(folder);
-  const check=()=>{if(currentFolder!==folder||!rightPortrait)return;if(rightPortrait.hasFailed()){status.textContent='載入失敗：請檢查 '+folder+' 的 .skel / .atlas 資產。';return}const animations=rightPortrait.getAnimations();if(animations.length){if(folder==='Efrat_Mask'){status.textContent='已載入：'+portraitLabel(folder)+'\n動畫數量：'+animations.length+'\n固定 Skin：Mask'}else status.textContent='已載入：'+portraitLabel(folder)+'\n動畫數量：'+animations.length;return}requestAnimationFrame(check)};check();
- }
- select.onchange=()=>choose(select.value);
- slider.oninput=()=>updateScale(slider.value);
- scaleInput.oninput=()=>updateScale(scaleInput.value,true);
- scaleInput.onchange=()=>{if(scaleInput.value.trim()==='')scaleInput.value=slider.value;else updateScale(scaleInput.value)};
- bottomSlider.oninput=()=>updateBottom(bottomSlider.value);
- bottomInput.oninput=()=>updateBottom(bottomInput.value);
- bottomInput.onchange=()=>{if(bottomInput.value.trim()==='')bottomInput.value=bottomSlider.value};
- renderSlider.oninput=()=>updateRenderScale(renderSlider.value);renderInput.oninput=()=>updateRenderScale(renderInput.value,true);renderInput.onchange=()=>{if(renderInput.value.trim()==='')renderInput.value=renderSlider.value;else updateRenderScale(renderInput.value)};
- select.value=PORTRAIT_TEST_CHARACTERS[0];choose(select.value);
- const footer=document.createElement('p');footer.textContent='L：WriterFemale（沿用劇情舞台大小與位置）\nR：選擇角色並獨立調整立繪縮放、bottom 位置及渲染倍率。渲染倍率影響 Canvas 輸出解析度，不改變立繪在舞台上的尺寸。';footer.style.cssText='font-size:12px;color:var(--mu);line-height:1.7;margin-top:22px';panel.append(footer);
- window.addEventListener('beforeunload',()=>{WriterFemaleSpine.unmount();rightPortrait?.unmount()},{once:true});
-}
 const characterSpineCache=new Map();
 function getCharacterSpine(folder){if(!characterSpineCache.has(folder))characterSpineCache.set(folder,createSpinePortrait(folder,folder));return characterSpineCache.get(folder)};
 const storyCharacterSpineCache=new Map();
 function getStoryCharacterSpine(folder){if(!storyCharacterSpineCache.has(folder))storyCharacterSpineCache.set(folder,createSpinePortrait(folder,'Story/'+folder));return storyCharacterSpineCache.get(folder)};
 const E={200:'😐',201:'😠',202:'😑',203:'😢',204:'😊',205:'😡',206:'😭',207:'😄',208:'🙂',209:'😲',210:'🤬'},POS={L:'25%',C:'50%',R:'75%'};
-let DB,cat=0,activeTab='story',cur=null,list=[],allStories=[],sc,stack,hist,gender=1,auto=0,skip=0,typ=null,tmr=null,total=1,read={},bgmAudio=null,bgmKey='',sfxAudios=[];
+let DB,cat=0,activeTab='home',cur=null,list=[],allStories=[],sc,stack,hist,gender=1,auto=0,skip=0,typ=null,tmr=null,total=1,read={},bgmAudio=null,bgmKey='',sfxAudios=[],homeBgmTrack='Launcher',homeAudioPending=false,homeSlideTimer=null;
 try{read=JSON.parse(localStorage.getItem('rd')||'{}')}catch(e){}
 let expandedGroups={};try{expandedGroups=JSON.parse(localStorage.getItem('expandedStoryGroups')||'{}')}catch(e){}
 const strip=h=>h.replace(/<[^>]+>/g,''),hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
-let masterVolume=1;try{const savedVolume=localStorage.getItem("masterVolume");if(savedVolume!==null)masterVolume=Math.max(0,Math.min(1,Number(savedVolume)||0))}catch(e){}
+let masterVolume=1;try{const savedVolume=localStorage.getItem('masterVolume');if(savedVolume!==null)masterVolume=Math.max(0,Math.min(1,Number(savedVolume)||0));gender=localStorage.getItem('heroGender')==='0'?0:1;homeBgmTrack=['Launcher','Lobby','Town'].includes(localStorage.getItem('homeBgmTrack'))?localStorage.getItem('homeBgmTrack'):'Launcher'}catch(e){}
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function clean(t){t=t.replace(/\\+[rn]/g,'\n');let o='';for(const p of t.split(/(<color=[^>]*>|<\/color>|<\/?[ib]>)/)){if(!p)continue;const m=p.match(/^<color=\\?"?#?([0-9a-fA-F]{6})/);if(m)o+=`<span style="color:#${m[1]}">`;else if(p=='</color>')o+='</span>';else if(/^<\/?[ib]>$/.test(p))o+=p;else if(p.startsWith('<color'))o+='<span>';else o+=esc(p)}const d=(o.match(/<span/g)||[]).length-(o.match(/<\/span>/g)||[]).length;return o+'</span>'.repeat(Math.max(d,0))}
 async function get(n,dir){const r=await fetch(dir+n);if(!r.ok)throw Error(dir+n+' → HTTP '+r.status);return r.text()}
@@ -268,8 +206,47 @@ function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions){
  for(const k in sc.talk)DB.talk[k]=sc.talk[k].map(t=>[t[0],t[1],cl(t[2])]);
  allStories=DB.cats.flatMap(c=>c.g.flatMap(g=>g.s.map(x=>({id:String(x[1]),title:g.n+' · '+x[0]})))).filter(x=>DB.S[x.id]);
  DB.cats.push({k:'talk',n:'로비 대화',g:[]});idx=null;cat=0;tabs();show();if(miss.length)$('#mn').insertAdjacentHTML('afterbegin','<p>⚠ '+t('readMissing')+miss.join(', ')+'</p>')}
-function tabs(){$('#tabs').innerHTML='';DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();activeTab='story';portraitTestFolder=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const p=document.createElement('button');p.className='tab'+(activeTab==='portraits'?' on':'');p.textContent=uiLang==='zh'?'立繪':'캐릭터';p.onclick=()=>{activeTab='portraits';portraitTestFolder=null;$('#q').value='';tabs();show()};$('#tabs').append(p)}
-function show(){if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);const c=DB.cats[cat],m=$('#mn');m.innerHTML='';if(c.k=='talk')return talks(m);
+function tabs(){$('#tabs').innerHTML='';const home=document.createElement('button');home.className='tab'+(activeTab==='home'?' on':'');home.textContent=uiLang==='zh'?'首頁':'홈';home.onclick=()=>{activeTab='home';$('#q').value='';tabs();show()};$('#tabs').append(home);DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();activeTab='story';portraitTestFolder=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const p=document.createElement('button');p.className='tab'+(activeTab==='portraits'?' on':'');p.textContent=uiLang==='zh'?'立繪':'캐릭터';p.onclick=()=>{activeTab='portraits';portraitTestFolder=null;$('#q').value='';tabs();show()};$('#tabs').append(p)}
+
+const HOME_SLIDES=['BgButterfly','BgChristmas','BgCry','BgDropWriter','BgElimsEden','BgFirstMeet','BgGirlsOnHill','BgSkyJump','BgTalesRunnerHero'].sort((a,b)=>b.localeCompare(a));
+function setSiteBackground(mode){
+ const site=$('#siteBg');if(!site)return;mode=mode==='lobby'?'lobby':'library';try{localStorage.setItem('siteBackgroundMode',mode)}catch(e){}site.innerHTML='';
+ if(mode==='library'){const pair=document.createElement('div');pair.className='site-library-pair';['Left','Right'].forEach(side=>{const img=new Image();img.alt='';img.src='./Background/'+encodeURIComponent('Library ('+side+').png');pair.append(img)});site.append(pair)}
+ else{const track=document.createElement('div');track.className='site-lobby-track';for(let copy=0;copy<2;copy++)for(let i=0;i<=6;i++){const img=new Image();img.alt='';img.src='./Background/LobbyLandscape'+i+'.png';track.append(img)}site.append(track)}
+ $('#siteLibrary')?.classList.toggle('on',mode==='library');$('#siteLobby')?.classList.toggle('on',mode==='lobby');
+}
+function playHomeBgm(track){
+ if(!['Launcher','Lobby','Town'].includes(track))track='Launcher';homeBgmTrack=track;try{localStorage.setItem('homeBgmTrack',track)}catch(e){}
+ if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0;bgmAudio=null}
+ bgmKey='home:'+track;const audio=new Audio('./UI/'+(track==='Launcher'?'LauncherTheme':track)+'.wav');audio.loop=true;audio.preload='auto';audio.volume=masterVolume;bgmAudio=audio;
+ audio.play().then(()=>{homeAudioPending=false}).catch(error=>{homeAudioPending=true;console.info('Homepage BGM awaits user interaction:',track,error)});
+}
+function resumeHomeBgm(){if(homeAudioPending&&!$('#pl').classList.contains('on')&&bgmKey.startsWith('home:')&&bgmAudio)bgmAudio.play().then(()=>homeAudioPending=false).catch(()=>{})}
+document.addEventListener('pointerdown',resumeHomeBgm,{passive:true});document.addEventListener('keydown',resumeHomeBgm);
+function setHeroGender(value){
+ gender=value?1:0;try{localStorage.setItem('heroGender',String(gender))}catch(e){}
+ $('#b5').textContent=gender?t('heroMale'):t('heroFemale');const homeButton=$('#homeGender');if(homeButton)homeButton.textContent=gender?(uiLang==='zh'?'主角：男性':'주인공: 남성'):(uiLang==='zh'?'主角：女性':'주인공: 여성');
+ if(sc){rch();if(/%WriterGender/i.test(String(sc.bg||'')))bg()}
+}
+function renderHome(){
+ const m=$('#mn');m.innerHTML='';const panel=document.createElement('section');panel.className='home-page';
+ const stage=document.createElement('div');stage.className='home-slideshow';stage.setAttribute('aria-label',uiLang==='zh'?'首頁背景幻燈片':'홈 배경 슬라이드');
+ const layers=[document.createElement('div'),document.createElement('div')];layers.forEach((layer,i)=>{layer.className='home-slide'+(i===0?' active':'');stage.append(layer)});
+ let current=0,active=0;const draw=(layerIndex,slideIndex)=>{const layer=layers[layerIndex];layer.innerHTML='';const name=HOME_SLIDES[slideIndex];['Left','Right'].forEach(side=>{const img=new Image();img.alt='';img.src='./UI/'+encodeURIComponent(name+' ('+side+').png');layer.append(img)});layer.classList.add('active');layers[1-layerIndex].classList.remove('active')};
+ draw(0,0);clearInterval(homeSlideTimer);homeSlideTimer=setInterval(()=>{current=(current+1)%HOME_SLIDES.length;active=1-active;draw(active,current)},15000);
+ const controls=document.createElement('div');controls.className='home-controls';const title=document.createElement('h2');title.textContent=uiLang==='zh'?'首頁':'홈';controls.append(title);
+ const bgLabel=document.createElement('label');bgLabel.textContent=uiLang==='zh'?'整體背景':'전체 배경';controls.append(bgLabel);
+ const bgButtons=document.createElement('div');bgButtons.className='home-control-row';const library=document.createElement('button');library.id='siteLibrary';library.className='tab';library.textContent=uiLang==='zh'?'童話圖書館':'도서관';library.onclick=()=>setSiteBackground('library');
+ const lobby=document.createElement('button');lobby.id='siteLobby';lobby.className='tab';lobby.textContent=uiLang==='zh'?'等待室':'로비';lobby.onclick=()=>setSiteBackground('lobby');bgButtons.append(library,lobby);controls.append(bgButtons);
+ const bgmLabel=document.createElement('label');bgmLabel.textContent=uiLang==='zh'?'背景音樂':'배경 음악';controls.append(bgmLabel);
+ const bgm=document.createElement('select');bgm.id='homeBgm';[['Launcher','Launcher'],['Lobby',uiLang==='zh'?'等待室':'로비'],['Town',uiLang==='zh'?'天空島':'하늘섬']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;bgm.append(o)});bgm.value=homeBgmTrack;bgm.onchange=()=>playHomeBgm(bgm.value);controls.append(bgm);
+ const volLabel=document.createElement('label');volLabel.textContent=uiLang==='zh'?'整體音量':'전체 음량';controls.append(volLabel);
+ const volRow=document.createElement('div');volRow.className='home-control-row';const vol=document.createElement('input');vol.id='homeVol';vol.type='range';vol.min='0';vol.max='1';vol.step='0.05';vol.value=masterVolume;vol.oninput=()=>setMasterVolume(vol.value);const pct=document.createElement('span');pct.id='homeVolPct';pct.textContent=Math.round(masterVolume*100)+'%';volRow.append(vol,pct);controls.append(volRow);
+ const genderButton=document.createElement('button');genderButton.id='homeGender';genderButton.className='tab';genderButton.onclick=()=>setHeroGender(1-gender);controls.append(genderButton);
+ panel.append(stage,controls);m.append(panel);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());setHeroGender(gender);
+}
+
+function show(){if(activeTab==='home')return renderHome();if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);const c=DB.cats[cat],m=$('#mn');m.innerHTML='';if(c.k=='talk')return talks(m);
  c.g.forEach((g,gi)=>{const d=document.createElement('details'),groupKey=c.k+':'+gi;d.open=!!expandedGroups[groupKey];d.innerHTML=`<summary>${g.n}<small>${g.s.length}${t('chapters')}</small></summary>`;d.addEventListener('toggle',()=>{expandedGroups[groupKey]=d.open;try{localStorage.setItem('expandedStoryGroups',JSON.stringify(expandedGroups))}catch(e){}});const gr=document.createElement('div');gr.className='grid';
   g.s.forEach(s=>{const b=document.createElement('button');b.className='card'+(read[s[1]]?' rd':'');b.innerHTML=`<b>${s[0]}</b>`;b.onclick=()=>play(s[1],g.s.map(x=>x[1]),g.n+' · '+s[0]);gr.append(b)});d.append(gr);m.append(d)})}
 function talks(m,hid){const ch=document.createElement('div');ch.className='chips';Object.keys(DB.talk).forEach(h=>{const b=document.createElement('button');b.className='tab'+(h==hid?' on':'');b.textContent=DB.H[h]||'#'+h;b.onclick=()=>{m.innerHTML='';talks(m,h)};ch.append(b)});m.append(ch);
@@ -483,8 +460,8 @@ $('#bk').onclick=()=>{clearTimeout(tmr);clearInterval(typ);typ=null;stopAudio();
 $('#pv').onclick=()=>go(-1);$('#nxs').onclick=$('#e1').onclick=()=>go(1);$('#e2').onclick=()=>$('#bk').click();$('#b1').onclick=back;
 $('#b2').onclick=()=>{const l=$('#lg');if(l.style.display=='block')return l.style.display='none';l.innerHTML=sc.log.map(x=>`<p>${x[0]?'<b>'+(x[0]===UI.ko.choice?t('choice'):x[0])+'</b> ':''}${x[1].replace(/\n/g,' ')}</p>`).join('')||'<p>'+t('noLog')+'</p>';l.style.display='block';l.scrollTop=1e9};
 $('#b3').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);aut()};$('#b4').onclick=e=>{skip=!skip;e.target.classList.toggle('on',skip);if(skip&&typ)window._f();aut()};
-$('#b5').onclick=e=>{gender=1-gender;e.target.textContent=gender?t('heroMale'):t('heroFemale');rch();if(/%WriterGender/i.test(String(sc.bg||'')))bg()};
-function setMasterVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)||0));if(bgmAudio)bgmAudio.volume=masterVolume;sfxAudios.forEach(a=>a.volume=masterVolume);$('#vol').value=masterVolume;$('#volpct').textContent=Math.round(masterVolume*100)+'%';$('#volctl').firstChild.textContent=masterVolume===0?'🔇 ':masterVolume<0.5?'🔉 ':'🔊 ';try{localStorage.setItem('masterVolume',String(masterVolume))}catch(e){}}
+$('#b5').onclick=()=>setHeroGender(1-gender);
+function setMasterVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)||0));if(bgmAudio)bgmAudio.volume=masterVolume;sfxAudios.forEach(a=>a.volume=masterVolume);$('#vol').value=masterVolume;$('#volpct').textContent=Math.round(masterVolume*100)+'%';if($('#homeVol'))$('#homeVol').value=masterVolume;if($('#homeVolPct'))$('#homeVolPct').textContent=Math.round(masterVolume*100)+'%';$('#volctl').firstChild.textContent=masterVolume===0?'🔇 ':masterVolume<0.5?'🔉 ':'🔊 ';try{localStorage.setItem('masterVolume',String(masterVolume))}catch(e){}}
 $('#vol').oninput=e=>setMasterVolume(e.target.value);setMasterVolume(masterVolume);
 const ASSET_CACHE='trrpg-story-assets-v1';
 function assetPriority(path){return path.startsWith('./story_')?0:path.startsWith('./TextAsset/')?1:path.startsWith('./Background/')?2:path.startsWith('./Characters/')?3:path.startsWith('./SFX/')?4:path.startsWith('./BGM/')?5:6}
@@ -493,5 +470,5 @@ $('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'
 $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#15131c';r.dataset.theme=d?'light':'dark'};
 document.addEventListener('keydown',e=>{if(!$('#pl').classList.contains('on'))return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();adv()}else if(e.key=='ArrowLeft')back();else if(e.key=='Escape'){if($('#guideModal').classList.contains('on'))$('#guideModal').classList.remove('on');else $('#bk').click()}});
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Service worker registration failed:',e));
-$('#debugBtn').onclick=()=>{location.href='./portrait-debug.html'};applyLanguage();if(new URLSearchParams(location.search).get('portraitDebug')==='1')loadPortraitSizeSettings().then(renderPortraitDebug).catch(e=>{console.error('Portrait size settings unavailable; using defaults:',e);renderPortraitDebug()});else load();
+applyLanguage();setHeroGender(gender);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());playHomeBgm(homeBgmTrack);load();
 </script></body></html>
