@@ -22,7 +22,7 @@ input{accent-color:#d9b75e}
 <body>
 <main>
 <h1>Click Effect Preview</h1>
-<p>使用 ClickEffect 原始貼圖與音效；不載入 Distortion Shader，也不使用 Unity ParticleSystem。</p>
+<p>使用三張 Sprite 貼圖重建動態粒子：擴散波、星形散射、旋轉閃光；不載入 Distortion Shader，也不使用 Unity ParticleSystem。</p>
 <div id="stage" aria-label="點擊此區域測試點擊特效">
 <canvas id="gl"></canvas>
 <div class="hint">在此區域點擊或觸控，測試點擊特效</div>
@@ -73,7 +73,25 @@ const audio=new Audio(ROOT+"Click.wav");audio.preload="auto";
 const events=[];let last=0;
 function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=stage.clientWidth,h=stage.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);gl.viewport(0,0,canvas.width,canvas.height);}
 new ResizeObserver(resize).observe(stage);resize();
-function spawn(x,y){const t=performance.now(),mult=Number(document.getElementById("scale").value);events.push({kind:"pulse",x,y,t,d:560,s:mult});for(let i=0;i<7;i++){const a=(Math.PI*2*i/7)+Math.random()*.32,speed=55+Math.random()*65;events.push({kind:"star",x,y,t,d:680+Math.random()*180,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,rot:Math.random()*6.28,size:(22+Math.random()*16)*mult});}events.push({kind:"flash",x,y,t,d:440,s:mult});if(document.getElementById("sound").checked){try{audio.currentTime=0;audio.play().catch(()=>{});}catch(e){}}}
+function spawn(x,y){
+ const t=performance.now(),mult=Number(document.getElementById("scale").value);
+ // Pulse01：兩層不同延遲的擴散波，不直接靜態顯示原圖
+ events.push({kind:"pulse",x,y,t,d:620,s:mult,delay:0});
+ events.push({kind:"pulse",x,y,t,d:500,s:mult*.66,delay:105});
+ // CuteStarGoldTile：多顆 Sprite 粒子向外散射，帶重力、旋轉與縮放
+ const count=12;
+ for(let i=0;i<count;i++){
+  const a=(Math.PI*2*i/count)+Math.random()*.24,speed=65+Math.random()*115;
+  events.push({kind:"star",x,y,t:t+Math.random()*75,d:620+Math.random()*300,
+   vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-18,gravity:105+Math.random()*90,
+   rot:Math.random()*6.28,spin:(Math.random()-.5)*8,size:(13+Math.random()*22)*mult});
+ }
+ // RectangleStar：短促的十字閃光與兩道旋轉光帶
+ events.push({kind:"flash",x,y,t,d:430,s:mult});
+ events.push({kind:"streak",x,y,t:t+35,d:360,s:mult,rot:-.38});
+ events.push({kind:"streak",x,y,t:t+65,d:330,s:mult,rot:.72});
+ if(document.getElementById("sound").checked){try{audio.currentTime=0;audio.play().catch(()=>{});}catch(e){}}
+}
 function drawSprite(name,cx,cy,w,h,rotation,alpha,core,outside,flowX=0){
  const item=textures[name];if(!item)return;
  const c=Math.cos(rotation),s=Math.sin(rotation),pts=[[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2]];
@@ -84,16 +102,46 @@ function drawSprite(name,cx,cy,w,h,rotation,alpha,core,outside,flowX=0){
  gl.uniform4f(uTint,1,1,1,1);gl.uniform1f(uAlpha,alpha);gl.uniform1f(uCore,core);gl.uniform1f(uOutside,outside);gl.uniform2f(uFlow,flowX,0);
  gl.drawArrays(gl.TRIANGLES,0,6);
 }
-function frame(now){const w=canvas.width,h=canvas.height;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- const live=[];for(const e of events){const p=(now-e.t)/e.d;if(p<0||p>=1)continue;live.push(e);const x=e.x,y=e.y;
- if(e.kind==="pulse"){const q=p;const size=(24+q*112)*e.s;drawSprite("Pulse01",x,y,size*1.4,size*1.4,0,(1-q)*.9,.7,1);}
- if(e.kind==="star"){const q=p,px=x+e.vx*q*.42,py=y+e.vy*q*.42;drawSprite("CuteStarGoldTile",px,py,e.size*(1-q*.45),e.size*(1-q*.45),e.rot+q*2.4,Math.sin(Math.PI*q)*.95,.7,1);}
- if(e.kind==="flash"){const q=p;drawSprite("RectangleStar",x,y,(18+q*95)*e.s,Math.max(8,(12+q*16)*e.s),q*1.1,(1-q)*.85,0,1,q*.18);}
- }events.splice(0,events.length,...live);requestAnimationFrame(frame);}
+function frame(now){
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ const live=[];
+ for(const e of events){
+  const elapsed=now-e.t-(e.delay||0),p=elapsed/e.d;
+  if(p<0||p>=1)continue;live.push(e);
+  const q=Math.max(0,Math.min(1,p)),easeOut=1-Math.pow(1-q,3);
+  const x=e.x,y=e.y;
+  if(e.kind==="pulse"){
+   const size=(18+easeOut*155)*e.s;
+   drawSprite("Pulse01",x,y,size*1.38,size*1.38,0,Math.pow(1-q,1.35)*.82,.7,1);
+  }
+  if(e.kind==="star"){
+   const seconds=q*e.d/1000;
+   const px=x+e.vx*seconds,py=y+e.vy*seconds+.5*e.gravity*seconds*seconds;
+   const scale=(1-.58*q)*(0.72+.28*Math.sin(Math.PI*q));
+   const size=e.size*scale;
+   drawSprite("CuteStarGoldTile",px,py,size,size,e.rot+e.spin*seconds,
+    Math.pow(Math.sin(Math.PI*q),.72)*.98,.7,1);
+  }
+  if(e.kind==="flash"){
+   const width=(10+easeOut*142)*e.s,height=(5+easeOut*22)*e.s;
+   drawSprite("RectangleStar",x,y,width,height,q*.9,
+    Math.pow(1-q,1.5)*.95,0,1,q*.32);
+   drawSprite("RectangleStar",x,y,height*1.2,width*.72,q*.9+Math.PI/2,
+    Math.pow(1-q,1.8)*.72,0,1,q*.32);
+  }
+  if(e.kind==="streak"){
+   const width=(12+easeOut*125)*e.s,height=(3+Math.sin(Math.PI*q)*5)*e.s;
+   drawSprite("RectangleStar",x,y,width,height,e.rot,
+    Math.sin(Math.PI*q)*.82,0,1,q*.5);
+  }
+ }
+ events.splice(0,events.length,...live);
+ requestAnimationFrame(frame);
+}
 requestAnimationFrame(frame);
 stage.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect();spawn((e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height);});
 document.getElementById("replay").addEventListener("click",()=>spawn(canvas.width/2,canvas.height/2));
-Promise.all([loadTexture("Pulse01","Pulse01.png"),loadTexture("CuteStarGoldTile","CuteStarGoldTile.png"),loadTexture("RectangleStar","RectangleStar.png")]).then(()=>status.textContent="三張貼圖已載入 · WebGL").catch(()=>status.textContent="貼圖載入失敗，請檢查網路或 GitHub Raw 存取");
+Promise.all([loadTexture("Pulse01","Pulse01.png"),loadTexture("CuteStarGoldTile","CuteStarGoldTile.png"),loadTexture("RectangleStar","RectangleStar.png")]).then(()=>status.textContent="三張 Sprite 已載入 · 動態粒子就緒").catch(()=>status.textContent="貼圖載入失敗，請檢查網路或 GitHub Raw 存取");
 })();
 </script>
 </body>
