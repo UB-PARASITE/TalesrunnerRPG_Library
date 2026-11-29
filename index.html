@@ -63,9 +63,10 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #end{position:absolute;inset:0;z-index:5;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:20px}
 #end button{background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:8px 18px}
 #volctl{display:flex;align-items:center;gap:5px;background:#ffffff1f;border-radius:8px;padding:2px 7px;color:#fff;font-size:12px;white-space:nowrap}#vol{width:82px;accent-color:var(--ac);cursor:pointer}#preload:disabled{opacity:.65;cursor:wait}
+.portrait-debug-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;width:100%;height:100vh;max-width:none;margin:0;padding:0;overflow:hidden;background:#111;color:#fff}.portrait-debug-stage{position:relative;min-width:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#393545,#111)}.portrait-debug-stage .debug-portrait-wrapper{position:absolute;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);transform:translateX(-50%) scale(1.045);transform-origin:center center;pointer-events:none;transition:transform .12s ease}.portrait-debug-stage .debug-portrait-wrapper .spine-stage{position:absolute;inset:0;width:100%;height:100%;display:block}.portrait-debug-panel{overflow:auto;padding:18px;background:var(--sf);color:var(--tx);border-left:1px solid var(--bd)}.portrait-debug-panel h2{font-size:18px;margin:0 0 16px}.portrait-debug-panel label{display:block;font-weight:600;margin:18px 0 6px}.portrait-debug-panel select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}.portrait-debug-panel input[type=range]{width:100%;accent-color:var(--ac)}.portrait-debug-scale{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}.portrait-debug-status{font-size:12px;color:var(--mu);margin-top:14px;white-space:pre-wrap}.portrait-debug-mode header{display:none}.portrait-debug-mode #mn{max-width:none;margin:0;padding:0}@media(max-width:720px){.portrait-debug-layout{grid-template-columns:minmax(0,1fr) 42%;}.portrait-debug-panel{padding:12px 10px}.portrait-debug-panel h2{font-size:16px}.portrait-debug-stage .debug-portrait-wrapper{width:min(220vw,1200px)}}
 .portrait-test-character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}.portrait-test-stage{position:relative;height:min(62vh,620px);min-height:340px;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
 </style></head><body>
-<header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button></div><div class="tabs" id="tabs"></div></header>
+<header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button><button class="tab" id="debugBtn" type="button">立繪調試</button></div><div class="tabs" id="tabs"></div></header>
 <main id="mn"><p id="loadingText">데이터 불러오는 중…</p></main>
 <div id="pl"><div id="bar"><button id="bk">← 목록</button><span id="ttl"></span><button id="guideBtn" type="button" hidden>導覽</button><button id="pv">◀ 이전 화</button><button id="b1">↩ 되돌리기</button><button id="b2">로그</button><button id="b3">오토</button><button id="b4">스킵</button><button id="b5">주인공 ♂</button><label id="volctl" title="전체 음량">🔊 <input id="vol" type="range" min="0" max="1" step="0.05" value="1"><span id="volpct">100%</span></label><button id="nxs">다음 화 ▶</button></div><div id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-card"><div class="guide-head"><span id="guideTitle">劇情導覽</span><button id="guideClose" type="button">關閉</button></div><div id="guideText"></div></div></div><div id="prog"><i></i></div>
 <div id="st"><div id="bg"></div><span id="bgn"></span><div id="chars"></div><div id="cur"></div><div id="ov"></div>
@@ -125,6 +126,52 @@ function renderPortraitBrowser(filter=''){
  const matches=PORTRAIT_TEST_CHARACTERS.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
  const info=document.createElement('p');info.className='portrait-test-status';info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+PORTRAIT_TEST_CHARACTERS.length;m.append(info);
  const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);const path=document.createElement('span');path.textContent=folder.startsWith('Story/')?'Characters/'+folder+'/':'Characters/'+folder+'/';b.append(name,path);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value)};grid.append(b)});m.append(grid);
+}
+function renderPortraitDebug(){
+ document.body.classList.add('portrait-debug-mode');
+ const main=$('#mn');main.innerHTML='';
+ const layout=document.createElement('div');layout.className='portrait-debug-layout';
+ const stage=document.createElement('div');stage.className='portrait-debug-stage';
+ const panel=document.createElement('aside');panel.className='portrait-debug-panel';
+ const heading=document.createElement('h2');heading.textContent='立繪縮放調試';panel.append(heading);
+ const selectLabel=document.createElement('label');selectLabel.textContent='R 位置角色';panel.append(selectLabel);
+ const select=document.createElement('select');selectLabel.append(select);
+ PORTRAIT_TEST_CHARACTERS.forEach(folder=>{const option=document.createElement('option');option.value=folder;option.textContent=portraitLabel(folder);select.append(option)});
+ const scaleLabel=document.createElement('label');scaleLabel.textContent='角色縮放倍率';panel.append(scaleLabel);
+ const scaleValue=document.createElement('div');scaleValue.className='portrait-debug-scale';panel.append(scaleValue);
+ const slider=document.createElement('input');slider.type='range';slider.min='0.1';slider.max='2.5';slider.step='0.005';panel.append(slider);
+ const status=document.createElement('div');status.className='portrait-debug-status';panel.append(status);
+ layout.append(stage,panel);main.append(layout);
+ let scales={};try{scales=JSON.parse(localStorage.getItem('portraitDebugScales')||'{}')}catch(e){}
+ const defaultScale=1.045;
+ const formatScale=value=>Number(value).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+'x';
+ function addPortrait(portrait,position,scale){
+  const wrapper=document.createElement('div');wrapper.className='debug-portrait-wrapper';wrapper.style.left=position;wrapper.style.transform='translateX(-50%) scale('+scale+')';
+  const placeholder=document.createElement('div');wrapper.append(placeholder);stage.append(wrapper);portrait.mount(placeholder);return wrapper;
+ }
+ addPortrait(WriterFemaleSpine,'25%',1.045);
+ const leftTitle=document.createElement('div');leftTitle.textContent='WriterFemale · L';leftTitle.style.cssText='position:absolute;left:12px;top:12px;color:#fff;background:#0009;padding:4px 8px;border-radius:6px;font-size:12px';stage.append(leftTitle);
+ let rightPortrait=null,rightWrapper=null,currentFolder=null;
+ function updateScale(){
+  const value=Number(slider.value);scaleValue.textContent=formatScale(value);
+  if(rightWrapper)rightWrapper.style.transform='translateX(-50%) scale('+value+')';
+  if(currentFolder){scales[currentFolder]=value;try{localStorage.setItem('portraitDebugScales',JSON.stringify(scales))}catch(e){}}
+ }
+ function choose(folder){
+  if(rightPortrait){rightPortrait.unmount();rightPortrait=null}
+  if(rightWrapper){rightWrapper.remove();rightWrapper=null}
+  currentFolder=folder;const value=Number(scales[folder]??defaultScale);
+  slider.value=String(value);scaleValue.textContent=formatScale(value);
+  const name=folder.split('/').pop();rightPortrait=createSpinePortrait(name,folder,false);
+  rightWrapper=addPortrait(rightPortrait,'75%',value);
+  status.textContent='載入中：'+portraitLabel(folder);
+  const check=()=>{if(currentFolder!==folder||!rightPortrait)return;if(rightPortrait.hasFailed()){status.textContent='載入失敗：請檢查 '+folder+' 的 .skel / .atlas 資產。';return}const animations=rightPortrait.getAnimations();if(animations.length){status.textContent='已載入：'+portraitLabel(folder)+'\n動畫數量：'+animations.length;return}requestAnimationFrame(check)};check();
+ }
+ select.onchange=()=>choose(select.value);
+ slider.oninput=updateScale;
+ select.value=PORTRAIT_TEST_CHARACTERS[0];choose(select.value);
+ const footer=document.createElement('p');footer.textContent='L：WriterFemale（沿用劇情舞台大小）\nR：選擇角色並獨立調整縮放';footer.style.cssText='font-size:12px;color:var(--mu);line-height:1.7;margin-top:22px';panel.append(footer);
+ window.addEventListener('beforeunload',()=>{WriterFemaleSpine.unmount();rightPortrait?.unmount()},{once:true});
 }
 const characterSpineCache=new Map();
 function getCharacterSpine(folder){if(!characterSpineCache.has(folder))characterSpineCache.set(folder,createSpinePortrait(folder,folder));return characterSpineCache.get(folder)};
@@ -250,5 +297,5 @@ $('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'
 $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#15131c';r.dataset.theme=d?'light':'dark'};
 document.addEventListener('keydown',e=>{if(!$('#pl').classList.contains('on'))return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();adv()}else if(e.key=='ArrowLeft')back();else if(e.key=='Escape'){if($('#guideModal').classList.contains('on'))$('#guideModal').classList.remove('on');else $('#bk').click()}});
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Service worker registration failed:',e));
-applyLanguage();load();
+$('#debugBtn').onclick=()=>{location.href='./portrait-debug.html'};applyLanguage();if(new URLSearchParams(location.search).get('portraitDebug')==='1')renderPortraitDebug();else load();
 </script></body></html>
