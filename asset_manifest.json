@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "totalBytes": 1642158480,
+  "totalBytes": 1709277028,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -977,6 +977,34 @@
     {
       "url": "./Background/Library_Light (Right).png",
       "size": 625637
+    },
+    {
+      "url": "./Background/LobbyLandscape0.png",
+      "size": 544705
+    },
+    {
+      "url": "./Background/LobbyLandscape1.png",
+      "size": 574611
+    },
+    {
+      "url": "./Background/LobbyLandscape2.png",
+      "size": 549672
+    },
+    {
+      "url": "./Background/LobbyLandscape3.png",
+      "size": 499419
+    },
+    {
+      "url": "./Background/LobbyLandscape4.png",
+      "size": 565958
+    },
+    {
+      "url": "./Background/LobbyLandscape5.png",
+      "size": 578400
+    },
+    {
+      "url": "./Background/LobbyLandscape6.png",
+      "size": 371875
     },
     {
       "url": "./Background/MarieLivingRoom_Daytime (Left).png",
@@ -5001,6 +5029,90 @@
     {
       "url": "./TextAsset/Text_Writer_loc_kor.txt",
       "size": 24
+    },
+    {
+      "url": "./UI/BgButterfly (Left).png",
+      "size": 864305
+    },
+    {
+      "url": "./UI/BgButterfly (Right).png",
+      "size": 756202
+    },
+    {
+      "url": "./UI/BgChristmas (Left).png",
+      "size": 709325
+    },
+    {
+      "url": "./UI/BgChristmas (Right).png",
+      "size": 703607
+    },
+    {
+      "url": "./UI/BgCry (Left).png",
+      "size": 590566
+    },
+    {
+      "url": "./UI/BgCry (Right).png",
+      "size": 567168
+    },
+    {
+      "url": "./UI/BgDropWriter (Left).png",
+      "size": 729768
+    },
+    {
+      "url": "./UI/BgDropWriter (Right).png",
+      "size": 590277
+    },
+    {
+      "url": "./UI/BgElimsEden (Left).png",
+      "size": 519690
+    },
+    {
+      "url": "./UI/BgElimsEden (Right).png",
+      "size": 558178
+    },
+    {
+      "url": "./UI/BgFirstMeet (Left).png",
+      "size": 644344
+    },
+    {
+      "url": "./UI/BgFirstMeet (Right).png",
+      "size": 606418
+    },
+    {
+      "url": "./UI/BgGirlsOnHill (Left).png",
+      "size": 788286
+    },
+    {
+      "url": "./UI/BgGirlsOnHill (Right).png",
+      "size": 698899
+    },
+    {
+      "url": "./UI/BgSkyJump (Left).png",
+      "size": 600557
+    },
+    {
+      "url": "./UI/BgSkyJump (Right).png",
+      "size": 752115
+    },
+    {
+      "url": "./UI/BgTalesRunnerHero (Left).png",
+      "size": 676082
+    },
+    {
+      "url": "./UI/BgTalesRunnerHero (Right).png",
+      "size": 717221
+    },
+    {
+      "url": "./UI/LauncherTheme.wav",
+      "size": 15846956
+    },
+    {
+      "url": "./UI/Lobby.wav",
+      "size": 18256940
+    },
+    {
+      "url": "./UI/Town.wav",
+      "size": 17257004
     }
   ]
 }
