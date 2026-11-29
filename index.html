@@ -65,6 +65,14 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #volctl{display:flex;align-items:center;gap:5px;background:#ffffff1f;border-radius:8px;padding:2px 7px;color:#fff;font-size:12px;white-space:nowrap}#vol{width:82px;accent-color:var(--ac);cursor:pointer}#preload:disabled{opacity:.65;cursor:wait}
 .portrait-debug-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;width:100%;height:100vh;max-width:none;margin:0;padding:0;overflow:hidden;background:#111;color:#fff}.portrait-debug-stage{position:relative;min-width:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#393545,#111)}.portrait-debug-stage .debug-portrait-wrapper{position:absolute;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);transform:translateX(-50%) scale(1.045);transform-origin:center center;pointer-events:none;transition:transform .12s ease}.portrait-debug-stage .debug-portrait-wrapper .spine-stage{position:absolute;inset:0;width:100%;height:100%;display:block}.portrait-debug-panel{overflow:auto;padding:18px;background:var(--sf);color:var(--tx);border-left:1px solid var(--bd)}.portrait-debug-panel h2{font-size:18px;margin:0 0 16px}.portrait-debug-panel label{display:block;font-weight:600;margin:18px 0 6px}.portrait-debug-panel select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}.portrait-debug-panel input[type=range]{width:100%;accent-color:var(--ac)}.portrait-debug-number-row{display:flex;align-items:center;gap:8px}.portrait-debug-number-row input[type=number]{width:112px;max-width:55%;padding:7px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-variant-numeric:tabular-nums}.portrait-debug-number-row span{font-size:12px;color:var(--mu)}.portrait-debug-scale{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}.portrait-debug-status{font-size:12px;color:var(--mu);margin-top:14px;white-space:pre-wrap}.portrait-debug-mode header{display:none}.portrait-debug-mode #mn{max-width:none;margin:0;padding:0}@media(max-width:720px){.portrait-debug-layout{grid-template-columns:minmax(0,1fr) 42%;}.portrait-debug-panel{padding:12px 10px}.portrait-debug-panel h2{font-size:16px}.portrait-debug-stage .debug-portrait-wrapper{width:min(220vw,1200px)}}
 .portrait-test-character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}.portrait-test-stage{position:relative;height:min(62vh,620px);min-height:340px;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
+
+#bg{display:block}
+#bg .bg-image-layer,#bg .bg-spine-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#bg .bg-image-layer{display:flex;align-items:center;justify-content:center}
+#bg .bg-image-layer .bg-blur{position:absolute;inset:-28px;display:flex;filter:blur(24px);opacity:.9;transform:scale(1.04);z-index:0}
+#bg .bg-image-layer .bg-blur img{width:50%;height:100%;flex:1 1 50%;object-fit:cover}
+#bg .bg-image-layer>img{position:relative;z-index:1;display:block;flex:none;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain}
+#bg .bg-spine-layer canvas{display:block;width:100%;height:100%}
 </style></head><body>
 <header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button><button class="tab" id="debugBtn" type="button">立繪調試</button></div><div class="tabs" id="tabs"></div></header>
 <main id="mn"><p id="loadingText">데이터 불러오는 중…</p></main>
@@ -295,9 +303,56 @@ function ex(s){const k=s[0];
  else if(k=='Z'){sc.ov={c:'l',t:'⚔ 장면 전환\n'+(s[1]||'')};snap(['O']);ovr();pause();return 1}
  return 0}
 function pause(){$('#tx').textContent='';$('#nm').style.display='none';$('#nx').style.display='';aut()}
-function fitBackground(){const layer=$('#bg'),imgs=[...layer.querySelectorAll(':scope > img')];if(imgs.length!==2||!imgs.every(i=>i.complete&&i.naturalWidth>0))return;const h=Math.max(...imgs.map(i=>i.naturalHeight)),scale=layer.clientHeight/h;imgs.forEach(i=>{i.style.width=(i.naturalWidth*scale)+'px';i.style.height=(i.naturalHeight*scale)+'px'})}
-window.addEventListener('resize',fitBackground);
-function bg(){const b=String(sc.bg||'').trim(),st=$('#st'),layer=$('#bg');$('#bgn').textContent=(b?'🖼 '+b:'')+(sc.bgm?'  ♪ '+sc.bgm:'');layer.innerHTML='';if(!b){st.style.background='#111';return}if(/black/i.test(b)){st.style.background='#000';return}const key=b.toLowerCase().trim().replace(/\.png$/i,'');const pair=key==='white'?'White':key==='library_default'?'Library_Default':null;if(pair){st.style.background='#111';const a=document.createElement('img'),z=document.createElement('img');a.alt=pair+' background left';z.alt=pair+' background right';a.onload=fitBackground;z.onload=fitBackground;a.src='./Background/'+encodeURIComponent(pair+' (Left).png');z.src='./Background/'+encodeURIComponent(pair+' (Right).png');const blur=document.createElement('div');blur.className='bg-blur';const ba=a.cloneNode(),bz=z.cloneNode();ba.alt='';bz.alt='';ba.setAttribute('aria-hidden','true');bz.setAttribute('aria-hidden','true');blur.append(ba,bz);layer.append(blur,a,z);fitBackground();return}const h=hue(b),l=/night|dark|cave|dungeon|ruin/i.test(b)?18:/sunset|evening/i.test(b)?40:46;st.style.background=`linear-gradient(160deg,hsl(${h},35%,${l}%),hsl(${(h+50)%360},40%,${l-12}%))`}
+
+const BACKGROUND_STATIC_NAMES=["Alice_Forest","Alice_QueenHeartCastle","AngelCity_Chapel","BackgroundAlchemy","BackgroundArena","BackgroundArena_Night","BackgroundBlue","BaseCamp","BaseCamp_Daytime","BaseCamp_In","BaseCamp_Night","BgAnastasia","BgFlare","BgFlorence","BgGachaKai","BgGachaVera","BgHaru","BgJanedoe","BgKai","BgLeila","BgLina","BgLucian","BgLuna","BgMaximilien","BgMingming","BgMonica","BgOphelia","BgPeachCrush","BgQueenHeart","BgSasha","BgSaya","BgSophie","BgWitchCecilia","BirthdayRoom","Black","Cabin_Default","Cafeteria","Campfire_Off","Campfire_On","Cave_Default","Cemetry","Cliff","DnDroom_Dark","DnDroom_Default","ElimsRoom_Clean","ElimsRoom_Default","Event001_BeachCamp","Event001_BeachDaytime","Event001_BeachNight","Event001_SeaDaytime","Event001_SeaNight","EventBackgroundBg","FleurGarden","FlowerGarden","FlowerVillage_Default","FlowerVillage_SnowDaytime","FlowerVillage_SnowNight","Forest_Daytime","Forest_Default","Forest_Sunset","ForestDark_Default","ForestDark_Dessert","ForestDark_House","Genesis3_desert_default","Genesis3_desert_night","Genesis3_LightBringer","Genesis3_ShivanShmitter_inside","Genesis3_ShivanShmitter_outside","Genesis3_Zamakhshari","Genesis3_ZamakhshariTemple","Hall_Default","Hall_Destroyed","HenryCastleHall","HenryGarden_Daytime","HenryGarden_Night","HenryGarden_Sunset","Illust_C0_00_00","Illust_C0_01_00","Illust_C0_01_01","Illust_C0_01_02","Illust_C0_02_00","Illust_C0_02_01","Illust_C0_02_02","Illust_C0_03_01","Illust_C0_03_02","Illust_C0_03_03","Illust_C0_03_04","Illust_C0_04_01","Illust_C0_04_02","Illust_C0_04_03","Illust_C0_04_04","Illust_C0_05_04","Illust_C0_06_01","Illust_C0_06_02","Illust_C0_Desk","Illust_C1_00","Illust_C1_01","Illust_C1_02","Illust_C1_03_WriterFemale","Illust_C1_03_WriterMale","Illust_C2_01","Illust_C3_01","Illust_C4_01","Illust_C5_01","Illust_C5_02_01","Illust_C5_02_02","Illust_C6_01","Illust_C7_01","Illust_C8_01","Illust_C9_01","Illust_C9_02","Illust_C9_03","Illust_EfratSpace","Illust_S3_01","InFrontOfThatchedHouse_Default","InFrontOfThatchedHouse_Night","JargalHome","JScompany","KismetShelter","Library","Library_Default","Library_Light","MarieLivingRoom_Daytime","MarieLivingRoom_Night","MaximilienHouse","NightForest_Default","OrientalVillage_Daytime","OrientalVillage_FESNight","OrientalVillage_Night","OrientalVillage_Past","PainterdWorld","PandoraForest","PandoraForest_foot","PandoraGrassland_daytime","PandoraGrassland_night","PandoraVillage_daytime","PandoraVillage_night","Pinocchio_Circus_Dark","Pinocchio_Circus_Light","Pinocchio_GeppettoAtleir","PoorBedroom","RainwolfHouse","Red","RoseGarden_Red","RoseGarden_White","RuralTown","Seaside_Daytime","Seaside_Night","Seaside_Sunset","SightWorld","SightWorld_Dark","Sky_daytime","Sky_sunset","SkyNight_NoStar","SkyNight_Star","SleepingBeauty_Hall","SleepingBeauty_Room","SleepingBeauty_RoseRoom","SnowSky_Daytime","SnowSky_Night","SnowyGrassland","SubStory2BgAnastasia","SubStory2MainBg","SubStory2MainBg_2","SubStory2MarketBg","SubStory2ReadBg","TabrisChaple_Default","TabrisChaple_Night","TalesLand_Default","TalesLand_Night","TalesLand_Past","TalesLand_PastBlur","TalesLand_Sunset","TalesLandArcade","Typhoon","UtilityRoom","Village_Default","Volcano","Volcano_default","White","WildValley","WinterTree_Hall_Daytime","WinterTree_Hall_Night","WinterTree_Memory","WinterTree_Memory_Snow","WinterTreeForest","WinterTreeForest_Dark","WinterTreeForest2_Dark","WinterTreeForest2_Fire","WinterTreeForest2_Flower","WritersRoom_dawn","WritersRoom_daytime","WritersRoom_default","WritersRoom_night","WritersRoom_rainy"],BACKGROUND_STATIC_MAP=new Map(BACKGROUND_STATIC_NAMES.map(n=>[n.toLowerCase(),n])),BACKGROUND_SPINE_NAMES=["ChapterEnding","PrologueDesk","PrologueDeskFemale","PrologueDeskMale","PrologueEfrat","PrologueEyes","PrologueParty","PrologueSleeping_Female","PrologueSleeping_Male","PrologueTrain_Female","PrologueTrain_Male"],BACKGROUND_SPINE_MAP=new Map(BACKGROUND_SPINE_NAMES.map(n=>[n.toLowerCase(),n]));
+const spineBackgroundCache=new Map(),activeBackgroundSpines=new Set();
+function getSpineBackground(folder){if(!spineBackgroundCache.has(folder))spineBackgroundCache.set(folder,createSpineBackground(folder,folder));return spineBackgroundCache.get(folder)}
+function resolveBackgroundLayer(raw){
+ let name=String(raw||'').trim().replace(/,\d+$/,'').replace(/\.png$/i,'');
+ if(!name||/^transparent$/i.test(name))return null;
+ const key=name.toLowerCase(),heroGender=gender?'Male':'Female';
+ if(key==='prologuedesk%writergender')name='PrologueDesk'+heroGender;
+ else if(key==='prologuesleeping%writergender')name='PrologueSleeping_'+heroGender;
+ else if(key==='prologuetrain%writergender')name='PrologueTrain_'+heroGender;
+ else if(key==='illust_c1_03_%writergender')name='Illust_C1_03_Writer'+heroGender;
+ const spineFolder=BACKGROUND_SPINE_MAP.get(name.toLowerCase());
+ if(spineFolder)return{type:'spine',name:spineFolder};
+ const staticName=BACKGROUND_STATIC_MAP.get(name.toLowerCase());
+ if(staticName)return{type:'image',name:staticName};
+ return null;
+}
+function appendStaticBackground(layer,item,zIndex,useBlur){
+ const wrap=document.createElement('div');wrap.className='bg-image-layer';wrap.style.zIndex=String(zIndex);
+ const leftUrl='./Background/'+encodeURIComponent(item.name+' (Left).png'),rightUrl='./Background/'+encodeURIComponent(item.name+' (Right).png');
+ if(useBlur){
+  const blur=document.createElement('div');blur.className='bg-blur';
+  const blurLeft=new Image(),blurRight=new Image();blurLeft.alt=blurRight.alt='';blurLeft.setAttribute('aria-hidden','true');blurRight.setAttribute('aria-hidden','true');
+  blurLeft.src=leftUrl;blurRight.src=rightUrl;blur.append(blurLeft,blurRight);wrap.append(blur);
+ }
+ const left=new Image(),right=new Image();left.alt=item.name+' background left';right.alt=item.name+' background right';
+ const onError=()=>{wrap.remove();console.warn('Background image pair failed to load:',item.name)};
+ left.onerror=onError;right.onerror=onError;left.src=leftUrl;right.src=rightUrl;wrap.append(left,right);layer.append(wrap);
+}
+
+function bg(){
+ const b=String(sc.bg||'').trim(),st=$('#st'),layer=$('#bg');
+ $('#bgn').textContent=(b?'🖼 '+b:'')+(sc.bgm?'  ♪ '+sc.bgm:'');
+ activeBackgroundSpines.forEach(p=>p.unmount());activeBackgroundSpines.clear();layer.innerHTML='';
+ if(!b){st.style.background='#111';return}
+ const hueValue=hue(b),lightness=/night|dark|cave|dungeon|ruin/i.test(b)?18:/sunset|evening/i.test(b)?40:46;
+ st.style.background=/black/i.test(b)?'#000':`linear-gradient(160deg,hsl(${hueValue},35%,${lightness}%),hsl(${(hueValue+50)%360},40%,${lightness-12}%))`;
+ const resolved=b.split('+').map(resolveBackgroundLayer).filter(Boolean);
+ if(!resolved.length)return;
+ let zIndex=0;
+ for(let i=resolved.length-1;i>=0;i--){
+  const item=resolved[i];
+  if(item.type==='image'){appendStaticBackground(layer,item,zIndex++,i===resolved.length-1);continue}
+  const wrap=document.createElement('div');wrap.className='bg-spine-layer';wrap.style.zIndex=String(zIndex++);
+  const placeholder=document.createElement('div');wrap.append(placeholder);layer.append(wrap);
+  const runtime=getSpineBackground(item.name);activeBackgroundSpines.add(runtime);runtime.mount(placeholder);
+ }
+}
+
 let activeStoryPortraits=new Set();
 function rch(){const c=$('#chars');c.innerHTML='';const nextPortraits=new Set(),by={};sc.ord.forEach(i=>{const o=sc.ch[i];if(o)(by[o.p]=by[o.p]||[]).push(i)});
  for(const p in by)by[p].forEach((i,j)=>{const o=sc.ch[i],nm=DB.P[i]||'#'+i,h=hue(nm),d=document.createElement('div');d.className='ch'+(sc.spk==i?' sp':'');d.style.left=`calc(${POS[p]||'50%'} + ${(j-(by[p].length-1)/2)*(by[p].length>1?9:0)}vw)`;
@@ -326,6 +381,86 @@ function createSpinePortrait(name,folder,testMode=false){
  }
  return{mount,setRenderMultiplier:value=>{const n=Number(value);if(!Number.isFinite(n))return renderMultiplier;renderMultiplier=Math.min(3,Math.max(.25,n));return renderMultiplier},getRenderMultiplier:()=>renderMultiplier,unmount:()=>{mounted=false;generation++;forcedAttachments.clear();if(frame)cancelAnimationFrame(frame);frame=0;try{ctx?.gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}canvas=null;ctx=null;shader=null;batcher=null;skeletonRenderer=null;assetManager=null;skeleton=null;state=null;bounds=null;fixedScale=0;ready=false;loading=false;failed=false;activeExpressionAnimation=null},setExpression,setAttachmentOverride,getAnimations:()=>ready?skeleton.data.animations.map(a=>a.name):[],hasFailed:()=>failed,setPaused:value=>{paused=!!value;last=performance.now()/1000;drawOnce();return paused},playAnimation:animation=>{if(!ready)return false;paused=false;state.clearTracks();skeleton.setToSetupPose();if(animation)state.setAnimation(0,animation,true);last=performance.now()/1000;return true}};
 }
+
+function createSpineBackground(name,folder){
+ let canvas=null,ctx=null,shader=null,batcher=null,skeletonRenderer=null,assetManager=null,skeleton=null,state=null,bounds=null,ready=false,loading=false,failed=false,last=0,frame=0,mounted=false,generation=0;
+ const assetBase='./Background/spines/'+folder+'/';
+ function mount(target){
+  mounted=true;
+  if(!canvas){canvas=document.createElement('canvas');canvas.className='bg-spine-canvas';canvas.setAttribute('aria-label',name+' Spine background')}
+  target.replaceWith(canvas);
+  if(ready){render();return}
+  if(loading||failed)return;
+  loading=true;
+  const token=++generation;
+  try{
+   ctx=new spine.ManagedWebGLRenderingContext(canvas,{alpha:true,premultipliedAlpha:true});
+   if(!ctx.gl)throw Error('WebGL unavailable');
+   shader=spine.Shader.newTwoColoredTextured(ctx);
+   batcher=new spine.PolygonBatcher(ctx);
+   skeletonRenderer=new spine.SkeletonRenderer(ctx);
+   assetManager=new spine.AssetManager(ctx,assetBase);
+   assetManager.loadBinary(name+'.skel');
+   assetManager.loadTextureAtlas(name+'.atlas');
+   poll(token);
+  }catch(e){failed=true;loading=false;console.error(name+' Spine background init failed:',e)}
+ }
+ function poll(token){
+  if(token!==generation||!mounted)return;
+  if(!assetManager.isLoadingComplete()){
+   if(assetManager.hasErrors()){failed=true;loading=false;console.error(name+' Spine background assets failed:',assetManager.getErrors());return}
+   setTimeout(()=>poll(token),80);return;
+  }
+  try{
+   const atlas=assetManager.require(name+'.atlas');
+   const loader=new spine.SkeletonBinary(new spine.AtlasAttachmentLoader(atlas));
+   loader.scale=1;
+   const data=loader.readSkeletonData(assetManager.require(name+'.skel'));
+   skeleton=new spine.Skeleton(data);
+   bounds=(()=>{
+    skeleton.setToSetupPose();skeleton.updateWorldTransform();
+    const offset=new spine.Vector2(),size=new spine.Vector2();
+    skeleton.getBounds(offset,size,[]);
+    return{offset,size};
+   })();
+   const stateData=new spine.AnimationStateData(data);
+   state=new spine.AnimationState(stateData);
+   const names=data.animations.map(a=>a.name);
+   const initial=names.find(n=>/^(idle|normal|default|loop)$/i.test(n))||names[0];
+   if(initial)state.setAnimation(0,initial,true);
+   ready=true;loading=false;last=performance.now()/1000;render();
+  }catch(e){failed=true;loading=false;console.error(name+' Spine background parse failed:',e)}
+ }
+ function render(){
+  if(!ready||!mounted)return;
+  if(!canvas?.isConnected){frame=0;return}
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+  const pixelRatio=Math.min((window.devicePixelRatio||1)*1.5,4);
+  if(canvas.width!==Math.round(w*pixelRatio)||canvas.height!==Math.round(h*pixelRatio)){
+   canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio);
+  }
+  const gl=ctx.gl;
+  gl.viewport(0,0,canvas.width,canvas.height);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  const now=performance.now()/1000,delta=Math.min(.05,Math.max(0,now-last));last=now;
+  state.update(delta);state.apply(skeleton);skeleton.updateWorldTransform();
+  const bw=Math.max(1,bounds.size.x),bh=Math.max(1,bounds.size.y),scale=Math.max(w/bw,h/bh);
+  const viewW=w/scale,viewH=h/scale,cx=bounds.offset.x+bounds.size.x/2,cy=bounds.offset.y+bounds.size.y/2;
+  const mvp=new spine.Matrix4();
+  mvp.ortho2d(cx-viewW/2,cy-viewH/2,viewW,viewH);
+  shader.bind();shader.setUniformi(spine.Shader.SAMPLER,0);shader.setUniform4x4f(spine.Shader.MVP_MATRIX,mvp.values);
+  batcher.begin(shader);skeletonRenderer.premultipliedAlpha=true;skeletonRenderer.draw(batcher,skeleton);batcher.end();shader.unbind();
+  frame=requestAnimationFrame(render);
+ }
+ function unmount(){
+  mounted=false;generation++;
+  if(frame)cancelAnimationFrame(frame);frame=0;
+  try{ctx?.gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
+  canvas=null;ctx=null;shader=null;batcher=null;skeletonRenderer=null;assetManager=null;skeleton=null;state=null;bounds=null;ready=false;loading=false;failed=false;
+ }
+ return{mount,unmount,hasFailed:()=>failed};
+}
+
 const CeciliaSpine=createSpinePortrait('Cecilia','Cecilia');
 const WriterMaleSpine=createSpinePortrait('WriterMale','WriterMale');
 const WriterFemaleSpine=createSpinePortrait('WriterFemale','WriterFemale');
@@ -348,7 +483,7 @@ $('#bk').onclick=()=>{clearTimeout(tmr);clearInterval(typ);typ=null;stopAudio();
 $('#pv').onclick=()=>go(-1);$('#nxs').onclick=$('#e1').onclick=()=>go(1);$('#e2').onclick=()=>$('#bk').click();$('#b1').onclick=back;
 $('#b2').onclick=()=>{const l=$('#lg');if(l.style.display=='block')return l.style.display='none';l.innerHTML=sc.log.map(x=>`<p>${x[0]?'<b>'+(x[0]===UI.ko.choice?t('choice'):x[0])+'</b> ':''}${x[1].replace(/\n/g,' ')}</p>`).join('')||'<p>'+t('noLog')+'</p>';l.style.display='block';l.scrollTop=1e9};
 $('#b3').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);aut()};$('#b4').onclick=e=>{skip=!skip;e.target.classList.toggle('on',skip);if(skip&&typ)window._f();aut()};
-$('#b5').onclick=e=>{gender=1-gender;e.target.textContent=gender?t('heroMale'):t('heroFemale');rch()};
+$('#b5').onclick=e=>{gender=1-gender;e.target.textContent=gender?t('heroMale'):t('heroFemale');rch();if(/%WriterGender/i.test(String(sc.bg||'')))bg()};
 function setMasterVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)||0));if(bgmAudio)bgmAudio.volume=masterVolume;sfxAudios.forEach(a=>a.volume=masterVolume);$('#vol').value=masterVolume;$('#volpct').textContent=Math.round(masterVolume*100)+'%';$('#volctl').firstChild.textContent=masterVolume===0?'🔇 ':masterVolume<0.5?'🔉 ':'🔊 ';try{localStorage.setItem('masterVolume',String(masterVolume))}catch(e){}}
 $('#vol').oninput=e=>setMasterVolume(e.target.value);setMasterVolume(masterVolume);
 const ASSET_CACHE='trrpg-story-assets-v1';

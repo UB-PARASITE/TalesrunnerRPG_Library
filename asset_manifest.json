@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "totalBytes": 1407660726,
+  "totalBytes": 1635394627,
   "files": [
     {
       "url": "./Background/Library_Default (Left).png",
@@ -3137,6 +3137,1862 @@
     {
       "url": "./TextAsset/Text_Writer_loc_kor.txt",
       "size": 24
+    },
+    {
+      "url": "./Background/Alice_Forest (Left).png",
+      "size": 682771
+    },
+    {
+      "url": "./Background/Alice_Forest (Right).png",
+      "size": 796354
+    },
+    {
+      "url": "./Background/Alice_QueenHeartCastle (Left).png",
+      "size": 697265
+    },
+    {
+      "url": "./Background/Alice_QueenHeartCastle (Right).png",
+      "size": 710612
+    },
+    {
+      "url": "./Background/AngelCity_Chapel (Left).png",
+      "size": 548902
+    },
+    {
+      "url": "./Background/AngelCity_Chapel (Right).png",
+      "size": 635411
+    },
+    {
+      "url": "./Background/BackgroundAlchemy (Left).png",
+      "size": 625927
+    },
+    {
+      "url": "./Background/BackgroundAlchemy (Right).png",
+      "size": 619821
+    },
+    {
+      "url": "./Background/BackgroundArena (Left).png",
+      "size": 398414
+    },
+    {
+      "url": "./Background/BackgroundArena (Right).png",
+      "size": 311898
+    },
+    {
+      "url": "./Background/BackgroundArena_Night (Left).png",
+      "size": 879489
+    },
+    {
+      "url": "./Background/BackgroundArena_Night (Right).png",
+      "size": 747139
+    },
+    {
+      "url": "./Background/BackgroundBlue (Left).png",
+      "size": 49387
+    },
+    {
+      "url": "./Background/BackgroundBlue (Right).png",
+      "size": 45883
+    },
+    {
+      "url": "./Background/BaseCamp (Left).png",
+      "size": 369950
+    },
+    {
+      "url": "./Background/BaseCamp (Right).png",
+      "size": 438131
+    },
+    {
+      "url": "./Background/BaseCamp_Daytime (Left).png",
+      "size": 534863
+    },
+    {
+      "url": "./Background/BaseCamp_Daytime (Right).png",
+      "size": 467280
+    },
+    {
+      "url": "./Background/BaseCamp_In (Left).png",
+      "size": 369950
+    },
+    {
+      "url": "./Background/BaseCamp_In (Right).png",
+      "size": 438131
+    },
+    {
+      "url": "./Background/BaseCamp_Night (Left).png",
+      "size": 489358
+    },
+    {
+      "url": "./Background/BaseCamp_Night (Right).png",
+      "size": 382138
+    },
+    {
+      "url": "./Background/BgAnastasia (Left).png",
+      "size": 418663
+    },
+    {
+      "url": "./Background/BgAnastasia (Right).png",
+      "size": 422396
+    },
+    {
+      "url": "./Background/BgFlare (Left).png",
+      "size": 519018
+    },
+    {
+      "url": "./Background/BgFlare (Right).png",
+      "size": 550716
+    },
+    {
+      "url": "./Background/BgFlorence (Left).png",
+      "size": 689104
+    },
+    {
+      "url": "./Background/BgFlorence (Right).png",
+      "size": 880526
+    },
+    {
+      "url": "./Background/BgGachaKai (Left).png",
+      "size": 355181
+    },
+    {
+      "url": "./Background/BgGachaKai (Right).png",
+      "size": 328610
+    },
+    {
+      "url": "./Background/BgGachaVera (Left).png",
+      "size": 262064
+    },
+    {
+      "url": "./Background/BgGachaVera (Right).png",
+      "size": 425138
+    },
+    {
+      "url": "./Background/BgHaru (Left).png",
+      "size": 325265
+    },
+    {
+      "url": "./Background/BgHaru (Right).png",
+      "size": 406913
+    },
+    {
+      "url": "./Background/BgJanedoe (Left).png",
+      "size": 378257
+    },
+    {
+      "url": "./Background/BgJanedoe (Right).png",
+      "size": 391485
+    },
+    {
+      "url": "./Background/BgKai (Left).png",
+      "size": 660082
+    },
+    {
+      "url": "./Background/BgKai (Right).png",
+      "size": 673585
+    },
+    {
+      "url": "./Background/BgLeila (Left).png",
+      "size": 559885
+    },
+    {
+      "url": "./Background/BgLeila (Right).png",
+      "size": 548350
+    },
+    {
+      "url": "./Background/BgLina (Left).png",
+      "size": 372093
+    },
+    {
+      "url": "./Background/BgLina (Right).png",
+      "size": 483579
+    },
+    {
+      "url": "./Background/BgLucian (Left).png",
+      "size": 404382
+    },
+    {
+      "url": "./Background/BgLucian (Right).png",
+      "size": 437465
+    },
+    {
+      "url": "./Background/BgLuna (Left).png",
+      "size": 747558
+    },
+    {
+      "url": "./Background/BgLuna (Right).png",
+      "size": 684518
+    },
+    {
+      "url": "./Background/BgMaximilien (Left).png",
+      "size": 367979
+    },
+    {
+      "url": "./Background/BgMaximilien (Right).png",
+      "size": 437575
+    },
+    {
+      "url": "./Background/BgMingming (Left).png",
+      "size": 435027
+    },
+    {
+      "url": "./Background/BgMingming (Right).png",
+      "size": 528036
+    },
+    {
+      "url": "./Background/BgMonica (Left).png",
+      "size": 366260
+    },
+    {
+      "url": "./Background/BgMonica (Right).png",
+      "size": 448339
+    },
+    {
+      "url": "./Background/BgOphelia (Left).png",
+      "size": 580240
+    },
+    {
+      "url": "./Background/BgOphelia (Right).png",
+      "size": 508838
+    },
+    {
+      "url": "./Background/BgPeachCrush (Left).png",
+      "size": 426758
+    },
+    {
+      "url": "./Background/BgPeachCrush (Right).png",
+      "size": 468802
+    },
+    {
+      "url": "./Background/BgQueenHeart (Left).png",
+      "size": 451195
+    },
+    {
+      "url": "./Background/BgQueenHeart (Right).png",
+      "size": 478407
+    },
+    {
+      "url": "./Background/BgSasha (Left).png",
+      "size": 683971
+    },
+    {
+      "url": "./Background/BgSasha (Right).png",
+      "size": 818646
+    },
+    {
+      "url": "./Background/BgSaya (Left).png",
+      "size": 839712
+    },
+    {
+      "url": "./Background/BgSaya (Right).png",
+      "size": 778257
+    },
+    {
+      "url": "./Background/BgSophie (Left).png",
+      "size": 711969
+    },
+    {
+      "url": "./Background/BgSophie (Right).png",
+      "size": 795367
+    },
+    {
+      "url": "./Background/BgWitchCecilia (Left).png",
+      "size": 570130
+    },
+    {
+      "url": "./Background/BgWitchCecilia (Right).png",
+      "size": 675014
+    },
+    {
+      "url": "./Background/BirthdayRoom (Left).png",
+      "size": 536585
+    },
+    {
+      "url": "./Background/BirthdayRoom (Right).png",
+      "size": 506673
+    },
+    {
+      "url": "./Background/Black (Left).png",
+      "size": 494
+    },
+    {
+      "url": "./Background/Black (Right).png",
+      "size": 494
+    },
+    {
+      "url": "./Background/Cabin_Default (Left).png",
+      "size": 488483
+    },
+    {
+      "url": "./Background/Cabin_Default (Right).png",
+      "size": 435034
+    },
+    {
+      "url": "./Background/Cafeteria (Left).png",
+      "size": 496094
+    },
+    {
+      "url": "./Background/Cafeteria (Right).png",
+      "size": 470917
+    },
+    {
+      "url": "./Background/Campfire_Off (Left).png",
+      "size": 519360
+    },
+    {
+      "url": "./Background/Campfire_Off (Right).png",
+      "size": 416405
+    },
+    {
+      "url": "./Background/Campfire_On (Left).png",
+      "size": 546442
+    },
+    {
+      "url": "./Background/Campfire_On (Right).png",
+      "size": 467523
+    },
+    {
+      "url": "./Background/Cave_Default (Left).png",
+      "size": 514385
+    },
+    {
+      "url": "./Background/Cave_Default (Right).png",
+      "size": 456156
+    },
+    {
+      "url": "./Background/Cemetry (Left).png",
+      "size": 371236
+    },
+    {
+      "url": "./Background/Cemetry (Right).png",
+      "size": 409999
+    },
+    {
+      "url": "./Background/Cliff (Left).png",
+      "size": 650221
+    },
+    {
+      "url": "./Background/Cliff (Right).png",
+      "size": 505771
+    },
+    {
+      "url": "./Background/DnDroom_Dark (Left).png",
+      "size": 324288
+    },
+    {
+      "url": "./Background/DnDroom_Dark (Right).png",
+      "size": 308430
+    },
+    {
+      "url": "./Background/DnDroom_Default (Left).png",
+      "size": 461321
+    },
+    {
+      "url": "./Background/DnDroom_Default (Right).png",
+      "size": 467002
+    },
+    {
+      "url": "./Background/ElimsRoom_Clean (Left).png",
+      "size": 447803
+    },
+    {
+      "url": "./Background/ElimsRoom_Clean (Right).png",
+      "size": 352434
+    },
+    {
+      "url": "./Background/ElimsRoom_Default (Left).png",
+      "size": 498883
+    },
+    {
+      "url": "./Background/ElimsRoom_Default (Right).png",
+      "size": 425057
+    },
+    {
+      "url": "./Background/Event001_BeachCamp (Left).png",
+      "size": 609481
+    },
+    {
+      "url": "./Background/Event001_BeachCamp (Right).png",
+      "size": 406818
+    },
+    {
+      "url": "./Background/Event001_BeachDaytime (Left).png",
+      "size": 597917
+    },
+    {
+      "url": "./Background/Event001_BeachDaytime (Right).png",
+      "size": 411554
+    },
+    {
+      "url": "./Background/Event001_BeachNight (Left).png",
+      "size": 509610
+    },
+    {
+      "url": "./Background/Event001_BeachNight (Right).png",
+      "size": 400213
+    },
+    {
+      "url": "./Background/Event001_SeaDaytime (Left).png",
+      "size": 425498
+    },
+    {
+      "url": "./Background/Event001_SeaDaytime (Right).png",
+      "size": 477665
+    },
+    {
+      "url": "./Background/Event001_SeaNight (Left).png",
+      "size": 539643
+    },
+    {
+      "url": "./Background/Event001_SeaNight (Right).png",
+      "size": 437186
+    },
+    {
+      "url": "./Background/EventBackgroundBg (Left).png",
+      "size": 428913
+    },
+    {
+      "url": "./Background/EventBackgroundBg (Right).png",
+      "size": 371305
+    },
+    {
+      "url": "./Background/FleurGarden (Left).png",
+      "size": 978094
+    },
+    {
+      "url": "./Background/FleurGarden (Right).png",
+      "size": 759922
+    },
+    {
+      "url": "./Background/FlowerGarden (Left).png",
+      "size": 729717
+    },
+    {
+      "url": "./Background/FlowerGarden (Right).png",
+      "size": 611541
+    },
+    {
+      "url": "./Background/FlowerVillage_Default (Left).png",
+      "size": 709362
+    },
+    {
+      "url": "./Background/FlowerVillage_Default (Right).png",
+      "size": 486526
+    },
+    {
+      "url": "./Background/FlowerVillage_SnowDaytime (Left).png",
+      "size": 629053
+    },
+    {
+      "url": "./Background/FlowerVillage_SnowDaytime (Right).png",
+      "size": 484291
+    },
+    {
+      "url": "./Background/FlowerVillage_SnowNight (Left).png",
+      "size": 515459
+    },
+    {
+      "url": "./Background/FlowerVillage_SnowNight (Right).png",
+      "size": 416956
+    },
+    {
+      "url": "./Background/ForestDark_Default (Left).png",
+      "size": 511860
+    },
+    {
+      "url": "./Background/ForestDark_Default (Right).png",
+      "size": 446136
+    },
+    {
+      "url": "./Background/ForestDark_Dessert (Left).png",
+      "size": 557682
+    },
+    {
+      "url": "./Background/ForestDark_Dessert (Right).png",
+      "size": 494889
+    },
+    {
+      "url": "./Background/ForestDark_House (Left).png",
+      "size": 624509
+    },
+    {
+      "url": "./Background/ForestDark_House (Right).png",
+      "size": 486183
+    },
+    {
+      "url": "./Background/Forest_Daytime (Left).png",
+      "size": 707487
+    },
+    {
+      "url": "./Background/Forest_Daytime (Right).png",
+      "size": 660718
+    },
+    {
+      "url": "./Background/Forest_Default (Left).png",
+      "size": 646480
+    },
+    {
+      "url": "./Background/Forest_Default (Right).png",
+      "size": 618517
+    },
+    {
+      "url": "./Background/Forest_Sunset (Left).png",
+      "size": 682856
+    },
+    {
+      "url": "./Background/Forest_Sunset (Right).png",
+      "size": 659390
+    },
+    {
+      "url": "./Background/Genesis3_LightBringer (Left).png",
+      "size": 655837
+    },
+    {
+      "url": "./Background/Genesis3_LightBringer (Right).png",
+      "size": 496595
+    },
+    {
+      "url": "./Background/Genesis3_ShivanShmitter_inside (Left).png",
+      "size": 313807
+    },
+    {
+      "url": "./Background/Genesis3_ShivanShmitter_inside (Right).png",
+      "size": 316572
+    },
+    {
+      "url": "./Background/Genesis3_ShivanShmitter_outside (Left).png",
+      "size": 646160
+    },
+    {
+      "url": "./Background/Genesis3_ShivanShmitter_outside (Right).png",
+      "size": 536427
+    },
+    {
+      "url": "./Background/Genesis3_Zamakhshari (Left).png",
+      "size": 480237
+    },
+    {
+      "url": "./Background/Genesis3_Zamakhshari (Right).png",
+      "size": 373160
+    },
+    {
+      "url": "./Background/Genesis3_ZamakhshariTemple (Left).png",
+      "size": 521232
+    },
+    {
+      "url": "./Background/Genesis3_ZamakhshariTemple (Right).png",
+      "size": 527589
+    },
+    {
+      "url": "./Background/Genesis3_desert_default (Left).png",
+      "size": 446549
+    },
+    {
+      "url": "./Background/Genesis3_desert_default (Right).png",
+      "size": 338596
+    },
+    {
+      "url": "./Background/Genesis3_desert_night (Left).png",
+      "size": 313983
+    },
+    {
+      "url": "./Background/Genesis3_desert_night (Right).png",
+      "size": 276072
+    },
+    {
+      "url": "./Background/Hall_Default (Left).png",
+      "size": 569858
+    },
+    {
+      "url": "./Background/Hall_Default (Right).png",
+      "size": 637274
+    },
+    {
+      "url": "./Background/Hall_Destroyed (Left).png",
+      "size": 643014
+    },
+    {
+      "url": "./Background/Hall_Destroyed (Right).png",
+      "size": 556108
+    },
+    {
+      "url": "./Background/HenryCastleHall (Left).png",
+      "size": 458690
+    },
+    {
+      "url": "./Background/HenryCastleHall (Right).png",
+      "size": 536646
+    },
+    {
+      "url": "./Background/HenryGarden_Daytime (Left).png",
+      "size": 949022
+    },
+    {
+      "url": "./Background/HenryGarden_Daytime (Right).png",
+      "size": 823094
+    },
+    {
+      "url": "./Background/HenryGarden_Night (Left).png",
+      "size": 524001
+    },
+    {
+      "url": "./Background/HenryGarden_Night (Right).png",
+      "size": 644612
+    },
+    {
+      "url": "./Background/HenryGarden_Sunset (Left).png",
+      "size": 801715
+    },
+    {
+      "url": "./Background/HenryGarden_Sunset (Right).png",
+      "size": 706613
+    },
+    {
+      "url": "./Background/Illust_C0_00_00 (Left).png",
+      "size": 554961
+    },
+    {
+      "url": "./Background/Illust_C0_00_00 (Right).png",
+      "size": 392814
+    },
+    {
+      "url": "./Background/Illust_C0_01_00 (Left).png",
+      "size": 314567
+    },
+    {
+      "url": "./Background/Illust_C0_01_00 (Right).png",
+      "size": 129993
+    },
+    {
+      "url": "./Background/Illust_C0_01_01 (Left).png",
+      "size": 106011
+    },
+    {
+      "url": "./Background/Illust_C0_01_01 (Right).png",
+      "size": 100953
+    },
+    {
+      "url": "./Background/Illust_C0_01_02 (Left).png",
+      "size": 58694
+    },
+    {
+      "url": "./Background/Illust_C0_01_02 (Right).png",
+      "size": 76877
+    },
+    {
+      "url": "./Background/Illust_C0_02_00 (Left).png",
+      "size": 590566
+    },
+    {
+      "url": "./Background/Illust_C0_02_00 (Right).png",
+      "size": 567168
+    },
+    {
+      "url": "./Background/Illust_C0_02_01 (Left).png",
+      "size": 1340146
+    },
+    {
+      "url": "./Background/Illust_C0_02_01 (Right).png",
+      "size": 1248048
+    },
+    {
+      "url": "./Background/Illust_C0_02_02 (Left).png",
+      "size": 1195061
+    },
+    {
+      "url": "./Background/Illust_C0_02_02 (Right).png",
+      "size": 1157931
+    },
+    {
+      "url": "./Background/Illust_C0_03_01 (Left).png",
+      "size": 756635
+    },
+    {
+      "url": "./Background/Illust_C0_03_01 (Right).png",
+      "size": 754200
+    },
+    {
+      "url": "./Background/Illust_C0_03_02 (Left).png",
+      "size": 840461
+    },
+    {
+      "url": "./Background/Illust_C0_03_02 (Right).png",
+      "size": 821489
+    },
+    {
+      "url": "./Background/Illust_C0_03_03 (Left).png",
+      "size": 1118956
+    },
+    {
+      "url": "./Background/Illust_C0_03_03 (Right).png",
+      "size": 1151959
+    },
+    {
+      "url": "./Background/Illust_C0_03_04 (Left).png",
+      "size": 1096683
+    },
+    {
+      "url": "./Background/Illust_C0_03_04 (Right).png",
+      "size": 1100883
+    },
+    {
+      "url": "./Background/Illust_C0_04_01 (Left).png",
+      "size": 832972
+    },
+    {
+      "url": "./Background/Illust_C0_04_01 (Right).png",
+      "size": 810918
+    },
+    {
+      "url": "./Background/Illust_C0_04_02 (Left).png",
+      "size": 762823
+    },
+    {
+      "url": "./Background/Illust_C0_04_02 (Right).png",
+      "size": 812189
+    },
+    {
+      "url": "./Background/Illust_C0_04_03 (Left).png",
+      "size": 1136868
+    },
+    {
+      "url": "./Background/Illust_C0_04_03 (Right).png",
+      "size": 1129734
+    },
+    {
+      "url": "./Background/Illust_C0_04_04 (Left).png",
+      "size": 1079656
+    },
+    {
+      "url": "./Background/Illust_C0_04_04 (Right).png",
+      "size": 1097355
+    },
+    {
+      "url": "./Background/Illust_C0_05_04 (Left).png",
+      "size": 460947
+    },
+    {
+      "url": "./Background/Illust_C0_05_04 (Right).png",
+      "size": 433079
+    },
+    {
+      "url": "./Background/Illust_C0_06_01 (Left).png",
+      "size": 476749
+    },
+    {
+      "url": "./Background/Illust_C0_06_01 (Right).png",
+      "size": 447575
+    },
+    {
+      "url": "./Background/Illust_C0_06_02 (Left).png",
+      "size": 519690
+    },
+    {
+      "url": "./Background/Illust_C0_06_02 (Right).png",
+      "size": 558178
+    },
+    {
+      "url": "./Background/Illust_C0_Desk (Left).png",
+      "size": 307352
+    },
+    {
+      "url": "./Background/Illust_C0_Desk (Right).png",
+      "size": 337812
+    },
+    {
+      "url": "./Background/Illust_C1_00 (Left).png",
+      "size": 501012
+    },
+    {
+      "url": "./Background/Illust_C1_00 (Right).png",
+      "size": 477845
+    },
+    {
+      "url": "./Background/Illust_C1_01 (Left).png",
+      "size": 347419
+    },
+    {
+      "url": "./Background/Illust_C1_01 (Right).png",
+      "size": 573669
+    },
+    {
+      "url": "./Background/Illust_C1_02 (Left).png",
+      "size": 817180
+    },
+    {
+      "url": "./Background/Illust_C1_02 (Right).png",
+      "size": 903486
+    },
+    {
+      "url": "./Background/Illust_C1_03_WriterFemale (Left).png",
+      "size": 605480
+    },
+    {
+      "url": "./Background/Illust_C1_03_WriterFemale (Right).png",
+      "size": 603926
+    },
+    {
+      "url": "./Background/Illust_C1_03_WriterMale (Left).png",
+      "size": 644344
+    },
+    {
+      "url": "./Background/Illust_C1_03_WriterMale (Right).png",
+      "size": 606418
+    },
+    {
+      "url": "./Background/Illust_C2_01 (Left).png",
+      "size": 623294
+    },
+    {
+      "url": "./Background/Illust_C2_01 (Right).png",
+      "size": 642427
+    },
+    {
+      "url": "./Background/Illust_C3_01 (Left).png",
+      "size": 686713
+    },
+    {
+      "url": "./Background/Illust_C3_01 (Right).png",
+      "size": 838249
+    },
+    {
+      "url": "./Background/Illust_C4_01 (Left).png",
+      "size": 727072
+    },
+    {
+      "url": "./Background/Illust_C4_01 (Right).png",
+      "size": 626717
+    },
+    {
+      "url": "./Background/Illust_C5_01 (Left).png",
+      "size": 617995
+    },
+    {
+      "url": "./Background/Illust_C5_01 (Right).png",
+      "size": 472904
+    },
+    {
+      "url": "./Background/Illust_C5_02_01 (Left).png",
+      "size": 535078
+    },
+    {
+      "url": "./Background/Illust_C5_02_01 (Right).png",
+      "size": 607109
+    },
+    {
+      "url": "./Background/Illust_C5_02_02 (Left).png",
+      "size": 633276
+    },
+    {
+      "url": "./Background/Illust_C5_02_02 (Right).png",
+      "size": 740671
+    },
+    {
+      "url": "./Background/Illust_C6_01 (Left).png",
+      "size": 831680
+    },
+    {
+      "url": "./Background/Illust_C6_01 (Right).png",
+      "size": 950080
+    },
+    {
+      "url": "./Background/Illust_C7_01 (Left).png",
+      "size": 734027
+    },
+    {
+      "url": "./Background/Illust_C7_01 (Right).png",
+      "size": 637795
+    },
+    {
+      "url": "./Background/Illust_C8_01 (Left).png",
+      "size": 732019
+    },
+    {
+      "url": "./Background/Illust_C8_01 (Right).png",
+      "size": 679804
+    },
+    {
+      "url": "./Background/Illust_C9_01 (Left).png",
+      "size": 639639
+    },
+    {
+      "url": "./Background/Illust_C9_01 (Right).png",
+      "size": 553831
+    },
+    {
+      "url": "./Background/Illust_C9_02 (Left).png",
+      "size": 468055
+    },
+    {
+      "url": "./Background/Illust_C9_02 (Right).png",
+      "size": 441996
+    },
+    {
+      "url": "./Background/Illust_C9_03 (Left).png",
+      "size": 634304
+    },
+    {
+      "url": "./Background/Illust_C9_03 (Right).png",
+      "size": 684346
+    },
+    {
+      "url": "./Background/Illust_EfratSpace (Left).png",
+      "size": 30206
+    },
+    {
+      "url": "./Background/Illust_EfratSpace (Right).png",
+      "size": 31791
+    },
+    {
+      "url": "./Background/Illust_S3_01 (Left).png",
+      "size": 839482
+    },
+    {
+      "url": "./Background/Illust_S3_01 (Right).png",
+      "size": 825908
+    },
+    {
+      "url": "./Background/InFrontOfThatchedHouse_Default (Left).png",
+      "size": 644536
+    },
+    {
+      "url": "./Background/InFrontOfThatchedHouse_Default (Right).png",
+      "size": 611009
+    },
+    {
+      "url": "./Background/InFrontOfThatchedHouse_Night (Left).png",
+      "size": 367648
+    },
+    {
+      "url": "./Background/InFrontOfThatchedHouse_Night (Right).png",
+      "size": 377986
+    },
+    {
+      "url": "./Background/JScompany (Left).png",
+      "size": 468584
+    },
+    {
+      "url": "./Background/JScompany (Right).png",
+      "size": 613738
+    },
+    {
+      "url": "./Background/JargalHome (Left).png",
+      "size": 528764
+    },
+    {
+      "url": "./Background/JargalHome (Right).png",
+      "size": 488282
+    },
+    {
+      "url": "./Background/KismetShelter (Left).png",
+      "size": 424654
+    },
+    {
+      "url": "./Background/KismetShelter (Right).png",
+      "size": 443197
+    },
+    {
+      "url": "./Background/Library (Left).png",
+      "size": 198397
+    },
+    {
+      "url": "./Background/Library (Right).png",
+      "size": 216676
+    },
+    {
+      "url": "./Background/Library_Light (Left).png",
+      "size": 580928
+    },
+    {
+      "url": "./Background/Library_Light (Right).png",
+      "size": 625637
+    },
+    {
+      "url": "./Background/MarieLivingRoom_Daytime (Left).png",
+      "size": 575080
+    },
+    {
+      "url": "./Background/MarieLivingRoom_Daytime (Right).png",
+      "size": 458342
+    },
+    {
+      "url": "./Background/MarieLivingRoom_Night (Left).png",
+      "size": 519596
+    },
+    {
+      "url": "./Background/MarieLivingRoom_Night (Right).png",
+      "size": 418766
+    },
+    {
+      "url": "./Background/MaximilienHouse (Left).png",
+      "size": 344098
+    },
+    {
+      "url": "./Background/MaximilienHouse (Right).png",
+      "size": 346615
+    },
+    {
+      "url": "./Background/NightForest_Default (Left).png",
+      "size": 515083
+    },
+    {
+      "url": "./Background/NightForest_Default (Right).png",
+      "size": 403076
+    },
+    {
+      "url": "./Background/OrientalVillage_Daytime (Left).png",
+      "size": 464655
+    },
+    {
+      "url": "./Background/OrientalVillage_Daytime (Right).png",
+      "size": 530597
+    },
+    {
+      "url": "./Background/OrientalVillage_FESNight (Left).png",
+      "size": 352287
+    },
+    {
+      "url": "./Background/OrientalVillage_FESNight (Right).png",
+      "size": 374206
+    },
+    {
+      "url": "./Background/OrientalVillage_Night (Left).png",
+      "size": 274750
+    },
+    {
+      "url": "./Background/OrientalVillage_Night (Right).png",
+      "size": 302668
+    },
+    {
+      "url": "./Background/OrientalVillage_Past (Left).png",
+      "size": 408615
+    },
+    {
+      "url": "./Background/OrientalVillage_Past (Right).png",
+      "size": 462503
+    },
+    {
+      "url": "./Background/PainterdWorld (Left).png",
+      "size": 890754
+    },
+    {
+      "url": "./Background/PainterdWorld (Right).png",
+      "size": 926952
+    },
+    {
+      "url": "./Background/PandoraForest (Left).png",
+      "size": 677491
+    },
+    {
+      "url": "./Background/PandoraForest (Right).png",
+      "size": 803664
+    },
+    {
+      "url": "./Background/PandoraForest_foot (Left).png",
+      "size": 677674
+    },
+    {
+      "url": "./Background/PandoraForest_foot (Right).png",
+      "size": 804406
+    },
+    {
+      "url": "./Background/PandoraGrassland_daytime (Left).png",
+      "size": 716466
+    },
+    {
+      "url": "./Background/PandoraGrassland_daytime (Right).png",
+      "size": 831136
+    },
+    {
+      "url": "./Background/PandoraGrassland_night (Left).png",
+      "size": 595681
+    },
+    {
+      "url": "./Background/PandoraGrassland_night (Right).png",
+      "size": 680604
+    },
+    {
+      "url": "./Background/PandoraVillage_daytime (Left).png",
+      "size": 525072
+    },
+    {
+      "url": "./Background/PandoraVillage_daytime (Right).png",
+      "size": 649257
+    },
+    {
+      "url": "./Background/PandoraVillage_night (Left).png",
+      "size": 528436
+    },
+    {
+      "url": "./Background/PandoraVillage_night (Right).png",
+      "size": 494831
+    },
+    {
+      "url": "./Background/Pinocchio_Circus_Dark (Left).png",
+      "size": 314853
+    },
+    {
+      "url": "./Background/Pinocchio_Circus_Dark (Right).png",
+      "size": 290219
+    },
+    {
+      "url": "./Background/Pinocchio_Circus_Light (Left).png",
+      "size": 571282
+    },
+    {
+      "url": "./Background/Pinocchio_Circus_Light (Right).png",
+      "size": 558758
+    },
+    {
+      "url": "./Background/Pinocchio_GeppettoAtleir (Left).png",
+      "size": 589561
+    },
+    {
+      "url": "./Background/Pinocchio_GeppettoAtleir (Right).png",
+      "size": 542885
+    },
+    {
+      "url": "./Background/PoorBedroom (Left).png",
+      "size": 313155
+    },
+    {
+      "url": "./Background/PoorBedroom (Right).png",
+      "size": 378087
+    },
+    {
+      "url": "./Background/RainwolfHouse (Left).png",
+      "size": 571211
+    },
+    {
+      "url": "./Background/RainwolfHouse (Right).png",
+      "size": 620347
+    },
+    {
+      "url": "./Background/Red (Left).png",
+      "size": 494
+    },
+    {
+      "url": "./Background/Red (Right).png",
+      "size": 494
+    },
+    {
+      "url": "./Background/RoseGarden_Red (Left).png",
+      "size": 521272
+    },
+    {
+      "url": "./Background/RoseGarden_Red (Right).png",
+      "size": 554724
+    },
+    {
+      "url": "./Background/RoseGarden_White (Left).png",
+      "size": 556234
+    },
+    {
+      "url": "./Background/RoseGarden_White (Right).png",
+      "size": 587867
+    },
+    {
+      "url": "./Background/RuralTown (Left).png",
+      "size": 828719
+    },
+    {
+      "url": "./Background/RuralTown (Right).png",
+      "size": 772266
+    },
+    {
+      "url": "./Background/Seaside_Daytime (Left).png",
+      "size": 669979
+    },
+    {
+      "url": "./Background/Seaside_Daytime (Right).png",
+      "size": 443689
+    },
+    {
+      "url": "./Background/Seaside_Night (Left).png",
+      "size": 673546
+    },
+    {
+      "url": "./Background/Seaside_Night (Right).png",
+      "size": 481239
+    },
+    {
+      "url": "./Background/Seaside_Sunset (Left).png",
+      "size": 656041
+    },
+    {
+      "url": "./Background/Seaside_Sunset (Right).png",
+      "size": 422887
+    },
+    {
+      "url": "./Background/SightWorld (Left).png",
+      "size": 411180
+    },
+    {
+      "url": "./Background/SightWorld (Right).png",
+      "size": 399725
+    },
+    {
+      "url": "./Background/SightWorld_Dark (Left).png",
+      "size": 209405
+    },
+    {
+      "url": "./Background/SightWorld_Dark (Right).png",
+      "size": 214741
+    },
+    {
+      "url": "./Background/SkyNight_NoStar (Left).png",
+      "size": 194823
+    },
+    {
+      "url": "./Background/SkyNight_NoStar (Right).png",
+      "size": 208624
+    },
+    {
+      "url": "./Background/SkyNight_Star (Left).png",
+      "size": 381533
+    },
+    {
+      "url": "./Background/SkyNight_Star (Right).png",
+      "size": 445486
+    },
+    {
+      "url": "./Background/Sky_daytime (Left).png",
+      "size": 436285
+    },
+    {
+      "url": "./Background/Sky_daytime (Right).png",
+      "size": 481398
+    },
+    {
+      "url": "./Background/Sky_sunset (Left).png",
+      "size": 446808
+    },
+    {
+      "url": "./Background/Sky_sunset (Right).png",
+      "size": 460901
+    },
+    {
+      "url": "./Background/SleepingBeauty_Hall (Left).png",
+      "size": 720833
+    },
+    {
+      "url": "./Background/SleepingBeauty_Hall (Right).png",
+      "size": 529015
+    },
+    {
+      "url": "./Background/SleepingBeauty_Room (Left).png",
+      "size": 633470
+    },
+    {
+      "url": "./Background/SleepingBeauty_Room (Right).png",
+      "size": 660808
+    },
+    {
+      "url": "./Background/SleepingBeauty_RoseRoom (Left).png",
+      "size": 501603
+    },
+    {
+      "url": "./Background/SleepingBeauty_RoseRoom (Right).png",
+      "size": 569607
+    },
+    {
+      "url": "./Background/SnowSky_Daytime (Left).png",
+      "size": 238832
+    },
+    {
+      "url": "./Background/SnowSky_Daytime (Right).png",
+      "size": 210205
+    },
+    {
+      "url": "./Background/SnowSky_Night (Left).png",
+      "size": 368671
+    },
+    {
+      "url": "./Background/SnowSky_Night (Right).png",
+      "size": 347862
+    },
+    {
+      "url": "./Background/SnowyGrassland (Left).png",
+      "size": 477420
+    },
+    {
+      "url": "./Background/SnowyGrassland (Right).png",
+      "size": 493038
+    },
+    {
+      "url": "./Background/SubStory2BgAnastasia (Left).png",
+      "size": 495520
+    },
+    {
+      "url": "./Background/SubStory2BgAnastasia (Right).png",
+      "size": 505766
+    },
+    {
+      "url": "./Background/SubStory2MainBg (Left).png",
+      "size": 745736
+    },
+    {
+      "url": "./Background/SubStory2MainBg (Right).png",
+      "size": 612027
+    },
+    {
+      "url": "./Background/SubStory2MainBg_2 (Left).png",
+      "size": 685925
+    },
+    {
+      "url": "./Background/SubStory2MainBg_2 (Right).png",
+      "size": 619127
+    },
+    {
+      "url": "./Background/SubStory2MarketBg (Left).png",
+      "size": 790418
+    },
+    {
+      "url": "./Background/SubStory2MarketBg (Right).png",
+      "size": 760687
+    },
+    {
+      "url": "./Background/SubStory2ReadBg (Left).png",
+      "size": 908420
+    },
+    {
+      "url": "./Background/SubStory2ReadBg (Right).png",
+      "size": 872258
+    },
+    {
+      "url": "./Background/TabrisChaple_Default (Left).png",
+      "size": 579730
+    },
+    {
+      "url": "./Background/TabrisChaple_Default (Right).png",
+      "size": 423638
+    },
+    {
+      "url": "./Background/TabrisChaple_Night (Left).png",
+      "size": 496596
+    },
+    {
+      "url": "./Background/TabrisChaple_Night (Right).png",
+      "size": 416686
+    },
+    {
+      "url": "./Background/TalesLandArcade (Left).png",
+      "size": 550202
+    },
+    {
+      "url": "./Background/TalesLandArcade (Right).png",
+      "size": 681802
+    },
+    {
+      "url": "./Background/TalesLand_Default (Left).png",
+      "size": 781356
+    },
+    {
+      "url": "./Background/TalesLand_Default (Right).png",
+      "size": 910355
+    },
+    {
+      "url": "./Background/TalesLand_Night (Left).png",
+      "size": 855555
+    },
+    {
+      "url": "./Background/TalesLand_Night (Right).png",
+      "size": 872226
+    },
+    {
+      "url": "./Background/TalesLand_Past (Left).png",
+      "size": 355402
+    },
+    {
+      "url": "./Background/TalesLand_Past (Right).png",
+      "size": 555172
+    },
+    {
+      "url": "./Background/TalesLand_PastBlur (Left).png",
+      "size": 135795
+    },
+    {
+      "url": "./Background/TalesLand_PastBlur (Right).png",
+      "size": 222015
+    },
+    {
+      "url": "./Background/TalesLand_Sunset (Left).png",
+      "size": 532554
+    },
+    {
+      "url": "./Background/TalesLand_Sunset (Right).png",
+      "size": 635761
+    },
+    {
+      "url": "./Background/Typhoon (Left).png",
+      "size": 325218
+    },
+    {
+      "url": "./Background/Typhoon (Right).png",
+      "size": 322933
+    },
+    {
+      "url": "./Background/UtilityRoom (Left).png",
+      "size": 560307
+    },
+    {
+      "url": "./Background/UtilityRoom (Right).png",
+      "size": 507780
+    },
+    {
+      "url": "./Background/Village_Default (Left).png",
+      "size": 695805
+    },
+    {
+      "url": "./Background/Village_Default (Right).png",
+      "size": 680940
+    },
+    {
+      "url": "./Background/Volcano (Left).png",
+      "size": 658517
+    },
+    {
+      "url": "./Background/Volcano (Right).png",
+      "size": 641897
+    },
+    {
+      "url": "./Background/Volcano_default (Left).png",
+      "size": 429022
+    },
+    {
+      "url": "./Background/Volcano_default (Right).png",
+      "size": 404782
+    },
+    {
+      "url": "./Background/WildValley (Left).png",
+      "size": 468014
+    },
+    {
+      "url": "./Background/WildValley (Right).png",
+      "size": 568571
+    },
+    {
+      "url": "./Background/WinterTreeForest (Left).png",
+      "size": 528797
+    },
+    {
+      "url": "./Background/WinterTreeForest (Right).png",
+      "size": 533588
+    },
+    {
+      "url": "./Background/WinterTreeForest2_Dark (Left).png",
+      "size": 603481
+    },
+    {
+      "url": "./Background/WinterTreeForest2_Dark (Right).png",
+      "size": 693645
+    },
+    {
+      "url": "./Background/WinterTreeForest2_Fire (Left).png",
+      "size": 919904
+    },
+    {
+      "url": "./Background/WinterTreeForest2_Fire (Right).png",
+      "size": 858728
+    },
+    {
+      "url": "./Background/WinterTreeForest2_Flower (Left).png",
+      "size": 578055
+    },
+    {
+      "url": "./Background/WinterTreeForest2_Flower (Right).png",
+      "size": 763541
+    },
+    {
+      "url": "./Background/WinterTreeForest_Dark (Left).png",
+      "size": 472981
+    },
+    {
+      "url": "./Background/WinterTreeForest_Dark (Right).png",
+      "size": 461759
+    },
+    {
+      "url": "./Background/WinterTree_Hall_Daytime (Left).png",
+      "size": 370525
+    },
+    {
+      "url": "./Background/WinterTree_Hall_Daytime (Right).png",
+      "size": 392314
+    },
+    {
+      "url": "./Background/WinterTree_Hall_Night (Left).png",
+      "size": 398743
+    },
+    {
+      "url": "./Background/WinterTree_Hall_Night (Right).png",
+      "size": 413258
+    },
+    {
+      "url": "./Background/WinterTree_Memory (Left).png",
+      "size": 466353
+    },
+    {
+      "url": "./Background/WinterTree_Memory (Right).png",
+      "size": 512020
+    },
+    {
+      "url": "./Background/WinterTree_Memory_Snow (Left).png",
+      "size": 695034
+    },
+    {
+      "url": "./Background/WinterTree_Memory_Snow (Right).png",
+      "size": 766170
+    },
+    {
+      "url": "./Background/WritersRoom_dawn (Left).png",
+      "size": 443643
+    },
+    {
+      "url": "./Background/WritersRoom_dawn (Right).png",
+      "size": 484073
+    },
+    {
+      "url": "./Background/WritersRoom_daytime (Left).png",
+      "size": 526258
+    },
+    {
+      "url": "./Background/WritersRoom_daytime (Right).png",
+      "size": 526651
+    },
+    {
+      "url": "./Background/WritersRoom_default (Left).png",
+      "size": 560818
+    },
+    {
+      "url": "./Background/WritersRoom_default (Right).png",
+      "size": 547440
+    },
+    {
+      "url": "./Background/WritersRoom_night (Left).png",
+      "size": 540706
+    },
+    {
+      "url": "./Background/WritersRoom_night (Right).png",
+      "size": 566738
+    },
+    {
+      "url": "./Background/WritersRoom_rainy (Left).png",
+      "size": 421530
+    },
+    {
+      "url": "./Background/WritersRoom_rainy (Right).png",
+      "size": 456050
+    },
+    {
+      "url": "./Background/spines/ChapterEnding/ChapterEnding.atlas",
+      "size": 1346
+    },
+    {
+      "url": "./Background/spines/ChapterEnding/ChapterEnding.png",
+      "size": 398799
+    },
+    {
+      "url": "./Background/spines/ChapterEnding/ChapterEnding.skel",
+      "size": 1868
+    },
+    {
+      "url": "./Background/spines/ChapterEnding/ChapterEnding_2.png",
+      "size": 436618
+    },
+    {
+      "url": "./Background/spines/ChapterEnding/ChapterEnding_3.png",
+      "size": 214116
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk.atlas",
+      "size": 1349
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk.png",
+      "size": 285657
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk.skel",
+      "size": 6404
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk_2.png",
+      "size": 158705
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk_3.png",
+      "size": 289584
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk_4.png",
+      "size": 114274
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk_5.png",
+      "size": 343452
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk_6.png",
+      "size": 126222
+    },
+    {
+      "url": "./Background/spines/PrologueDesk/PrologueDesk_7.png",
+      "size": 290087
+    },
+    {
+      "url": "./Background/spines/PrologueDeskFemale/PrologueDeskFemale.atlas",
+      "size": 2785
+    },
+    {
+      "url": "./Background/spines/PrologueDeskFemale/PrologueDeskFemale.png",
+      "size": 405764
+    },
+    {
+      "url": "./Background/spines/PrologueDeskFemale/PrologueDeskFemale.skel",
+      "size": 101247
+    },
+    {
+      "url": "./Background/spines/PrologueDeskFemale/PrologueDeskFemale_2.png",
+      "size": 428069
+    },
+    {
+      "url": "./Background/spines/PrologueDeskFemale/PrologueDeskFemale_3.png",
+      "size": 199843
+    },
+    {
+      "url": "./Background/spines/PrologueDeskFemale/PrologueDeskFemale_4.png",
+      "size": 101248
+    },
+    {
+      "url": "./Background/spines/PrologueDeskMale/PrologueDeskMale.atlas",
+      "size": 2793
+    },
+    {
+      "url": "./Background/spines/PrologueDeskMale/PrologueDeskMale.png",
+      "size": 414282
+    },
+    {
+      "url": "./Background/spines/PrologueDeskMale/PrologueDeskMale.skel",
+      "size": 88018
+    },
+    {
+      "url": "./Background/spines/PrologueDeskMale/PrologueDeskMale_2.png",
+      "size": 335379
+    },
+    {
+      "url": "./Background/spines/PrologueDeskMale/PrologueDeskMale_3.png",
+      "size": 119224
+    },
+    {
+      "url": "./Background/spines/PrologueDeskMale/PrologueDeskMale_4.png",
+      "size": 135923
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat.atlas",
+      "size": 4937
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat.png",
+      "size": 425124
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat.skel",
+      "size": 224188
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_10.png",
+      "size": 230824
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_11.png",
+      "size": 113820
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_12.png",
+      "size": 145182
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_2.png",
+      "size": 312051
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_3.png",
+      "size": 243215
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_4.png",
+      "size": 184607
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_5.png",
+      "size": 301489
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_6.png",
+      "size": 207012
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_7.png",
+      "size": 133350
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_8.png",
+      "size": 190910
+    },
+    {
+      "url": "./Background/spines/PrologueEfrat/PrologueEfrat_9.png",
+      "size": 163985
+    },
+    {
+      "url": "./Background/spines/PrologueEyes/PrologueEyes.atlas",
+      "size": 1278
+    },
+    {
+      "url": "./Background/spines/PrologueEyes/PrologueEyes.png",
+      "size": 207561
+    },
+    {
+      "url": "./Background/spines/PrologueEyes/PrologueEyes.skel",
+      "size": 357736
+    },
+    {
+      "url": "./Background/spines/PrologueEyes/PrologueEyes_2.png",
+      "size": 149051
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty.atlas",
+      "size": 12719
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty.png",
+      "size": 377102
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty.skel",
+      "size": 362794
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_10.png",
+      "size": 86367
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_2.png",
+      "size": 689348
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_3.png",
+      "size": 497619
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_4.png",
+      "size": 491612
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_5.png",
+      "size": 271430
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_6.png",
+      "size": 400083
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_7.png",
+      "size": 308399
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_8.png",
+      "size": 361871
+    },
+    {
+      "url": "./Background/spines/PrologueParty/PrologueParty_9.png",
+      "size": 244835
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Female/PrologueSleeping_Female.atlas",
+      "size": 2556
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Female/PrologueSleeping_Female.png",
+      "size": 208509
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Female/PrologueSleeping_Female.skel",
+      "size": 130836
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Female/PrologueSleeping_Female_2.png",
+      "size": 245496
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Female/PrologueSleeping_Female_3.png",
+      "size": 183516
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Female/PrologueSleeping_Female_4.png",
+      "size": 181592
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Male/PrologueSleeping_Male.atlas",
+      "size": 2326
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Male/PrologueSleeping_Male.png",
+      "size": 181304
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Male/PrologueSleeping_Male.skel",
+      "size": 110558
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Male/PrologueSleeping_Male_2.png",
+      "size": 228707
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Male/PrologueSleeping_Male_3.png",
+      "size": 224871
+    },
+    {
+      "url": "./Background/spines/PrologueSleeping_Male/PrologueSleeping_Male_4.png",
+      "size": 89495
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Female/PrologueTrain_Female.atlas",
+      "size": 2174
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Female/PrologueTrain_Female.png",
+      "size": 213307
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Female/PrologueTrain_Female.skel",
+      "size": 94941
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Female/PrologueTrain_Female_2.png",
+      "size": 249976
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Female/PrologueTrain_Female_3.png",
+      "size": 193492
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Male/PrologueTrain_Male.atlas",
+      "size": 1848
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Male/PrologueTrain_Male.png",
+      "size": 213232
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Male/PrologueTrain_Male.skel",
+      "size": 74749
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Male/PrologueTrain_Male_2.png",
+      "size": 177782
+    },
+    {
+      "url": "./Background/spines/PrologueTrain_Male/PrologueTrain_Male_3.png",
+      "size": 181269
     }
   ]
 }
