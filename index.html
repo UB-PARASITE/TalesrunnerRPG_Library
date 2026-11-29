@@ -43,8 +43,8 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #chars{position:absolute;inset:0 0 clamp(159px,calc(75px + 12.6vw),186px) 0}
 .ch{position:absolute;bottom:0;transform:translateX(-50%) scale(.1);transform-origin:center center;width:min(30vw,170px);text-align:center;transition:left .4s,transform .18s ease,opacity .3s,filter .3s;opacity:.55;filter:brightness(.6)}
 .ch.sp{transform:translateX(-50%) scale(.1);opacity:1;filter:none}
-.ch.spine-ch{width:min(168vw,1200px);height:calc(120% + 1440px);bottom:-1100px;filter:none;opacity:1;pointer-events:none;transform:translateX(-50%) scale(1.045);transform-origin:center center;transition:transform .18s ease}
-.ch.spine-ch.speaking{transform:translateX(-50%) scale(1.05)}
+.ch.spine-ch{width:min(168vw,1200px);height:calc(120% + 1440px);bottom:-1100px;filter:none;opacity:1;pointer-events:none;transform:translateX(-50%) scale(var(--portrait-scale,1.045));transform-origin:center center;transition:transform .18s ease}
+.ch.spine-ch.speaking{transform:translateX(-50%) scale(calc(var(--portrait-scale,1.045) * 1.00478469))}
 .ch.spine-ch .spine-stage{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ch.spine-ch .nm{position:absolute;bottom:154px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .ch .fig{height:min(46vh,300px);border-radius:90px 90px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18px;font-size:46px;box-shadow:0 6px 24px #0008}
@@ -156,17 +156,17 @@ function renderPortraitDebug(){
  const renderSlider=document.createElement('input');renderSlider.type='range';renderSlider.min='0.25';renderSlider.max='3';renderSlider.step='0.05';renderSlider.setAttribute('aria-label','渲染倍率滑桿');panel.append(renderSlider);
  const status=document.createElement('div');status.className='portrait-debug-status';panel.append(status);
  layout.append(stage,panel);main.append(layout);
- let scales={};try{scales=JSON.parse(localStorage.getItem('portraitDebugScales')||'{}')}catch(e){}
- let bottoms={};try{bottoms=JSON.parse(localStorage.getItem('portraitDebugBottoms')||'{}')}catch(e){}
- let renderScales={};try{renderScales=JSON.parse(localStorage.getItem('portraitDebugRenderScales')||'{}')}catch(e){}
- const defaultScale=1.045,defaultBottom=-1100;
+ let scales={};try{scales=JSON.parse(localStorage.getItem('portraitDebugScalesTable')||'{}')}catch(e){}
+ let bottoms={};try{bottoms=JSON.parse(localStorage.getItem('portraitDebugBottomsTable')||'{}')}catch(e){}
+ let renderScales={};try{renderScales=JSON.parse(localStorage.getItem('portraitDebugRenderScalesTable')||'{}')}catch(e){}
+ 
  const formatScale=value=>Number(value).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+'x';
  const clampBottom=value=>Math.min(1000,Math.max(-3000,Math.round(Number(value))));
  function addPortrait(portrait,position,scale,bottom=defaultBottom){
   const wrapper=document.createElement('div');wrapper.className='debug-portrait-wrapper';wrapper.style.left=position;wrapper.style.bottom=bottom+'px';wrapper.style.transform='translateX(-50%) scale('+scale+')';
   const placeholder=document.createElement('div');wrapper.append(placeholder);stage.append(wrapper);portrait.mount(placeholder);return wrapper;
  }
- addPortrait(WriterFemaleSpine,'25%',1.045,defaultBottom);
+ const writerSettings=getPortraitSizeSettings('WriterFemale');WriterFemaleSpine.setRenderMultiplier(writerSettings.renderScale);addPortrait(WriterFemaleSpine,'25%',writerSettings.scale,writerSettings.bottom);
  const leftTitle=document.createElement('div');leftTitle.textContent='WriterFemale · L';leftTitle.style.cssText='position:absolute;left:12px;top:12px;color:#fff;background:#0009;padding:4px 8px;border-radius:6px;font-size:12px';stage.append(leftTitle);
  let rightPortrait=null,rightWrapper=null,currentFolder=null;
  function updateScale(rawValue,fromInput=false){
@@ -176,22 +176,22 @@ function renderPortraitDebug(){
   if(!fromInput)scaleInput.value=String(value);
   scaleValue.textContent=formatScale(value);
   if(rightWrapper)rightWrapper.style.transform='translateX(-50%) scale('+value+')';
-  if(currentFolder){scales[currentFolder]=value;try{localStorage.setItem('portraitDebugScales',JSON.stringify(scales))}catch(e){}}
+  if(currentFolder){scales[currentFolder]=value;try{localStorage.setItem('portraitDebugScalesTable',JSON.stringify(scales))}catch(e){}}
  }
  function updateBottom(rawValue){
   if(String(rawValue).trim()==='')return;
   const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;
   const value=clampBottom(parsed);bottomInput.value=String(value);bottomSlider.value=String(value);
   if(rightWrapper)rightWrapper.style.bottom=value+'px';
-  if(currentFolder){bottoms[currentFolder]=value;try{localStorage.setItem('portraitDebugBottoms',JSON.stringify(bottoms))}catch(e){}}
+  if(currentFolder){bottoms[currentFolder]=value;try{localStorage.setItem('portraitDebugBottomsTable',JSON.stringify(bottoms))}catch(e){}}
  }
  function updateRenderScale(rawValue,fromInput=false){
-  if(String(rawValue).trim()==='')return;const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;const value=Math.min(3,Math.max(.25,parsed));renderSlider.value=String(value);if(!fromInput)renderInput.value=String(value);renderValue.textContent=value.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'x';if(rightPortrait)rightPortrait.setRenderMultiplier(value);if(currentFolder){renderScales[currentFolder]=value;try{localStorage.setItem('portraitDebugRenderScales',JSON.stringify(renderScales))}catch(e){}}
+  if(String(rawValue).trim()==='')return;const parsed=Number(rawValue);if(!Number.isFinite(parsed))return;const value=Math.min(3,Math.max(.25,parsed));renderSlider.value=String(value);if(!fromInput)renderInput.value=String(value);renderValue.textContent=value.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'x';if(rightPortrait)rightPortrait.setRenderMultiplier(value);if(currentFolder){renderScales[currentFolder]=value;try{localStorage.setItem('portraitDebugRenderScalesTable',JSON.stringify(renderScales))}catch(e){}}
  }
  function choose(folder){
   if(rightPortrait){rightPortrait.unmount();rightPortrait=null}
   if(rightWrapper){rightWrapper.remove();rightWrapper=null}
-  currentFolder=folder;const value=Number(scales[folder]??defaultScale),bottom=clampBottom(bottoms[folder]??defaultBottom),renderScale=Math.min(3,Math.max(.25,Number(renderScales[folder]??1)));
+  currentFolder=folder;const tableSettings=getPortraitSizeSettings(folder),value=Number(scales[folder]??tableSettings.scale),bottom=clampBottom(bottoms[folder]??tableSettings.bottom),renderScale=Math.min(3,Math.max(.25,Number(renderScales[folder]??tableSettings.renderScale)));
   slider.value=String(value);scaleInput.value=String(value);scaleValue.textContent=formatScale(value);bottomInput.value=String(bottom);bottomSlider.value=String(bottom);renderSlider.value=String(renderScale);renderInput.value=String(renderScale);renderValue.textContent=renderScale.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'x';
   const name=folder.split('/').pop();rightPortrait=createSpinePortrait(name,folder,false);rightPortrait.setRenderMultiplier(renderScale);
   rightWrapper=addPortrait(rightPortrait,'75%',value,bottom);
@@ -223,7 +223,30 @@ let masterVolume=1;try{const savedVolume=localStorage.getItem("masterVolume");if
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function clean(t){t=t.replace(/\\+[rn]/g,'\n');let o='';for(const p of t.split(/(<color=[^>]*>|<\/color>|<\/?[ib]>)/)){if(!p)continue;const m=p.match(/^<color=\\?"?#?([0-9a-fA-F]{6})/);if(m)o+=`<span style="color:#${m[1]}">`;else if(p=='</color>')o+='</span>';else if(/^<\/?[ib]>$/.test(p))o+=p;else if(p.startsWith('<color'))o+='<span>';else o+=esc(p)}const d=(o.match(/<span/g)||[]).length-(o.match(/<\/span>/g)||[]).length;return o+'</span>'.repeat(Math.max(d,0))}
 async function get(n,dir){const r=await fetch(dir+n);if(!r.ok)throw Error(dir+n+' → HTTP '+r.status);return r.text()}
+const DEFAULT_PORTRAIT_SIZE_SETTINGS={scale:1.045,bottom:-1100,renderScale:1};
+let PORTRAIT_SIZE_SETTINGS=Object.create(null);
+function getPortraitSizeSettings(folder){
+ const key=String(folder||'').replace(/^Story\//,'').split('/').pop();
+ const saved=PORTRAIT_SIZE_SETTINGS[key]||{};
+ return{scale:Number.isFinite(saved.scale)?saved.scale:DEFAULT_PORTRAIT_SIZE_SETTINGS.scale,bottom:Number.isFinite(saved.bottom)?saved.bottom:DEFAULT_PORTRAIT_SIZE_SETTINGS.bottom,renderScale:Number.isFinite(saved.renderScale)?saved.renderScale:DEFAULT_PORTRAIT_SIZE_SETTINGS.renderScale};
+}
+async function loadPortraitSizeSettings(){
+ const raw=await get('Character_size.txt',''),lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/),parsed=Object.create(null),skipped=[];
+ for(let i=1;i<lines.length;i++){
+  if(!lines[i].trim())continue;
+  const cols=lines[i].split('\t').map(value=>value.trim());
+  if(cols.length!==4||!cols[0]){skipped.push(i+1);continue}
+  const values=cols.slice(1).map(Number);
+  if(values.some(value=>!Number.isFinite(value))){skipped.push(i+1);continue}
+  parsed[cols[0]]={scale:values[0],bottom:values[1],renderScale:values[2]};
+ }
+ PORTRAIT_SIZE_SETTINGS=parsed;
+ if(skipped.length)console.warn('Ignored malformed Character_size.txt rows:',skipped);
+ console.info('Loaded portrait size settings:',Object.keys(parsed).length);
+ return parsed;
+}
 async function load(){$('#mn').innerHTML='<p>'+t('loading')+'</p>';try{
+ await loadPortraitSizeSettings().catch(e=>{PORTRAIT_SIZE_SETTINGS=Object.create(null);console.warn('Portrait size settings unavailable; using defaults:',e)});
  const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),tx={},miss=[];
  await Promise.all(tr.textFiles.map(async f=>{f=f.replace('{lang}',tr.lang);try{(await get(f,tr.textDir)).replace(/^\uFEFF/,'').split('\n').forEach(l=>{const i=l.indexOf('\t');if(i>0)tx[l.slice(0,i)]=l.slice(i+1).replace(/\r$/,'')})}catch(e){miss.push(f)}}));
  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
@@ -278,7 +301,7 @@ function bg(){const b=String(sc.bg||'').trim(),st=$('#st'),layer=$('#bg');$('#bg
 let activeStoryPortraits=new Set();
 function rch(){const c=$('#chars');c.innerHTML='';const nextPortraits=new Set(),by={};sc.ord.forEach(i=>{const o=sc.ch[i];if(o)(by[o.p]=by[o.p]||[]).push(i)});
  for(const p in by)by[p].forEach((i,j)=>{const o=sc.ch[i],nm=DB.P[i]||'#'+i,h=hue(nm),d=document.createElement('div');d.className='ch'+(sc.spk==i?' sp':'');d.style.left=`calc(${POS[p]||'50%'} + ${(j-(by[p].length-1)/2)*(by[p].length>1?9:0)}vw)`;
-  const isWriter=String(i)==='2000'||nm==='작가',isCecilia=String(i)==='25',isBriarRose=String(i)==='19',spineFolder=HERO_SPINE_MAP[String(i)]||PORTRAIT_SPINE_MAP[String(i)],storyFolder=STORY_PORTRAIT_SPINE_MAP[String(i)];if(isWriter||isCecilia||isBriarRose||spineFolder||storyFolder){d.classList.add('spine-ch');if(sc.spk==i)d.classList.add('speaking');const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',(isWriter?(gender?'Writer Male':'Writer Female'):isCecilia?'Cecilia':isBriarRose?'BriarRose':(spineFolder||storyFolder))+' Spine animation');d.append(canvas);d.insertAdjacentHTML('beforeend',`<span class=nm>${nm}</span>`);c.append(d);const portrait=isWriter?(gender?WriterMaleSpine:WriterFemaleSpine):isCecilia?CeciliaSpine:isBriarRose?BriarRoseSpine:spineFolder?getCharacterSpine(spineFolder):getStoryCharacterSpine(storyFolder);portrait.mount(canvas);portrait.setExpression(o.e,isWriter?null:i);nextPortraits.add(portrait);return}
+  const isWriter=String(i)==='2000'||nm==='작가',isCecilia=String(i)==='25',isBriarRose=String(i)==='19',spineFolder=HERO_SPINE_MAP[String(i)]||PORTRAIT_SPINE_MAP[String(i)],storyFolder=STORY_PORTRAIT_SPINE_MAP[String(i)];if(isWriter||isCecilia||isBriarRose||spineFolder||storyFolder){const portraitKey=isWriter?(gender?'WriterMale':'WriterFemale'):isCecilia?'Cecilia':isBriarRose?'BriarRose':spineFolder||storyFolder,portraitSettings=getPortraitSizeSettings(portraitKey);d.classList.add('spine-ch');d.style.bottom=portraitSettings.bottom+'px';d.style.setProperty('--portrait-scale',String(portraitSettings.scale));if(sc.spk==i)d.classList.add('speaking');const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',(isWriter?(gender?'Writer Male':'Writer Female'):isCecilia?'Cecilia':isBriarRose?'BriarRose':(spineFolder||storyFolder))+' Spine animation');d.append(canvas);d.insertAdjacentHTML('beforeend',`<span class=nm>${nm}</span>`);c.append(d);const portrait=isWriter?(gender?WriterMaleSpine:WriterFemaleSpine):isCecilia?CeciliaSpine:isBriarRose?BriarRoseSpine:spineFolder?getCharacterSpine(spineFolder):getStoryCharacterSpine(storyFolder);portrait.setRenderMultiplier(portraitSettings.renderScale);portrait.mount(canvas);portrait.setExpression(o.e,isWriter?null:i);nextPortraits.add(portrait);return}
   d.innerHTML=`<div class=fig style="background:linear-gradient(#fff3,#0004),hsl(${h},45%,45%)"><div>${[...nm][0]}</div><div class=em>${E[o.e]||'🙂'}</div></div><span class=nm>${nm}</span>`;c.append(d)});for(const portrait of activeStoryPortraits)if(!nextPortraits.has(portrait))portrait.unmount();activeStoryPortraits=nextPortraits}
 function createSpinePortrait(name,folder,testMode=false){
  let canvas=null,ctx=null,shader=null,batcher=null,skeletonRenderer=null,assetManager=null,skeleton=null,state=null,bounds=null,fixedScale=0,ready=false,loading=false,failed=false,last=0,frame=0,mounted=false,paused=false,expression=208,expressionPortraitId=null,activeExpressionAnimation=null,generation=0,renderMultiplier=1,forcedAttachments=new Map();
@@ -335,5 +358,5 @@ $('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'
 $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#15131c';r.dataset.theme=d?'light':'dark'};
 document.addEventListener('keydown',e=>{if(!$('#pl').classList.contains('on'))return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();adv()}else if(e.key=='ArrowLeft')back();else if(e.key=='Escape'){if($('#guideModal').classList.contains('on'))$('#guideModal').classList.remove('on');else $('#bk').click()}});
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Service worker registration failed:',e));
-$('#debugBtn').onclick=()=>{location.href='./portrait-debug.html'};applyLanguage();if(new URLSearchParams(location.search).get('portraitDebug')==='1')renderPortraitDebug();else load();
+$('#debugBtn').onclick=()=>{location.href='./portrait-debug.html'};applyLanguage();if(new URLSearchParams(location.search).get('portraitDebug')==='1')loadPortraitSizeSettings().then(renderPortraitDebug).catch(e=>{console.error('Portrait size settings unavailable; using defaults:',e);renderPortraitDebug()});else load();
 </script></body></html>
