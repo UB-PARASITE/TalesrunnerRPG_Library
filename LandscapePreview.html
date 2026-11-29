@@ -69,7 +69,7 @@ button.active{background:#7658c9;border-color:#9c82ec}
  function updateRing(){
   if(!geometry)return;const radius=Number(radiusInput.value),horizon=Number(horizonInput.value),count=7;
   const panelWidth=2*radius*Math.tan(Math.PI/count),panelHeight=panelWidth*.72;
-  ring.clear();
+  ring.children.forEach(panel=>panel.material?.dispose());ring.clear();
   for(let i=0;i<count;i++){
    const angle=i*Math.PI*2/count,texture=window.landscapeTextures[i];
    const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide});
