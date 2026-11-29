@@ -212,7 +212,7 @@ const HOME_SLIDES=['BgButterfly','BgChristmas','BgCry','BgDropWriter','BgElimsEd
 function setSiteBackground(mode){
  const site=$('#siteBg');if(!site)return;mode=mode==='lobby'?'lobby':'library';try{localStorage.setItem('siteBackgroundMode',mode)}catch(e){}site.innerHTML='';
  if(mode==='library'){const pair=document.createElement('div');pair.className='site-library-pair';['Left','Right'].forEach(side=>{const img=new Image();img.alt='';img.src='./Background/'+encodeURIComponent('Library ('+side+').png');pair.append(img)});site.append(pair)}
- else{const track=document.createElement('div');track.className='site-lobby-track';for(let copy=0;copy<2;copy++)for(let i=0;i<=6;i++){const img=new Image();img.alt='';img.src='./Background/LobbyLandscape'+i+'.png';track.append(img)}site.append(track)}
+ else{const track=document.createElement('div');track.className='site-lobby-track';for(let copy=0;copy<2;copy++){const img=new Image();img.alt='';img.decoding='async';img.src='./UI/LobbyLandscape_panorama_dedup.png';track.append(img)}site.append(track)}
  $('#siteLibrary')?.classList.toggle('on',mode==='library');$('#siteLobby')?.classList.toggle('on',mode==='lobby');
 }
 function playHomeBgm(track){
