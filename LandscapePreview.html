@@ -73,21 +73,17 @@ button.active{background:#7658c9;border-color:#9c82ec}
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  const observer=new ResizeObserver(resize);observer.observe(canvas.parentElement);resize();
  function updateRing(){
-  const radius=Number(radiusInput.value),horizon=Number(horizonInput.value),count=7;
-  const segmentAngle=Math.PI*2/count,height=radius*.72;
+  const radius=Number(radiusInput.value),horizon=Number(horizonInput.value);
+  const height=radius*.72;
   ring.children.forEach(panel=>{panel.geometry.dispose();panel.material.dispose()});ring.clear();
-  for(let i=0;i<count;i++){
-   const start=(i-.5)*segmentAngle,end=(i+.5)*segmentAngle;
-   const geometry=makeArcSegment(radius,height,start,end,32);
-   const material=new THREE.MeshBasicMaterial({map:window.landscapeTextures[i],side:THREE.DoubleSide});
-   const panel=new THREE.Mesh(geometry,material);
-   ring.add(panel);
-  }
+  const geometry=makeArcSegment(radius,height,0,Math.PI*2,224);
+  const material=new THREE.MeshBasicMaterial({map:window.landscapeTexture,side:THREE.DoubleSide});
+  ring.add(new THREE.Mesh(geometry,material));
   camera.position.set(0,horizon,0);camera.lookAt(0,horizon,1);
   outputs.radius.textContent=radius.toFixed(1);outputs.horizon.textContent=horizon.toFixed(2);outputs.speed.textContent=Number(speedInput.value).toFixed(2);
  }
- Promise.all(texturePromises).then(textures=>{
-  window.landscapeTextures=textures;updateRing();status.textContent='已載入 7 張貼圖並建立完整環形背景；ParticleSystem：未載入。';
+ texturePromise.then(texture=>{
+  window.landscapeTexture=texture;updateRing();status.textContent='已載入 UI/LobbyLandscape_ring.png 並建立完整環形背景；ParticleSystem：未載入。';
  }).catch(error=>{status.textContent='載入失敗：'+error.message;status.classList.add('error');console.error(error)});
  [radiusInput,horizonInput,speedInput].forEach(input=>input.addEventListener('input',()=>{outputs[input.id].textContent=Number(input.value).toFixed(input.id==='horizon'?2:1);if(input!==speedInput)updateRing()}));
  document.querySelector('#pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.classList.toggle('active',paused);e.currentTarget.textContent=paused?'繼續旋轉':'暫停旋轉'});
