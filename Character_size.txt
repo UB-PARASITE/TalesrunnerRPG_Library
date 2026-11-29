@@ -86,9 +86,9 @@ CelouneigeBoss	1.5	-900	1
 DonutziBerry	0.75	-900	1
 DrHell	0.9	-1100	1
 EfratCat	0.5	-850	1
-LittleAmungA	0.5	-850	1
-LittleAmungB	0.5	-850	1
-LittleAmungC	0.5	-850	1
+LittleAmungA	0.25	-800	1
+LittleAmungB	0.25	-800	1
+LittleAmungC	0.25	-800	1
 MantaDog	0.75	-900	1
 MobMimi	0.5	-800	1
 MobPipi	0.75	-900	1
