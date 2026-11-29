@@ -113,7 +113,7 @@ RatKnight	0.75	-1100	1
 SashaGrandma	0.75	-1100	1
 Sight	1	-850	1
 SightOfDarkness	1.25	-800	1
-SoldierSpear	0.7	-1000	1
+SoldierSpear	0.5	-950	1
 SpringSpirit	0.7	-900	1
 TrumpSoldier	0.75	-1000	1
 Tabris	1.25	-1050	1
