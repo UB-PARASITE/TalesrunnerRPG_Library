@@ -2,146 +2,150 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#10131c">
 <title>Click Effect Preview</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#10131c;color:#e9edf7}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
-main{width:min(100%,1000px)}h1{font-size:22px;margin:0 0 6px}p{color:#aeb8ca;margin:0 0 18px;font-size:14px}
-#stage{height:min(66vh,560px);min-height:360px;position:relative;overflow:hidden;border:1px solid #394256;border-radius:14px;background:radial-gradient(ellipse at center,#283149 0%,#171d2b 55%,#101521 100%);cursor:crosshair;touch-action:manipulation}
-#gl{width:100%;height:100%;display:block}
-.hint{position:absolute;inset:auto 0 18px;text-align:center;color:#aab6ce;font-size:13px;pointer-events:none;text-shadow:0 1px 4px #000}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px}
+main{width:min(100%,1000px)}h1{font-size:22px;margin:0 0 6px}p{color:#aeb8ca;margin:0 0 18px;font-size:14px;line-height:1.6}
+#stage{height:min(68vh,600px);min-height:360px;position:relative;overflow:hidden;border:1px solid #394256;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#303951 0%,#1b2333 53%,#101521 100%);cursor:crosshair;touch-action:none;user-select:none}
+#fx{width:100%;height:100%;display:block}
+.hint{position:absolute;inset:auto 0 17px;text-align:center;color:#aab6ce;font-size:13px;pointer-events:none;text-shadow:0 1px 4px #000}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
 button{border:1px solid #53617a;background:#27334a;color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
 button:hover{background:#34435e}
 label{font-size:13px;color:#b9c4d8;display:flex;align-items:center;gap:8px}
 input{accent-color:#d9b75e}
 .status{font-size:12px;color:#8e9bb2;margin-left:auto}
+.note{font-size:12px;color:#8390a8;margin-top:12px;line-height:1.6}
+@media(max-width:600px){body{padding:12px}#stage{height:62vh;min-height:330px}.status{width:100%;margin-left:0}}
 </style>
 </head>
 <body>
 <main>
 <h1>Click Effect Preview</h1>
-<p>使用三張 Sprite 貼圖重建動態粒子：擴散波、星形散射、旋轉閃光；不載入 Distortion Shader，也不使用 Unity ParticleSystem。</p>
-<div id="stage" aria-label="點擊此區域測試點擊特效">
-<canvas id="gl"></canvas>
-<div class="hint">在此區域點擊或觸控，測試點擊特效</div>
+<p>依 ClickFxBuilder.cs 的貼圖、Sprite Sheet 格數、粒子數量與生命週期重建點擊及拖曳效果。使用 Canvas 2D，不載入 Unity 或 Distortion Shader。</p>
+<div id="stage" aria-label="點擊或拖曳此區域測試特效">
+<canvas id="fx"></canvas>
+<div class="hint">點擊產生完整特效 · 按住並移動以測試金色拖尾</div>
 </div>
 <div class="controls">
-<button id="replay">播放中央特效</button>
+<button id="replay">播放中央點擊效果</button>
+<button id="dragDemo">播放拖曳示範</button>
 <label><input id="sound" type="checkbox" checked> 音效</label>
 <label>效果倍率 <input id="scale" type="range" min=".6" max="1.8" step=".1" value="1"></label>
-<span class="status" id="status">WebGL 初始化中…</span>
+<span class="status" id="status">載入素材中…</span>
 </div>
+<div class="note">動畫格數依目前資料設定：Pulse01 4×3 正向；Spin01 4×2 反向；RectangleStar 4×2 反向；CuteStarGold 4×4 反向。格線播放方向尚未經 Unity 實機畫面核對。</div>
 </main>
 <script>
 (()=>{
+"use strict";
 const ROOT="https://raw.githubusercontent.com/UB-PARASITE/TalesrunnerRPG_Library/main/ClickEffect/";
-const canvas=document.getElementById("gl"),stage=document.getElementById("stage"),status=document.getElementById("status");
-const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});
-if(!gl){status.textContent="此瀏覽器不支援 WebGL";return;}
-const vs=`
-attribute vec2 aPos; attribute vec2 aUv; varying vec2 vUv;
-void main(){gl_Position=vec4(aPos,0.0,1.0);vUv=aUv;}`;
-const fs=`
-precision mediump float; varying vec2 vUv;
-uniform sampler2D uTex; uniform vec4 uTint; uniform float uAlpha;
-uniform float uCoreBlur; uniform float uOutsideBlur; uniform vec2 uFlow;
-void main(){
- vec2 uv=fract(vUv+uFlow);
- vec4 tex=texture2D(uTex,uv);
- float a=tex.a;
- float edge=clamp(0.72+uOutsideBlur*0.18-uCoreBlur*0.10,0.45,0.95);
- a=pow(max(a,0.0),mix(1.0,1.65,1.0-uCoreBlur));
- a=smoothstep(0.015,edge,a);
- gl_FragColor=vec4(tex.rgb*uTint.rgb,uTint.a*a*uAlpha);
-}`;
-function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
-const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);
-if(!gl.getProgramParameter(program,gl.LINK_STATUS)){status.textContent="Shader 連結失敗";return;}
-gl.useProgram(program);
-const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-const aPos=gl.getAttribLocation(program,"aPos"),aUv=gl.getAttribLocation(program,"aUv");
-gl.enableVertexAttribArray(aPos);gl.enableVertexAttribArray(aUv);
-gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,16,0);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,16,8);
-const uTex=gl.getUniformLocation(program,"uTex"),uTint=gl.getUniformLocation(program,"uTint"),uAlpha=gl.getUniformLocation(program,"uAlpha");
-const uCore=gl.getUniformLocation(program,"uCoreBlur"),uOutside=gl.getUniformLocation(program,"uOutsideBlur"),uFlow=gl.getUniformLocation(program,"uFlow");
-gl.uniform1i(uTex,0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-const textures={};
-function loadTexture(name,file){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);textures[name]={tex,w:img.naturalWidth,h:img.naturalHeight};resolve();};img.onerror=reject;img.src=ROOT+file;});}
-const audio=new Audio(ROOT+"Click.wav");audio.preload="auto";
-const events=[];let last=0;
-function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=stage.clientWidth,h=stage.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);gl.viewport(0,0,canvas.width,canvas.height);}
+const stage=document.getElementById("stage"),canvas=document.getElementById("fx"),ctx=canvas.getContext("2d",{alpha:true});
+const status=document.getElementById("status"),images={},events=[];
+const audio=new Audio(ROOT+"Audio/Click.wav");audio.preload="auto";
+let width=1,height=1,dpr=1,lastFrame=0,dragging=false,lastPointer=null,dragDistance=0,scale=1;
+const now=()=>performance.now();
+function load(name,path){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{images[name]=im;resolve();};im.onerror=reject;im.src=ROOT+path;});}
+function resize(){const r=stage.getBoundingClientRect();width=r.width;height=r.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
 new ResizeObserver(resize).observe(stage);resize();
-function spawn(x,y){
- const t=performance.now(),mult=Number(document.getElementById("scale").value);
- // Pulse01：兩層不同延遲的擴散波，不直接靜態顯示原圖
- events.push({kind:"pulse",x,y,t,d:620,s:mult,delay:0});
- events.push({kind:"pulse",x,y,t,d:500,s:mult*.66,delay:105});
- // CuteStarGoldTile：多顆 Sprite 粒子向外散射，帶重力、旋轉與縮放
- const count=12;
- for(let i=0;i<count;i++){
-  const a=(Math.PI*2*i/count)+Math.random()*.24,speed=65+Math.random()*115;
-  events.push({kind:"star",x,y,t:t+Math.random()*75,d:620+Math.random()*300,
-   vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-18,gravity:105+Math.random()*90,
-   rot:Math.random()*6.28,spin:(Math.random()-.5)*8,size:(13+Math.random()*22)*mult});
+function playSound(){if(!document.getElementById("sound").checked)return;try{audio.currentTime=0;audio.play().catch(()=>{});}catch(e){}}
+function add(e){events.push(e);}
+function clickEffect(x,y){
+ scale=Number(document.getElementById("scale").value);
+ const t=now();
+ add({type:"glow",x,y,t,d:350});
+ add({type:"sheet",name:"Pulse01",cols:4,rows:3,reverse:false,x,y,t,d:500,size:100});
+ add({type:"sheet",name:"Spin01Tile01",cols:4,rows:2,reverse:true,x,y,t,d:550,size:115,rotation:(Math.random()-.5)*.8,spin:1.6/.55});
+ add({type:"sheet",name:"RectangleStar",cols:4,rows:2,reverse:true,x,y,t,d:550,size:93.75,rotation:Math.random()*.25-.125});
+ for(let i=0;i<12;i++){
+  const a=Math.random()*Math.PI*2,dist=60+Math.random()*90,life=450+Math.random()*350;
+  add({type:"fragment",name:"GlowRectangle",x,y,t,d:life,vx:Math.cos(a)*dist/(life/1000/3),vy:Math.sin(a)*dist/(life/1000/3)-12,gravity:35+Math.random()*35,rotation:Math.random()*Math.PI*2,spin:(Math.random()-.5)*12,size:8+Math.random()*8});
  }
- // RectangleStar：短促的十字閃光與兩道旋轉光帶
- events.push({kind:"flash",x,y,t,d:430,s:mult});
- events.push({kind:"streak",x,y,t:t+35,d:360,s:mult,rot:-.38});
- events.push({kind:"streak",x,y,t:t+65,d:330,s:mult,rot:.72});
- if(document.getElementById("sound").checked){try{audio.currentTime=0;audio.play().catch(()=>{});}catch(e){}}
+ for(let i=0;i<6;i++){
+  const a=i*Math.PI/3,dist=70+Math.random()*60,life=600+Math.random()*250;
+  add({type:"star",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y,t,d:life,vx:Math.cos(a)*dist/(life/1000/3),vy:Math.sin(a)*dist/(life/1000/3)-8,gravity:15,rotation:(Math.random()-.5)*1.2,spin:(Math.random()-.5)*3.34,size:17+Math.random()*13});
+ }
+ playSound();
 }
-function drawSprite(name,cx,cy,w,h,rotation,alpha,core,outside,flowX=0){
- const item=textures[name];if(!item)return;
- const c=Math.cos(rotation),s=Math.sin(rotation),pts=[[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2]];
- const verts=[];for(const [px,py] of pts){const x=c*px-s*py+cx,y=s*px+c*py+cy;verts.push(x/canvas.width*2-1,1-y/canvas.height*2,px/w+0.5,0.5-py/h);}
- const data=[...verts.slice(0,4),...verts.slice(8,12),...verts.slice(4,8),...verts.slice(4,8),...verts.slice(8,12),...verts.slice(12,16)];
- gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STREAM_DRAW);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,item.tex);
- gl.uniform4f(uTint,1,1,1,1);gl.uniform1f(uAlpha,alpha);gl.uniform1f(uCore,core);gl.uniform1f(uOutside,outside);gl.uniform2f(uFlow,flowX,0);
- gl.drawArrays(gl.TRIANGLES,0,6);
+function dragTrail(x,y,dx,dy){
+ const len=Math.hypot(dx,dy);if(len<1)return;
+ const t=now(),angle=Math.atan2(dy,dx),L=Math.max(40,Math.min(150,len*2.4));
+ add({type:"trail",x:x-Math.cos(angle)*L*.4,y:y-Math.sin(angle)*L*.4,t,d:350,sizeX:L,sizeY:23,rotation:angle});
+ dragDistance+=len;
+ while(dragDistance>=14){dragDistance-=14;add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y,t:now(),d:450+Math.random()*250,vx:(Math.random()-.5)*65,vy:(Math.random()-.5)*65,gravity:30,rotation:Math.random()*1.2,spin:(Math.random()-.5)*3,size:13+Math.random()*9});}
 }
-function frame(now){
- gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- const live=[];
+function drawImage(name,x,y,w,h,rotation=0,alpha=1,blend="source-over",filter="none"){
+ const im=images[name];if(!im)return;
+ ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.globalCompositeOperation=blend;ctx.filter=filter;
+ ctx.translate(x,y);ctx.rotate(rotation);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
+}
+function drawSheet(name,cols,rows,reverse,p,x,y,size,rotation,alpha){
+ const im=images[name];if(!im)return;
+ const total=cols*rows,index=Math.min(total-1,Math.floor(Math.min(.9999,p)*total));
+ const frame=reverse?total-1-index:index;
+ const fw=im.naturalWidth/cols,fh=im.naturalHeight/rows;
+ const col=frame%cols,row=Math.floor(frame/cols);
+ ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.globalCompositeOperation=(name==="Spin01Tile01"||name==="CuteStarGoldTile")?"source-over":"lighter";
+ ctx.translate(x,y);ctx.rotate(rotation);
+ ctx.drawImage(im,col*fw,row*fh,fw,fh,-size/2,-size/2,size,size);
+ ctx.restore();
+}
+function ease(p){return 1-Math.pow(1-p,3);}
+function alphaCurve(p,keys){for(let i=1;i<keys.length;i++){if(p<=keys[i][0]){const a=keys[i-1],b=keys[i],q=(p-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*q;}}return keys[keys.length-1][1];}
+function render(time){
+ ctx.clearRect(0,0,width,height);
+ const alive=[];
  for(const e of events){
-  const elapsed=now-e.t-(e.delay||0),p=elapsed/e.d;
-  if(p<0||p>=1)continue;live.push(e);
-  const q=Math.max(0,Math.min(1,p)),easeOut=1-Math.pow(1-q,3);
-  const x=e.x,y=e.y;
-  if(e.kind==="pulse"){
-   const size=(18+easeOut*155)*e.s;
-   drawSprite("Pulse01",x,y,size*1.38,size*1.38,0,Math.pow(1-q,1.35)*.82,.7,1);
-  }
-  if(e.kind==="star"){
-   const seconds=q*e.d/1000;
-   const px=x+e.vx*seconds,py=y+e.vy*seconds+.5*e.gravity*seconds*seconds;
-   const scale=(1-.58*q)*(0.72+.28*Math.sin(Math.PI*q));
-   const size=e.size*scale;
-   drawSprite("CuteStarGoldTile",px,py,size,size,e.rot+e.spin*seconds,
-    Math.pow(Math.sin(Math.PI*q),.72)*.98,.7,1);
-  }
-  if(e.kind==="flash"){
-   const width=(10+easeOut*142)*e.s,height=(5+easeOut*22)*e.s;
-   drawSprite("RectangleStar",x,y,width,height,q*.9,
-    Math.pow(1-q,1.5)*.95,0,1,q*.32);
-   drawSprite("RectangleStar",x,y,height*1.2,width*.72,q*.9+Math.PI/2,
-    Math.pow(1-q,1.8)*.72,0,1,q*.32);
-  }
-  if(e.kind==="streak"){
-   const width=(12+easeOut*125)*e.s,height=(3+Math.sin(Math.PI*q)*5)*e.s;
-   drawSprite("RectangleStar",x,y,width,height,e.rot,
-    Math.sin(Math.PI*q)*.82,0,1,q*.5);
+  const p=(time-e.t)/e.d;if(p<0||p>=1)continue;alive.push(e);
+  const q=Math.max(0,p),out=ease(q),sec=(time-e.t)/1000;
+  const x=e.x+(e.vx||0)*sec,y=e.y+(e.vy||0)*sec+.5*(e.gravity||0)*sec*sec;
+  if(e.type==="glow"){
+   const sz=(30+85*out)*scale;
+   drawImage("Glow01",e.x,e.y,sz,sz,0,.9*(1-q),"lighter",'sepia(1) saturate(2.8) hue-rotate(2deg)');
+  }else if(e.type==="sheet"){
+   const sz=e.size*scale;
+   const rot=(e.rotation||0)+(e.spin||0)*sec;
+   const a=e.name==="Pulse01"?Math.pow(1-q,1.25)*.9:Math.sin(Math.PI*q)*.96;
+   drawSheet(e.name,e.cols,e.rows,e.reverse,q,e.x,e.y,sz,rot,a);
+  }else if(e.type==="fragment"){
+   const sz=e.size*scale*(1-.5*q);
+   const a=alphaCurve(q,[[0,1],[.5,.75],[.8,.36],[1,0]]);
+   drawImage(e.name,x,y,sz*1.8,sz*.8,e.rotation+e.spin*sec,a,"lighter");
+  }else if(e.type==="star"||e.type==="dragStar"){
+   const sz=e.size*scale*(1-.25*q);
+   const a=e.type==="star"?alphaCurve(q,[[0,1],[.5,.94],[.8,.59],[.9,.34],[1,0]]):alphaCurve(q,[[0,1],[.5,.875],[.8,.49],[1,0]]);
+   drawSheet(e.name,e.cols,e.rows,e.reverse,q,x,y,sz,e.rotation+e.spin*sec,a);
+  }else if(e.type==="trail"){
+   const a=1-q;
+   drawImage("TrailerGold",e.x,e.y,e.sizeX*scale*(1-.5*q),e.sizeY*scale*(1-.4*q),e.rotation,a,"lighter");
   }
  }
- events.splice(0,events.length,...live);
- requestAnimationFrame(frame);
+ events.splice(0,events.length,...alive);
+ requestAnimationFrame(render);
 }
-requestAnimationFrame(frame);
-stage.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect();spawn((e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height);});
-document.getElementById("replay").addEventListener("click",()=>spawn(canvas.width/2,canvas.height/2));
-Promise.all([loadTexture("Pulse01","Pulse01.png"),loadTexture("CuteStarGoldTile","CuteStarGoldTile.png"),loadTexture("RectangleStar","RectangleStar.png")]).then(()=>status.textContent="三張 Sprite 已載入 · 動態粒子就緒").catch(()=>status.textContent="貼圖載入失敗，請檢查網路或 GitHub Raw 存取");
+requestAnimationFrame(render);
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+stage.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;stage.setPointerCapture?.(e.pointerId);dragging=true;lastPointer=point(e);dragDistance=0;clickEffect(lastPointer.x,lastPointer.y);});
+stage.addEventListener("pointermove",e=>{if(!dragging||!lastPointer)return;const p=point(e),dx=p.x-lastPointer.x,dy=p.y-lastPointer.y;if(Math.hypot(dx,dy)>=6){dragTrail(p.x,p.y,dx,dy);lastPointer=p;}});
+function stopDrag(){dragging=false;lastPointer=null;dragDistance=0;}
+stage.addEventListener("pointerup",stopDrag);stage.addEventListener("pointercancel",stopDrag);stage.addEventListener("lostpointercapture",stopDrag);
+document.getElementById("replay").addEventListener("click",()=>clickEffect(width/2,height/2));
+document.getElementById("dragDemo").addEventListener("click",()=>{
+ const y=height*.55,start=width*.2,end=width*.8,steps=28,t=now();
+ for(let i=0;i<steps;i++){const q=i/(steps-1),x=start+(end-start)*q;add({type:"trail",x:x-12,y,t:t+i*18,d:350,sizeX:95,sizeY:23,rotation:0});if(i%3===0)add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y:y+(Math.random()-.5)*10,t:t+i*18,d:550,vx:(Math.random()-.5)*55,vy:(Math.random()-.5)*55,gravity:25,rotation:Math.random(),spin:1,size:17});}
+});
+Promise.all([
+ load("Glow01","Textures/Glow01.png"),
+ load("Pulse01","Textures/Pulse01.png"),
+ load("Spin01Tile01","Textures/Spin01Tile01.png"),
+ load("RectangleStar","Textures/RectangleStar.png"),
+ load("GlowRectangle","Textures/GlowRectangle.png"),
+ load("CuteStarGoldTile","Textures/CuteStarGoldTile.png"),
+ load("TrailerGold","Textures/TrailerGold.png")
+]).then(()=>{status.textContent="7 張貼圖已載入 · ClickFx／DragFx 就緒";}).catch(err=>{console.error(err);status.textContent="素材載入失敗：請檢查 GitHub Raw 存取";});
 })();
 </script>
 </body>
