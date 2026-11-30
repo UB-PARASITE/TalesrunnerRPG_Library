@@ -496,4 +496,5 @@ $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).get
 document.addEventListener('keydown',e=>{if(!$('#pl').classList.contains('on'))return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();adv()}else if(e.key=='ArrowLeft')back();else if(e.key=='Escape'){if($('#guideModal').classList.contains('on'))$('#guideModal').classList.remove('on');else $('#bk').click()}});
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Service worker registration failed:',e));
 applyLanguage();setHeroGender(gender);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());playHomeBgm(homeBgmTrack);load();
-</script></body></html>
+</script>
+<script src="./click-effect.js"></script></body></html>
