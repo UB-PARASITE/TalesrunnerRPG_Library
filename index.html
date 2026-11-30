@@ -22,7 +22,6 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:0 12px 12px}
 .card{text-align:left;border:1px solid var(--bd);background:var(--bg);border-radius:10px;padding:9px 11px}
 .card:hover{border-color:var(--ac)}.card b{display:block}.card span{display:block;color:var(--mu);font-size:12.5px;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.card.rd b::after{content:" ✓";color:var(--ac)}
 .hit{width:100%;text-align:left;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:9px 12px;margin-bottom:6px}.hit small{color:var(--mu)}.hit mark{background:#ffd84d66;color:inherit}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .talk{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:6px;white-space:pre-line}.talk small{color:var(--mu)}
@@ -269,7 +268,7 @@ function renderHome(){
 
 function show(){if(activeTab!=='home')clearInterval(homeSlideTimer);if(activeTab==='home')return renderHome();if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);const c=DB.cats[cat],m=$('#mn');m.innerHTML='';if(c.k=='talk')return talks(m);
  c.g.forEach((g,gi)=>{const d=document.createElement('details'),groupKey=c.k+':'+gi;d.open=!!expandedGroups[groupKey];d.innerHTML=`<summary>${g.n}<small>${g.s.length}${t('chapters')}</small></summary>`;d.addEventListener('toggle',()=>{expandedGroups[groupKey]=d.open;try{localStorage.setItem('expandedStoryGroups',JSON.stringify(expandedGroups))}catch(e){}});const gr=document.createElement('div');gr.className='grid';
-  g.s.forEach(s=>{const b=document.createElement('button');b.className='card'+(read[s[1]]?' rd':'');b.innerHTML=`<b>${s[0]}</b>`;b.onclick=()=>play(s[1],g.s.map(x=>x[1]),g.n+' · '+s[0]);gr.append(b)});d.append(gr);m.append(d)})}
+  g.s.forEach(s=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<b>${s[0]}</b>`;b.onclick=()=>play(s[1],g.s.map(x=>x[1]),g.n+' · '+s[0]);gr.append(b)});d.append(gr);m.append(d)})}
 function talks(m,hid){const ch=document.createElement('div');ch.className='chips';Object.keys(DB.talk).forEach(h=>{const b=document.createElement('button');b.className='tab'+(h==hid?' on':'');b.textContent=DB.H[h]||'#'+h;b.onclick=()=>{m.innerHTML='';talks(m,h)};ch.append(b)});m.append(ch);
  if(hid!=null)DB.talk[hid].forEach(entry=>{const d=document.createElement('div');d.className='talk';d.innerHTML=`<small>${E[entry[1]]||''} ${entry[0]?t('touch'):t('defaultTalk')}</small><br>${entry[2]}`;m.append(d)});else m.append(Object.assign(document.createElement('p'),{textContent:t('chooseCharacter')}))}
 let idx;$('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,250)};
