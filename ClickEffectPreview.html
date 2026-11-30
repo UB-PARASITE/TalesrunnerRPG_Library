@@ -133,9 +133,6 @@ function render(time){
   }
  }
  events.splice(0,events.length,...alive);
- requestAnimationFrame(render);
-}
-requestAnimationFrame(render);
 }
 requestAnimationFrame(render);
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
