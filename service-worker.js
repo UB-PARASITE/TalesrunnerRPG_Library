@@ -12,7 +12,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  const isLiveStoryData = ['/story_tree.json', '/story_scripts.json', '/audio_names.json'].some(path => url.pathname.endsWith(path));
+  const isLiveStoryData = ['/story_tree.json', '/story_scripts.json', '/audio_names.json'].some(path => url.pathname.endsWith(path)) || url.pathname.includes('/TextAsset/');
   event.respondWith((async () => {
     if (isLiveStoryData) {
       try {
