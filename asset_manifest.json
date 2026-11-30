@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "totalBytes": 1709277028,
+  "totalBytes": 1709625171,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -5113,6 +5113,38 @@
     {
       "url": "./UI/Town.wav",
       "size": 17257004
+    },
+    {
+      "url": "./ClickEffect/Audio/Click.wav",
+      "size": 42422
+    },
+    {
+      "url": "./ClickEffect/Textures/CuteStarGoldTile.png",
+      "size": 45967
+    },
+    {
+      "url": "./ClickEffect/Textures/Glow01.png",
+      "size": 15358
+    },
+    {
+      "url": "./ClickEffect/Textures/GlowRectangle.png",
+      "size": 7981
+    },
+    {
+      "url": "./ClickEffect/Textures/Pulse01.png",
+      "size": 91150
+    },
+    {
+      "url": "./ClickEffect/Textures/RectangleStar.png",
+      "size": 102804
+    },
+    {
+      "url": "./ClickEffect/Textures/Spin01Tile01.png",
+      "size": 32772
+    },
+    {
+      "url": "./ClickEffect/Textures/TrailerGold.png",
+      "size": 9689
     }
   ]
 }
