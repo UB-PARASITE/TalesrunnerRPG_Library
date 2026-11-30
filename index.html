@@ -82,7 +82,7 @@ body{background:transparent}
 @keyframes siteLobbyScroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
 .home-page{min-height:calc(100vh - 150px);display:flex;flex-direction:column;gap:14px}
-.home-slideshow{position:relative;width:100%;min-height:520px;height:min(82vh,900px);overflow:hidden;border:1px solid #ffffff40;border-radius:16px;background:#17151d}
+.home-slideshow{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff40;border-radius:16px;background:#17151d}
 .home-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0;opacity:0;transition:opacity 1.2s ease}
 .home-slide.active{opacity:1}
 .home-slide img{height:100%;width:50%;object-fit:contain;min-width:0}
@@ -241,7 +241,7 @@ function renderHome(){
  const m=$('#mn');m.innerHTML='';const panel=document.createElement('section');panel.className='home-page';
  const stage=document.createElement('div');stage.className='home-slideshow';stage.setAttribute('aria-label',uiLang==='zh'?'首頁背景幻燈片':'홈 배경 슬라이드');
  const layers=[document.createElement('div'),document.createElement('div')];layers.forEach((layer,i)=>{layer.className='home-slide'+(i===0?' active':'');stage.append(layer)});
- let current=0,active=0;const draw=(layerIndex,slideIndex)=>{const layer=layers[layerIndex];layer.innerHTML='';const name=HOME_SLIDES[slideIndex];['Left','Right'].forEach(side=>{const img=new Image();img.alt='';img.src='./UI/'+encodeURIComponent(name+' ('+side+').png');layer.append(img)});layer.classList.add('active');layers[1-layerIndex].classList.remove('active')};
+ let current=0,active=0;const draw=(layerIndex,slideIndex)=>{const layer=layers[layerIndex];layer.innerHTML='';const name=HOME_SLIDES[slideIndex];let loaded=0;let ratioSet=false;['Left','Right'].forEach(side=>{const img=new Image();img.alt='';img.onload=()=>{loaded++;if(!ratioSet&&img.naturalWidth&&img.naturalHeight){stage.style.aspectRatio=(img.naturalWidth*2)+' / '+img.naturalHeight;ratioSet=true}};img.src='./UI/'+encodeURIComponent(name+' ('+side+').png');layer.append(img)});layer.classList.add('active');layers[1-layerIndex].classList.remove('active')};
  draw(0,0);clearInterval(homeSlideTimer);homeSlideTimer=setInterval(()=>{current=(current+1)%HOME_SLIDES.length;active=1-active;draw(active,current)},15000);
  const controls=document.createElement('div');controls.className='home-controls';const title=document.createElement('h2');title.textContent=uiLang==='zh'?'首頁':'홈';controls.append(title);
  const bgLabel=document.createElement('label');bgLabel.textContent=uiLang==='zh'?'整體背景':'전체 배경';controls.append(bgLabel);
