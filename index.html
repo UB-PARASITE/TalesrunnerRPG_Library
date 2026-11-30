@@ -196,12 +196,43 @@ async function loadPortraitSizeSettings(){
  console.info('Loaded portrait size settings:',Object.keys(parsed).length);
  return parsed;
 }
-async function load(){$('#mn').innerHTML='<p>'+t('loading')+'</p>';try{
- await loadPortraitSizeSettings().catch(e=>{PORTRAIT_SIZE_SETTINGS=Object.create(null);console.warn('Portrait size settings unavailable; using defaults:',e)});
- const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),tx={},miss=[];let chapterZh={};try{chapterZh=parseTextAsset(await get('Text_Chapter_loc_cht.txt','TextAsset/'))}catch(e){console.warn('Traditional Chinese chapter localization unavailable:',e)}
- await Promise.all(tr.textFiles.map(async f=>{f=f.replace('{lang}',tr.lang);try{(await get(f,tr.textDir)).replace(/^\uFEFF/,'').split('\n').forEach(l=>{const i=l.indexOf('\t');if(i>0)tx[l.slice(0,i)]=l.slice(i+1).replace(/\r$/,'')})}catch(e){miss.push(f)}}));
- if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
- hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh)}catch(e){$('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`}}
+let loadedSourceBundle=null;
+async function load(){
+ $('#mn').innerHTML='<p>'+t('loading')+'</p>';
+ try{
+  await loadPortraitSizeSettings().catch(e=>{PORTRAIT_SIZE_SETTINGS=Object.create(null);console.warn('Portrait size settings unavailable; using defaults:',e)});
+  const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),tx={},miss=[];
+  await Promise.all(tr.textFiles.map(async file=>{
+   file=file.replace('{lang}',tr.lang);
+   try{(await get(file,tr.textDir)).replace(/^\uFEFF/,'').split('\n').forEach(line=>{const i=line.indexOf('\t');if(i>0)tx[line.slice(0,i)]=line.slice(i+1).replace(/\r$/,'')})}
+   catch(e){miss.push(file)}
+  }));
+  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
+  const translations={};
+  try{
+   const response=await fetch('https://api.github.com/repos/UB-PARASITE/TalesrunnerRPG_Library/contents/TextAsset',{cache:'no-store'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const entries=await response.json();
+   const files=entries.filter(entry=>entry.type==='file'&&entry.name.startsWith('Text_')&&entry.name.endsWith('_loc_cht.txt')).sort((x,y)=>x.name.localeCompare(y.name));
+   const results=await Promise.all(files.map(async entry=>{
+    try{return parseTextAsset(await get(entry.name,'TextAsset/'))}
+    catch(error){console.warn('Localization file unavailable:',entry.name,error);return{}}
+   }));
+   results.forEach(dict=>Object.entries(dict).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
+  }catch(error){console.warn('Could not discover Traditional Chinese localization files:',error)}
+  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,tx,miss,translations};
+  renderLocalizedData();
+ }catch(e){
+  $('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`
+ }
+}
+function renderLocalizedData(){
+ if(!loadedSourceBundle)return;
+ const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations}=loadedSourceBundle;
+ const activeText={...tx};
+ if(uiLang==='zh')Object.entries(translations).forEach(([key,value])=>{if(Object.prototype.hasOwnProperty.call(activeText,key))activeText[key]=value});
+ hydrate(tr,sc,activeText,miss,portraitMap,portraitExpressions,translations);
+}
 function parseTextAsset(raw){
  const out={};
  String(raw||'').replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{
@@ -513,7 +544,7 @@ async function deletePreloadedAssets(){if(!('caches'in window)){alert(uiLang==='
 }
 function assetPriority(path){return path.startsWith('./story_')?0:path.startsWith('./TextAsset/')?1:path.startsWith('./Background/')?2:path.startsWith('./Characters/')?3:path.startsWith('./SFX/')?4:path.startsWith('./BGM/')?5:6}
 async function preloadAssets(){const button=$('#preload');if(button.disabled)return;if(!('caches'in window)||!('serviceWorker'in navigator)){alert(t('preloadUnsupported'));return}button.disabled=true;const original=t('preload');try{button.textContent=t('readingManifest');const response=await fetch('./asset_manifest.json',{cache:'no-store'});if(!response.ok)throw Error(t('manifestFail',response.status));const manifest=await response.json();const estimate=await navigator.storage?.estimate?.()||{};const free=Number.isFinite(estimate.quota)&&Number.isFinite(estimate.usage)?Math.max(0,estimate.quota-estimate.usage):null;const total=manifest.totalBytes||manifest.files.reduce((n,f)=>n+(f.size||0),0);const fmt=n=>(n/1024/1024/1024).toFixed(2)+' GB';if(free!==null&&free<total&&!confirm(t('storageConfirm',fmt(total),fmt(free)))){button.textContent=original;return}try{await navigator.storage?.persist?.()}catch(e){}const cache=await caches.open(ASSET_CACHE);const files=[...manifest.files].sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));let done=0,downloaded=0,failed=0,quotaHit=false;const update=()=>{button.textContent=t('progress',done,files.length,fmt(downloaded))};update();for(const file of files){const url=new URL(file.url,document.baseURI).href;try{if(await cache.match(url)){done++;downloaded+=file.size||0;update();continue}const asset=await fetch(url);if(!asset.ok)throw Error('HTTP '+asset.status);await cache.put(url,asset);downloaded+=file.size||0}catch(e){failed++;if(e?.name==='QuotaExceededError'||/quota|storage full/i.test(String(e?.message||e))){quotaHit=true;break}}done++;update()}const message=t('cached',done,files.length,fmt(downloaded))+(quotaHit?'\n'+t('quota'):'')+(failed?'\n'+t('failed',failed):'')+'\n'+t('cachedHint');button.textContent=quotaHit||failed?t('partial'):t('preloadDone');alert(message)}catch(e){button.textContent=t('preloadFail');alert(t('preloadError',String(e.message||e)))}finally{button.disabled=false;if(button.textContent===original)button.textContent=original}}
-$('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'?'zh':'ko';try{localStorage.setItem('uiLanguage',uiLang)}catch(e){}applyLanguage();if(!$('#pl').classList.contains('on'))show()};
+$('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'?'zh':'ko';try{localStorage.setItem('uiLanguage',uiLang)}catch(e){}if(loadedSourceBundle)renderLocalizedData();applyLanguage();if(!$('#pl').classList.contains('on'))show()};
 $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#15131c';r.dataset.theme=d?'light':'dark'};
 document.addEventListener('keydown',e=>{if(!$('#pl').classList.contains('on'))return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();adv()}else if(e.key=='ArrowLeft')back();else if(e.key=='Escape'){if($('#guideModal').classList.contains('on'))$('#guideModal').classList.remove('on');else $('#bk').click()}});
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Service worker registration failed:',e));
