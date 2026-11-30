@@ -81,19 +81,26 @@ body{background:transparent}
 .site-lobby-track img{display:block;height:100%;width:auto;max-width:none;flex:none;object-fit:contain}
 @keyframes siteLobbyScroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
-.home-page{min-height:calc(100vh - 150px);display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:stretch}
-.home-slideshow{position:relative;min-height:420px;height:min(72vh,760px);overflow:hidden;border:1px solid #ffffff40;border-radius:16px;background:#17151d}
+.home-page{min-height:calc(100vh - 150px);display:flex;flex-direction:column;gap:14px}
+.home-slideshow{position:relative;width:100%;min-height:520px;height:min(82vh,900px);overflow:hidden;border:1px solid #ffffff40;border-radius:16px;background:#17151d}
 .home-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0;opacity:0;transition:opacity 1.2s ease}
 .home-slide.active{opacity:1}
 .home-slide img{height:100%;width:50%;object-fit:contain;min-width:0}
-.home-controls{align-self:start;padding:16px;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:14px}
-.home-controls h2{font-size:18px;margin:0 0 14px}
-.home-controls label{display:block;font-size:13px;color:var(--mu);margin:14px 0 6px}
+.home-info-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.home-controls,.home-notice{padding:16px;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:14px}
+.home-controls h2,.home-notice h2{font-size:18px;margin:0 0 12px}
+.home-controls label{display:block;font-size:13px;color:var(--mu);margin:10px 0 6px}
 .home-controls select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
 .home-control-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .home-control-row input[type=range]{flex:1;min-width:100px;accent-color:var(--ac)}
 .home-control-row span{font-variant-numeric:tabular-nums;font-size:13px}
-@media(max-width:720px){.home-page{grid-template-columns:1fr;min-height:auto}.home-slideshow{height:48vh;min-height:260px}.home-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.home-controls h2{grid-column:1/-1}.home-controls label{margin-top:8px}.home-controls .home-control-row{grid-column:1/-1}}
+.home-notice ol{margin:0;padding-left:1.35em}
+.home-notice li{margin:0 0 8px}
+.home-notice .credits{border-top:1px solid var(--bd);margin-top:12px;padding-top:10px;color:var(--mu);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.home-footer{display:flex;justify-content:center;padding:4px 0 18px}
+.home-delete-cache{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:9px;padding:8px 16px}
+.home-delete-cache:hover{border-color:var(--ac)}
+@media(max-width:720px){.home-slideshow{height:58vh;min-height:300px}.home-info-row{grid-template-columns:1fr}.home-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.home-controls h2{grid-column:1/-1}.home-controls label{margin-top:8px}.home-controls .home-control-row{grid-column:1/-1}}
 </style></head><body><div id="siteBg" aria-hidden="true"></div>
 <header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button></div><div class="tabs" id="tabs"></div></header>
 <main id="mn"><p id="loadingText">데이터 불러오는 중…</p></main>
@@ -245,7 +252,20 @@ function renderHome(){
  const volLabel=document.createElement('label');volLabel.textContent=uiLang==='zh'?'整體音量':'전체 음량';controls.append(volLabel);
  const volRow=document.createElement('div');volRow.className='home-control-row';const vol=document.createElement('input');vol.id='homeVol';vol.type='range';vol.min='0';vol.max='1';vol.step='0.05';vol.value=masterVolume;vol.oninput=()=>setMasterVolume(vol.value);const pct=document.createElement('span');pct.id='homeVolPct';pct.textContent=Math.round(masterVolume*100)+'%';volRow.append(vol,pct);controls.append(volRow);
  const genderButton=document.createElement('button');genderButton.id='homeGender';genderButton.className='tab';genderButton.onclick=()=>setHeroGender(1-gender);controls.append(genderButton);
- panel.append(stage,controls);m.append(panel);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());setHeroGender(gender);
+ const notice=document.createElement('section');notice.className='home-notice';const noticeTitle=document.createElement('h2');noticeTitle.textContent=uiLang==='zh'?'注意事項':'안내 사항';notice.append(noticeTitle);
+ const noticeList=document.createElement('ol');const noticeItems=uiLang==='zh'?[
+ '這是非官方的劇情播放器，內容取自已停止營運的 Talesrunner RPG。',
+ '由於機能限制，部分內容可能無法還原。',
+ '為了讓劇情播放體驗更加流暢，建議在右上角進行「預載入素材」。但素材所需空間較大，使用行動網絡時，請注意流動數據的消耗量。'
+]:[
+ '본 사이트는 비공식 스토리 플레이어이며, 서비스가 종료된 Talesrunner RPG의 콘텐츠를 사용합니다.',
+ '기능상의 제한으로 인해 일부 콘텐츠는 원본과 동일하게 재현되지 않을 수 있습니다.',
+ '보다 원활한 스토리 감상을 위해 우측 상단의 ‘자료 미리 불러오기’를 권장합니다. 단, 자료 용량이 크므로 모바일 네트워크 이용 시 데이터 사용량에 유의해 주세요.'
+];noticeItems.forEach(value=>{const li=document.createElement('li');li.textContent=value;noticeList.append(li)});notice.append(noticeList);
+ const credits=document.createElement('div');credits.className='credits';credits.textContent='ⓒ RHAON Entertainment. All Rights Reserved. Blomics. All Rights Reserved.\\nConstruct & integrate by Claude. Edit & modify by ChatGPT. Polish & translate (Traditional Chinese) by UB.';notice.append(credits);
+ const infoRow=document.createElement('div');infoRow.className='home-info-row';infoRow.append(controls,notice);
+ const footer=document.createElement('div');footer.className='home-footer';const deleteButton=document.createElement('button');deleteButton.className='home-delete-cache';deleteButton.textContent=uiLang==='zh'?'刪除預載入素材':'미리 불러온 자료 삭제';deleteButton.onclick=deletePreloadedAssets;footer.append(deleteButton);
+ panel.append(stage,infoRow);m.append(panel,footer);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());setHeroGender(gender);
 }
 
 function show(){if(activeTab!=='home')clearInterval(homeSlideTimer);if(activeTab==='home')return renderHome();if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);const c=DB.cats[cat],m=$('#mn');m.innerHTML='';if(c.k=='talk')return talks(m);
@@ -466,6 +486,12 @@ $('#b5').onclick=()=>setHeroGender(1-gender);
 function setMasterVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)||0));if(bgmAudio)bgmAudio.volume=masterVolume;sfxAudios.forEach(a=>a.volume=masterVolume);$('#vol').value=masterVolume;$('#volpct').textContent=Math.round(masterVolume*100)+'%';if($('#homeVol'))$('#homeVol').value=masterVolume;if($('#homeVolPct'))$('#homeVolPct').textContent=Math.round(masterVolume*100)+'%';$('#volctl').firstChild.textContent=masterVolume===0?'🔇 ':masterVolume<0.5?'🔉 ':'🔊 ';try{localStorage.setItem('masterVolume',String(masterVolume))}catch(e){}}
 $('#vol').oninput=e=>setMasterVolume(e.target.value);setMasterVolume(masterVolume);
 const ASSET_CACHE='trrpg-story-assets-v1';
+async function deletePreloadedAssets(){if(!('caches'in window)){alert(uiLang==='zh'?'此瀏覽器不支援刪除預載入素材。':'이 브라우저는 미리 불러온 자료 삭제를 지원하지 않습니다.');return}
+ const warning=uiLang==='zh'?'刪除後將清除目前瀏覽器中預載入的素材。\\n若繼續閱讀劇情，所需素材仍會繼續載入。\\n\\n請輸入大寫 F 以確認刪除：':'삭제하면 현재 브라우저에 미리 저장된 자료가 제거됩니다.\\n스토리를 계속 읽으면 필요한 자료는 계속 다시 불러옵니다.\\n\\n삭제를 확인하려면 대문자 F를 입력하세요:';
+ const answer=prompt(warning,'');if(answer!=='F')return;
+ try{const deleted=await caches.delete(ASSET_CACHE);alert(uiLang==='zh'?(deleted?'已刪除預載入素材。':'找不到預載入素材快取。'):(deleted?'미리 불러온 자료를 삭제했습니다.':'삭제할 미리 불러온 자료 캐시가 없습니다.'))}
+ catch(error){alert((uiLang==='zh'?'刪除失敗：':'삭제 실패: ')+String(error?.message||error))}
+}
 function assetPriority(path){return path.startsWith('./story_')?0:path.startsWith('./TextAsset/')?1:path.startsWith('./Background/')?2:path.startsWith('./Characters/')?3:path.startsWith('./SFX/')?4:path.startsWith('./BGM/')?5:6}
 async function preloadAssets(){const button=$('#preload');if(button.disabled)return;if(!('caches'in window)||!('serviceWorker'in navigator)){alert(t('preloadUnsupported'));return}button.disabled=true;const original=t('preload');try{button.textContent=t('readingManifest');const response=await fetch('./asset_manifest.json',{cache:'no-store'});if(!response.ok)throw Error(t('manifestFail',response.status));const manifest=await response.json();const estimate=await navigator.storage?.estimate?.()||{};const free=Number.isFinite(estimate.quota)&&Number.isFinite(estimate.usage)?Math.max(0,estimate.quota-estimate.usage):null;const total=manifest.totalBytes||manifest.files.reduce((n,f)=>n+(f.size||0),0);const fmt=n=>(n/1024/1024/1024).toFixed(2)+' GB';if(free!==null&&free<total&&!confirm(t('storageConfirm',fmt(total),fmt(free)))){button.textContent=original;return}try{await navigator.storage?.persist?.()}catch(e){}const cache=await caches.open(ASSET_CACHE);const files=[...manifest.files].sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));let done=0,downloaded=0,failed=0,quotaHit=false;const update=()=>{button.textContent=t('progress',done,files.length,fmt(downloaded))};update();for(const file of files){const url=new URL(file.url,document.baseURI).href;try{if(await cache.match(url)){done++;downloaded+=file.size||0;update();continue}const asset=await fetch(url);if(!asset.ok)throw Error('HTTP '+asset.status);await cache.put(url,asset);downloaded+=file.size||0}catch(e){failed++;if(e?.name==='QuotaExceededError'||/quota|storage full/i.test(String(e?.message||e))){quotaHit=true;break}}done++;update()}const message=t('cached',done,files.length,fmt(downloaded))+(quotaHit?'\n'+t('quota'):'')+(failed?'\n'+t('failed',failed):'')+'\n'+t('cachedHint');button.textContent=quotaHit||failed?t('partial'):t('preloadDone');alert(message)}catch(e){button.textContent=t('preloadFail');alert(t('preloadError',String(e.message||e)))}finally{button.disabled=false;if(button.textContent===original)button.textContent=original}}
 $('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'?'zh':'ko';try{localStorage.setItem('uiLanguage',uiLang)}catch(e){}applyLanguage();if(!$('#pl').classList.contains('on'))show()};
