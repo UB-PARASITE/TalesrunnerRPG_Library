@@ -1,0 +1,14 @@
+SubStory_Name_0001	在「海洋」的第一個假期!
+SubStory_Name_0002	迎接世界上最溫暖的冬天
+SubStory_Name_0003	如燈籠般照亮新一年
+SubStory_Name_0004	狐星的啟示
+SubStory_Name_0005	創世紀戰：童話王國的P1
+SubStory_Name_0006	創世紀戰：童話王國的P2
+SubStory_Name_0007	勇士們的歌聲派對
+SubStory_Description_0001	在「海洋」的第一個假期!
+SubStory_Description_0002	迎接世界上最溫暖的冬天
+SubStory_Description_0003	如燈籠般照亮新一年
+SubStory_Description_0004	狐星的啟示
+SubStory_Description_0005	創世紀戰：童話王國的P1
+SubStory_Description_0006	創世紀戰：童話王國的P2
+SubStory_Description_0007	勇士們的歌聲派對
