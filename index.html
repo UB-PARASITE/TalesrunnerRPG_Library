@@ -159,7 +159,7 @@ function renderPortraitBrowser(filter=''){
  const q=String(filter||'').trim().toLowerCase();
  const matches=PORTRAIT_TEST_CHARACTERS.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
  const info=document.createElement('p');info.className='portrait-test-status';info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+PORTRAIT_TEST_CHARACTERS.length;m.append(info);
- const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);const path=document.createElement('span');path.textContent=folder.startsWith('Story/')?'Characters/'+folder+'/':'Characters/'+folder+'/';b.append(name,path);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value)};grid.append(b)});m.append(grid);
+ const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value)};grid.append(b)});m.append(grid);
 }
 const characterSpineCache=new Map();
 function getCharacterSpine(folder){if(!characterSpineCache.has(folder))characterSpineCache.set(folder,createSpinePortrait(folder,folder));return characterSpineCache.get(folder)};
@@ -208,6 +208,7 @@ async function load(){
    catch(e){miss.push(file)}
   }));
   if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
+  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));
   const translations={};
   try{
    const response=await fetch('https://api.github.com/repos/UB-PARASITE/TalesrunnerRPG_Library/contents/TextAsset',{cache:'no-store'});
@@ -220,7 +221,7 @@ async function load(){
    }));
    results.forEach(dict=>Object.entries(dict).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
   }catch(error){console.warn('Could not discover Traditional Chinese localization files:',error)}
-  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,tx,miss,translations};
+  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText};
   renderLocalizedData();
  }catch(e){
   $('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`
@@ -228,10 +229,10 @@ async function load(){
 }
 function renderLocalizedData(){
  if(!loadedSourceBundle)return;
- const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations}=loadedSourceBundle;
+ const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText}=loadedSourceBundle;
  const activeText={...tx};
  if(uiLang==='zh')Object.entries(translations).forEach(([key,value])=>{if(Object.prototype.hasOwnProperty.call(activeText,key))activeText[key]=value});
- hydrate(tr,sc,activeText,miss,portraitMap,portraitExpressions,translations);
+ hydrate(tr,sc,activeText,miss,portraitMap,portraitExpressions,translations,heroText);
 }
 function parseTextAsset(raw){
  const out={};
@@ -255,8 +256,8 @@ function applyChapterLanguage(){
  }));
 }
 function txFallback(key){return DB?.textBase?.[key]??key}
-function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={}){const preserveSelection=!!DB,previousCat=cat,previousActiveTab=activeTab;chapterZhTranslations=chapterZh||{};
- PORTRAIT_EXPRESSION_DATA=portraitExpressions||null;PORTRAIT_TEST_LABELS={};Object.values(portraitMap?.entries||{}).forEach(e=>{if(e?.res&&e?.name){PORTRAIT_TEST_LABELS[e.type==='mob'?'Story/'+e.res:e.res]=e.name;if(!PORTRAIT_TEST_LABELS[e.res])PORTRAIT_TEST_LABELS[e.res]=e.name}});const L=a=>a.map(p=>p[0]=='@'?(tx[p.slice(1)]??p.slice(1)):p).join(''),cl=k=>clean(tx[k]||''),
+function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={},heroText={}){const preserveSelection=!!DB,previousCat=cat,previousActiveTab=activeTab;chapterZhTranslations=chapterZh||{};
+ PORTRAIT_EXPRESSION_DATA=portraitExpressions||null;PORTRAIT_TEST_LABELS={};Object.entries(portraitMap?.entries||{}).forEach(([id,e])=>{if(e?.res&&e?.name){PORTRAIT_TEST_LABELS[e.type==='mob'?'Story/'+e.res:e.res]=e.name;if(!PORTRAIT_TEST_LABELS[e.res])PORTRAIT_TEST_LABELS[e.res]=e.name}if(e?.type==='hero'){const suffix=String(id).padStart(4,'0'),label=heroText?.['Hero_Name_'+suffix],english=heroText?.['Hero_EnglishName_'+suffix];if(label){PORTRAIT_TEST_LABELS[e.res]=label;if(english)PORTRAIT_TEST_LABELS[english]=label}}});const L=a=>a.map(p=>p[0]=='@'?(tx[p.slice(1)]??p.slice(1)):p).join(''),cl=k=>clean(tx[k]||''),
  tf=x=>x[0]=='T'?['T',x[1],cl(x[2]),x[3]]:x[0]=='H'||x[0]=='L'?[x[0],cl(x[1])]:x[0]=='F'&&x[1]?['F',1,cl(x[2]),x[3]]:x[0]=='Q'?['Q',x[1].map(cl),x[2].map(b=>b.map(tf))]:x;
  DB={P:{},H:{},S:{},talk:{},textBase:tx,textBaseRaw:{...tx},cats:tr.tree.map(c=>({k:c.id,n:c.label,g:c.children.map(g=>({n:L(g.title),titleKeys:g.title,s:g.children.map(s=>[L(s.title),s.dialogId])}))}))};
  for(const k in tr.speakers)DB.P[k]=tx[tr.speakers[k]]||tr.speakers[k];for(const k in tr.heroes)DB.H[k]=tx[tr.heroes[k]]||tr.heroes[k];
