@@ -255,7 +255,7 @@ function applyChapterLanguage(){
  }));
 }
 function txFallback(key){return DB?.textBase?.[key]??key}
-function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={}){chapterZhTranslations=chapterZh||{};
+function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={}){const preserveSelection=!!DB,previousCat=cat,previousActiveTab=activeTab;chapterZhTranslations=chapterZh||{};
  PORTRAIT_EXPRESSION_DATA=portraitExpressions||null;PORTRAIT_TEST_LABELS={};Object.values(portraitMap?.entries||{}).forEach(e=>{if(e?.res&&e?.name){PORTRAIT_TEST_LABELS[e.type==='mob'?'Story/'+e.res:e.res]=e.name;if(!PORTRAIT_TEST_LABELS[e.res])PORTRAIT_TEST_LABELS[e.res]=e.name}});const L=a=>a.map(p=>p[0]=='@'?(tx[p.slice(1)]??p.slice(1)):p).join(''),cl=k=>clean(tx[k]||''),
  tf=x=>x[0]=='T'?['T',x[1],cl(x[2]),x[3]]:x[0]=='H'||x[0]=='L'?[x[0],cl(x[1])]:x[0]=='F'&&x[1]?['F',1,cl(x[2]),x[3]]:x[0]=='Q'?['Q',x[1].map(cl),x[2].map(b=>b.map(tf))]:x;
  DB={P:{},H:{},S:{},talk:{},textBase:tx,textBaseRaw:{...tx},cats:tr.tree.map(c=>({k:c.id,n:c.label,g:c.children.map(g=>({n:L(g.title),titleKeys:g.title,s:g.children.map(s=>[L(s.title),s.dialogId])}))}))};
@@ -263,7 +263,7 @@ function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={}){cha
  for(const k in sc.S){const s=sc.S[k];DB.S[k]={sm:s.sm?strip(cl(s.sm)).trim():'',st:s.st.map(tf)}}
  for(const k in sc.talk)DB.talk[k]=sc.talk[k].map(t=>[t[0],t[1],cl(t[2])]);
  allStories=DB.cats.flatMap(c=>c.g.flatMap(g=>g.s.map(x=>({id:String(x[1]),title:g.n+' · '+x[0]})))).filter(x=>DB.S[x.id]);
- DB.cats.push({k:'talk',n:'로비 대화',g:[]});applyChapterLanguage();idx=null;cat=0;tabs();show();if(miss.length)$('#mn').insertAdjacentHTML('afterbegin','<p>⚠ '+t('readMissing')+miss.join(', ')+'</p>')}
+ DB.cats.push({k:'talk',n:'로비 대화',g:[]});applyChapterLanguage();idx=null;cat=preserveSelection?Math.min(previousCat,DB.cats.length-1):0;activeTab=preserveSelection?previousActiveTab:'home';tabs();show();if(miss.length)$('#mn').insertAdjacentHTML('afterbegin','<p>⚠ '+t('readMissing')+miss.join(', ')+'</p>')}
 function tabs(){$('#tabs').innerHTML='';const home=document.createElement('button');home.className='tab'+(activeTab==='home'?' on':'');home.textContent=uiLang==='zh'?'首頁':'홈';home.onclick=()=>{activeTab='home';$('#q').value='';tabs();show()};$('#tabs').append(home);DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();activeTab='story';portraitTestFolder=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const p=document.createElement('button');p.className='tab'+(activeTab==='portraits'?' on':'');p.textContent=uiLang==='zh'?'立繪':'캐릭터';p.onclick=()=>{activeTab='portraits';portraitTestFolder=null;$('#q').value='';tabs();show()};$('#tabs').append(p)}
 
 const HOME_SLIDES=['BgButterfly','BgChristmas','BgCry','BgDropWriter','BgElimsEden','BgFirstMeet','BgGirlsOnHill','BgSkyJump','BgTalesRunnerHero'].sort((a,b)=>b.localeCompare(a));
