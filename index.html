@@ -202,7 +202,26 @@ async function load(){$('#mn').innerHTML='<p>'+t('loading')+'</p>';try{
  await Promise.all(tr.textFiles.map(async f=>{f=f.replace('{lang}',tr.lang);try{(await get(f,tr.textDir)).replace(/^\uFEFF/,'').split('\n').forEach(l=>{const i=l.indexOf('\t');if(i>0)tx[l.slice(0,i)]=l.slice(i+1).replace(/\r$/,'')})}catch(e){miss.push(f)}}));
  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
  hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh)}catch(e){$('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`}}
-function parseTextAsset(raw){const out={};String(raw||'').replace(/^\\uFEFF/,'').split(/\\r?\\n/).forEach(line=>{const i=line.indexOf('\\t');if(i>0)out[line.slice(0,i)]=line.slice(i+1)});return out}\nlet chapterZhTranslations={};\nfunction applyChapterLanguage(){if(!DB)return;DB.cats.forEach(c=>c.g.forEach(g=>{if(!g.titleKeys)return;const key=g.titleKeys.filter(part=>part[0]==='@').map(part=>part.slice(1)).find(name=>/^Chapter_Name_/.test(name));if(key&&uiLang==='zh'&&chapterZhTranslations[key])g.n=g.titleKeys.map(part=>part[0]==='@'?(chapterZhTranslations[part.slice(1)]??txFallback(part.slice(1))):part).join('');else if(key)g.n=g.titleKeys.map(part=>part[0]==='@'?(DB.textBase?.[part.slice(1)]??part.slice(1)):part).join('')}}))}\nfunction txFallback(key){return DB?.textBase?.[key]??key}\nfunction hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={}){chapterZhTranslations=chapterZh||{};
+function parseTextAsset(raw){
+ const out={};
+ String(raw||'').replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{
+  const i=line.indexOf('\t');
+  if(i>0)out[line.slice(0,i)]=line.slice(i+1);
+ });
+ return out;
+}
+let chapterZhTranslations={};
+function applyChapterLanguage(){
+ if(!DB)return;
+ DB.cats.forEach(c=>c.g.forEach(g=>{
+  if(!g.titleKeys)return;
+  const key=g.titleKeys.filter(part=>part[0]==='@').map(part=>part.slice(1)).find(name=>/^Chapter_Name_/.test(name));
+  if(!key)return;
+  g.n=g.titleKeys.map(part=>part[0]==='@'?(uiLang==='zh'?(chapterZhTranslations[part.slice(1)]??txFallback(part.slice(1))):txFallback(part.slice(1))):part).join('');
+ }));
+}
+function txFallback(key){return DB?.textBase?.[key]??key}
+function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={}){chapterZhTranslations=chapterZh||{};
  PORTRAIT_EXPRESSION_DATA=portraitExpressions||null;PORTRAIT_TEST_LABELS={};Object.values(portraitMap?.entries||{}).forEach(e=>{if(e?.res&&e?.name){PORTRAIT_TEST_LABELS[e.type==='mob'?'Story/'+e.res:e.res]=e.name;if(!PORTRAIT_TEST_LABELS[e.res])PORTRAIT_TEST_LABELS[e.res]=e.name}});const L=a=>a.map(p=>p[0]=='@'?(tx[p.slice(1)]??p.slice(1)):p).join(''),cl=k=>clean(tx[k]||''),
  tf=x=>x[0]=='T'?['T',x[1],cl(x[2]),x[3]]:x[0]=='H'||x[0]=='L'?[x[0],cl(x[1])]:x[0]=='F'&&x[1]?['F',1,cl(x[2]),x[3]]:x[0]=='Q'?['Q',x[1].map(cl),x[2].map(b=>b.map(tf))]:x;
  DB={P:{},H:{},S:{},talk:{},textBase:tx,cats:tr.tree.map(c=>({k:c.id,n:c.label,g:c.children.map(g=>({n:L(g.title),titleKeys:g.title,s:g.children.map(s=>[L(s.title),s.dialogId])}))}))};
