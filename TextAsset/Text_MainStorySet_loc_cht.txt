@@ -207,4 +207,3 @@ MainStorySet_StoryName_10017	Chapter 0-17
 MainStorySet_StoryName_10018	Chapter 0-18
 MainStorySet_StoryName_10019	Chapter 0-19
 MainStorySet_StoryName_10020	Chapter 0-20
-MainStorySet_StoryName_10021	Chapter 0-21

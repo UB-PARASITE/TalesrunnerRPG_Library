@@ -207,4 +207,3 @@ MainStorySet_StoryName_10017	챕터 0-17
 MainStorySet_StoryName_10018	챕터 0-18
 MainStorySet_StoryName_10019	챕터 0-19
 MainStorySet_StoryName_10020	챕터 0-20
-MainStorySet_StoryName_10021	챕터 0-21
