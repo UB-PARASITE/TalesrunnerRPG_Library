@@ -9,7 +9,7 @@ if (window.__clickFxLoaded) return;
 window.__clickFxLoaded = true;
 
 const SCALE = 0.5, SPEED = 1.5, RECT_EXTRA = 0.75, GOLD = '#ffd45a';
-const BASE = new URL('./', document.currentScript ? document.currentScript.src : location.href);
+const BASE = new URL('./ClickEffect/', document.currentScript ? document.currentScript.src : location.href);
 const TEX = { glow: 'Glow01', pulse: 'Pulse01', spin: 'Spin01Tile01', rect: 'RectangleStar', star: 'CuteStarGoldTile', rbit: 'GlowRectangle', trail: 'TrailerGold' };
 const SOUND_URL = new URL('Audio/Click.wav', BASE).href;
 
