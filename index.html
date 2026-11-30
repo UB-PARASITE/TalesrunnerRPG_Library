@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>테런 스토리</title>
+<title>테일즈 라이브러리</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ef;--sf:#fff;--tx:#23212a;--mu:#6d6a78;--bd:#dedbe6;--ac:#7c5cd6;--ac2:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15131c;--sf:#201d2b;--tx:#ece9f5;--mu:#9a96ab;--bd:#35314a;--ac:#9d86f0;--ac2:#15131c}}
@@ -102,7 +102,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:b
 .home-delete-cache:hover{border-color:var(--ac)}
 @media(max-width:720px){.home-slideshow{height:58vh;min-height:300px}.home-info-row{grid-template-columns:1fr}.home-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.home-controls h2{grid-column:1/-1}.home-controls label{margin-top:8px}.home-controls .home-control-row{grid-column:1/-1}}
 </style></head><body><div id="siteBg" aria-hidden="true"></div>
-<header><div class="row"><h1 id="appTitle">📖 테런 스토리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button></div><div class="tabs" id="tabs"></div></header>
+<header><div class="row"><h1 id="appTitle">📖 테일즈 라이브러리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button></div><div class="tabs" id="tabs"></div></header>
 <main id="mn"><p id="loadingText">데이터 불러오는 중…</p></main>
 <div id="pl"><div id="bar"><button id="bk">← 목록</button><span id="ttl"></span><button id="guideBtn" type="button" hidden>導覽</button><button id="pv">◀ 이전 화</button><button id="b1">↩ 되돌리기</button><button id="b2">로그</button><button id="b3">오토</button><button id="b4">스킵</button><button id="b5">주인공 ♂</button><label id="volctl" title="전체 음량">🔊 <input id="vol" type="range" min="0" max="1" step="0.05" value="1"><span id="volpct">100%</span></label><button id="nxs">다음 화 ▶</button></div><div id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-card"><div class="guide-head"><span id="guideTitle">劇情導覽</span><button id="guideClose" type="button">關閉</button></div><div id="guideText"></div></div></div><div id="prog"><i></i></div>
 <div id="st"><div id="bg"></div><div id="im"></div><span id="bgn"></span><div id="chars"></div><div id="cur"></div><div id="ov"></div>
@@ -111,7 +111,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:b
 <script>
 const $=s=>document.querySelector(s);
 const UI={
-ko:{appTitle:'테런 스토리',search:'대사·제목 검색 (2자 이상)',preload:'⬇️ 자료 미리 불러오기',preloadTitle:'스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장',loading:'데이터 불러오는 중…',loadFail:'불러오기 실패:',readTextFail:'Text_Dialog 파일을 읽지 못했습니다 ({0})',readMissing:'읽지 못한 파일: ',chapters:'화',back:'← 목록',previous:'◀ 이전 화',undo:'↩ 되돌리기',log:'로그',auto:'오토',skip:'스킵',heroMale:'주인공 ♂',heroFemale:'주인공 ♀',volume:'전체 음량',next:'다음 화 ▶',nextShort:'다음 화',toList:'목록으로',guide:'가이드',guideTitle:'스토리 가이드',close:'닫기',end:'— 끝 —',touch:'터치/상호작용',defaultTalk:'기본',chooseCharacter:'캐릭터를 선택하세요.',noResults:'검색 결과가 없습니다.',choice:'선택',noLog:'기록 없음',main:'메인 스토리',sub:'서브 스토리',affinity:'호감도 스토리',birthday:'생일 스토리',other:'기타',talk:'로비 대화',preloadUnsupported:'이 브라우저는 리소스 미리 불러오기를 지원하지 않습니다.',readingManifest:'리소스 목록 읽는 중…',manifestFail:'asset_manifest.json을 읽을 수 없습니다 (HTTP {0})',storageConfirm:'전체 리소스는 약 {0}입니다.\n현재 브라우저에서 사용 가능한 공간은 약 {1}로 예상됩니다.\n그래도 미리 불러오기를 시작할까요? 공간이 부족하면 이미 저장된 항목은 유지됩니다.',progress:'미리 불러오기 {0}/{1} · {2}',cached:'리소스 {0}/{1}개를 저장했습니다 (약 {2}).',quota:'브라우저 저장 공간이 부족하여 나머지 다운로드를 중단했습니다.',failed:'불러오기에 실패한 항목: {0}개.',cachedHint:'페이지를 다시 열거나 새로고침하면 저장된 리소스를 우선 사용합니다.',partial:'⚠️ 일부 리소스 저장 완료',preloadDone:'✓ 미리 불러오기 완료',preloadFail:'⚠️ 미리 불러오기 실패',preloadError:'리소스 미리 불러오기에 실패했습니다: {0}',language:'中文'},
+ko:{appTitle:'테일즈 라이브러리',search:'대사·제목 검색 (2자 이상)',preload:'⬇️ 자료 미리 불러오기',preloadTitle:'스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장',loading:'데이터 불러오는 중…',loadFail:'불러오기 실패:',readTextFail:'Text_Dialog 파일을 읽지 못했습니다 ({0})',readMissing:'읽지 못한 파일: ',chapters:'화',back:'← 목록',previous:'◀ 이전 화',undo:'↩ 되돌리기',log:'로그',auto:'오토',skip:'스킵',heroMale:'주인공 ♂',heroFemale:'주인공 ♀',volume:'전체 음량',next:'다음 화 ▶',nextShort:'다음 화',toList:'목록으로',guide:'가이드',guideTitle:'스토리 가이드',close:'닫기',end:'— 끝 —',touch:'터치/상호작용',defaultTalk:'기본',chooseCharacter:'캐릭터를 선택하세요.',noResults:'검색 결과가 없습니다.',choice:'선택',noLog:'기록 없음',main:'메인 스토리',sub:'서브 스토리',affinity:'호감도 스토리',birthday:'생일 스토리',other:'기타',talk:'로비 대화',preloadUnsupported:'이 브라우저는 리소스 미리 불러오기를 지원하지 않습니다.',readingManifest:'리소스 목록 읽는 중…',manifestFail:'asset_manifest.json을 읽을 수 없습니다 (HTTP {0})',storageConfirm:'전체 리소스는 약 {0}입니다.\n현재 브라우저에서 사용 가능한 공간은 약 {1}로 예상됩니다.\n그래도 미리 불러오기를 시작할까요? 공간이 부족하면 이미 저장된 항목은 유지됩니다.',progress:'미리 불러오기 {0}/{1} · {2}',cached:'리소스 {0}/{1}개를 저장했습니다 (약 {2}).',quota:'브라우저 저장 공간이 부족하여 나머지 다운로드를 중단했습니다.',failed:'불러오기에 실패한 항목: {0}개.',cachedHint:'페이지를 다시 열거나 새로고침하면 저장된 리소스를 우선 사용합니다.',partial:'⚠️ 일부 리소스 저장 완료',preloadDone:'✓ 미리 불러오기 완료',preloadFail:'⚠️ 미리 불러오기 실패',preloadError:'리소스 미리 불러오기에 실패했습니다: {0}',language:'中文'},
 zh:{appTitle:'童話圖書館',search:'搜尋台詞或標題（至少 2 個字）',preload:'⬇️ 預載入素材',preloadTitle:'將劇情、圖片、角色與音訊資源預先儲存至瀏覽器',loading:'正在載入資料…',loadFail:'載入失敗：',readTextFail:'無法讀取 Text_Dialog 檔案（{0}）',readMissing:'以下檔案讀取失敗：',chapters:'篇',back:'← 返回列表',previous:'◀ 上一話',undo:'↩ 上一步',log:'對話紀錄',auto:'自動播放',skip:'快速跳過',heroMale:'主角 ♂',heroFemale:'主角 ♀',volume:'整體音量',next:'下一話 ▶',nextShort:'下一話',toList:'返回列表',guide:'導覽',guideTitle:'劇情導覽',close:'關閉',end:'— 完 —',touch:'觸碰／互動',defaultTalk:'一般',chooseCharacter:'請選擇角色。',noResults:'找不到符合的搜尋結果。',choice:'選擇',noLog:'尚無對話紀錄',main:'主線劇情',sub:'支線劇情',affinity:'好感度劇情',birthday:'生日劇情',other:'其他',talk:'大廳對話',preloadUnsupported:'此瀏覽器不支援素材預載入。',readingManifest:'正在讀取素材清單…',manifestFail:'無法讀取 asset_manifest.json（HTTP {0}）',storageConfirm:'全部素材約 {0}。\n目前估計瀏覽器可用空間約 {1}。\n仍要開始預載入嗎？若空間不足，已快取的素材會保留。',progress:'預載入 {0}/{1} · {2}',cached:'已快取 {0}/{1} 個資源（約 {2}）。',quota:'瀏覽器儲存空間不足，已停止後續下載。',failed:'載入失敗：{0} 個。',cachedHint:'重新開啟或重新整理網頁後，會優先使用已快取的素材。',partial:'⚠️ 部分預載入完成',preloadDone:'✓ 預載入完成',preloadFail:'⚠️ 預載入失敗',preloadError:'素材預載入失敗：{0}',language:'한국어'}
 };
 let uiLang='ko';try{uiLang=localStorage.getItem('uiLanguage')==='zh'?'zh':'ko'}catch(e){}
@@ -258,11 +258,11 @@ function renderHome(){
  '由於機能限制，部分內容可能無法還原。',
  '為了讓劇情播放體驗更加流暢，建議在右上角進行「預載入素材」。但素材所需空間較大，使用行動網絡時，請注意流動數據的消耗量。'
 ]:[
- '본 사이트는 비공식 스토리 플레이어이며, 서비스가 종료된 Talesrunner RPG의 콘텐츠를 사용합니다.',
+ '본 사이트는 비공식 스토리 플레이어이며, 서비스가 종료된 테일즈런너RPG의 콘텐츠를 사용합니다.',
  '기능상의 제한으로 인해 일부 콘텐츠는 원본과 동일하게 재현되지 않을 수 있습니다.',
  '보다 원활한 스토리 감상을 위해 우측 상단의 ‘자료 미리 불러오기’를 권장합니다. 단, 자료 용량이 크므로 모바일 네트워크 이용 시 데이터 사용량에 유의해 주세요.'
 ];noticeItems.forEach(value=>{const li=document.createElement('li');li.textContent=value;noticeList.append(li)});notice.append(noticeList);
- const credits=document.createElement('div');credits.className='credits';credits.textContent='ⓒ RHAON Entertainment. All Rights Reserved. Blomics. All Rights Reserved.\\nConstruct & integrate by Claude. Edit & modify by ChatGPT. Polish & translate (Traditional Chinese) by UB.';notice.append(credits);
+ const credits=document.createElement('div');credits.className='credits';credits.textContent='ⓒ RHAON Entertainment. All Rights Reserved. Blomics. All Rights Reserved.\nConstruct & integrate by Claude. Edit & modify by ChatGPT. Polish & translate (Traditional Chinese) by UB.';notice.append(credits);
  const infoRow=document.createElement('div');infoRow.className='home-info-row';infoRow.append(controls,notice);
  const footer=document.createElement('div');footer.className='home-footer';const deleteButton=document.createElement('button');deleteButton.className='home-delete-cache';deleteButton.textContent=uiLang==='zh'?'刪除預載入素材':'미리 불러온 자료 삭제';deleteButton.onclick=deletePreloadedAssets;footer.append(deleteButton);
  panel.append(stage,infoRow);m.append(panel,footer);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());setHeroGender(gender);
@@ -487,7 +487,7 @@ function setMasterVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)
 $('#vol').oninput=e=>setMasterVolume(e.target.value);setMasterVolume(masterVolume);
 const ASSET_CACHE='trrpg-story-assets-v1';
 async function deletePreloadedAssets(){if(!('caches'in window)){alert(uiLang==='zh'?'此瀏覽器不支援刪除預載入素材。':'이 브라우저는 미리 불러온 자료 삭제를 지원하지 않습니다.');return}
- const warning=uiLang==='zh'?'刪除後將清除目前瀏覽器中預載入的素材。\\n若繼續閱讀劇情，所需素材仍會繼續載入。\\n\\n請輸入大寫 F 以確認刪除：':'삭제하면 현재 브라우저에 미리 저장된 자료가 제거됩니다.\\n스토리를 계속 읽으면 필요한 자료는 계속 다시 불러옵니다.\\n\\n삭제를 확인하려면 대문자 F를 입력하세요:';
+ const warning=uiLang==='zh'?'刪除後將清除目前瀏覽器中預載入的素材。\n若繼續閱讀劇情，所需素材仍會繼續載入。\n\n請輸入大寫 F 以確認刪除：':'삭제하면 현재 브라우저에 미리 저장된 자료가 제거됩니다.\n스토리를 계속 읽으면 필요한 자료는 계속 다시 불러옵니다.\n\n삭제를 확인하려면 대문자 F를 입력하세요:';
  const answer=prompt(warning,'');if(answer!=='F')return;
  try{const deleted=await caches.delete(ASSET_CACHE);alert(uiLang==='zh'?(deleted?'已刪除預載入素材。':'找不到預載入素材快取。'):(deleted?'미리 불러온 자료를 삭제했습니다.':'삭제할 미리 불러온 자료 캐시가 없습니다.'))}
  catch(error){alert((uiLang==='zh'?'刪除失敗：':'삭제 실패: ')+String(error?.message||error))}
