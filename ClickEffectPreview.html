@@ -61,16 +61,16 @@ function curveIntegral(q,keys){let sum=0,steps=24,prev=curveAt(0,keys);for(let i
 function clickEffect(x,y){
  const t=now();
  add({type:"glow",x,y,t,d:350/SIMULATION_SPEED});
- add({type:"sheet",name:"Pulse01",cols:4,rows:3,reverse:false,x,y,t,d:500/SIMULATION_SPEED,size:100,blend:"lighter"});
- add({type:"sheet",name:"Spin01Tile01",cols:4,rows:2,reverse:true,x,y,t,d:550/SIMULATION_SPEED,size:115,rotation:rand(-.4,.4),spinRate:1.6/.55,blend:"source-over"});
- add({type:"sheet",name:"RectangleStar",cols:4,rows:2,reverse:true,x,y,t,d:550/SIMULATION_SPEED,size:125*.75,rotation:0,blend:"lighter"});
+ add({type:"sheet",name:"Pulse01",cols:4,rows:3,reverse:false,x,y,t,d:500/SIMULATION_SPEED,size:100*.5,blend:"lighter"});
+ add({type:"sheet",name:"Spin01Tile01",cols:4,rows:2,reverse:true,x,y,t,d:550/SIMULATION_SPEED,size:115*.5,rotation:rand(-.4,.4),spinRate:1.6/.55,blend:"source-over"});
+ add({type:"sheet",name:"RectangleStar",cols:4,rows:2,reverse:true,x,y,t,d:550/SIMULATION_SPEED,size:125*.75*.5,rotation:0,blend:"lighter"});
  for(let i=0;i<12;i++){
   const life=rand(.45,.8),a=rand(0,Math.PI*2);
-  add({type:"fragment",name:"GlowRectangle",x,y,t,d:life/SIMULATION_SPEED,life,speed:rand(1.1,5),angle:a,gravity:.157,rotation:rand(0,Math.PI*2),spinRate:6.4,size:rand(8,16),sizeStart:1,sizeEnd:.5,alphaKeys:[[0,1],[.5,.75],[.8,.36],[1,0]]});
+  add({type:"fragment",name:"GlowRectangle",x,y,t,d:life/SIMULATION_SPEED,life,speed:rand(1.1,5),angle:a,gravity:.157,rotation:rand(0,Math.PI*2),spinRate:6.4,size:rand(8,16)*.5,sizeStart:1,sizeEnd:.5,alphaKeys:[[0,1],[.5,.75],[.8,.36],[1,0]]});
  }
  for(let i=0;i<6;i++){
   const life=rand(.6,.85),a=i*Math.PI/3;
-  add({type:"star",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y,t,d:life/SIMULATION_SPEED,life,speed:rand(1.2,3.3),angle:a,gravity:.05,rotation:rand(-.6,.6),spinRate:rand(-1.67,1.67),size:rand(17,30),sizeStart:1.15,sizeEnd:.85,alphaKeys:[[0,1],[.5,.94],[.8,.59],[.9,.34],[1,0]]});
+  add({type:"star",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y,t,d:life/SIMULATION_SPEED,life,speed:rand(1.2,3.3),angle:a,gravity:.05,rotation:rand(-.6,.6),spinRate:rand(-1.67,1.67),size:rand(17,30)*.5,sizeStart:1.15,sizeEnd:.85,alphaKeys:[[0,1],[.5,.94],[.8,.59],[.9,.34],[1,0]]});
  }
  playSound();
 }
@@ -82,7 +82,7 @@ function dragTrail(x,y,dx,dy){
  while(dragDistance>=14){
   dragDistance-=14;
   const life=rand(.45,.7),a=rand(0,Math.PI*2);
-  add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y,t:now(),d:life/SIMULATION_SPEED,life,speed:rand(.2,1.1),angle:a,gravity:.105,rotation:rand(-.6,.6),spinRate:rand(-1.5,1.5),size:rand(13,22),sizeStart:1.1,sizeEnd:.7,alphaKeys:[[0,1],[.5,.875],[.8,.49],[1,0]]});
+  add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y,t:now(),d:life/SIMULATION_SPEED,life,speed:rand(.2,1.1),angle:a,gravity:.105,rotation:rand(-.6,.6),spinRate:rand(-1.5,1.5),size:rand(13,22)*.5,sizeStart:1.1,sizeEnd:.7,alphaKeys:[[0,1],[.5,.875],[.8,.49],[1,0]]});
  }
 }
 function drawImage(name,x,y,w,h,rotation=0,alpha=1,blend="source-over",tint=null){
@@ -112,7 +112,7 @@ function render(time){
   const p=(time-e.t)/e.d;if(p<0||p>=1)continue;alive.push(e);
   const q=Math.max(0,p),sec=e.life?q*e.life:0;
   if(e.type==="glow"){
-   const size=115*curveAt(q,[[0,.1],[.26,.46],[.5,.69],[.75,.91],[1,1]]);
+   const size=115*.5*curveAt(q,[[0,.1],[.26,.46],[.5,.69],[.75,.91],[1,1]]);
    drawImage("Glow01",e.x,e.y,size,size,0,.9*(1-q),"lighter","#FFD45A");
   }else if(e.type==="sheet"){
    drawSheet(e.name,e.cols,e.rows,e.reverse,q,e.x,e.y,e.size,e.rotation+(e.spinRate||0)*sec,1);
@@ -148,7 +148,7 @@ document.getElementById("dragDemo").addEventListener("click",()=>{
   add({type:"trail",x:x-12,y,t:stamp,d:350/SIMULATION_SPEED,sizeX:95,sizeY:23,rotation:0});
   if(i%3===0){
    const life=rand(.45,.7);
-   add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y:y+(Math.random()-.5)*10,t:stamp,d:life/SIMULATION_SPEED,life,speed:rand(.2,1.1),angle:rand(0,Math.PI*2),gravity:.105,rotation:rand(-.6,.6),spinRate:rand(-1.5,1.5),size:rand(13,22),sizeStart:1.1,sizeEnd:.7,alphaKeys:[[0,1],[.5,.875],[.8,.49],[1,0]]});
+   add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y:y+(Math.random()-.5)*10,t:stamp,d:life/SIMULATION_SPEED,life,speed:rand(.2,1.1),angle:rand(0,Math.PI*2),gravity:.105,rotation:rand(-.6,.6),spinRate:rand(-1.5,1.5),size:rand(13,22)*.5,sizeStart:1.1,sizeEnd:.7,alphaKeys:[[0,1],[.5,.875],[.8,.49],[1,0]]});
   }
  }
 });
