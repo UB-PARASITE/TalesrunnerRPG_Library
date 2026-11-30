@@ -1,0 +1,20 @@
+Chapter_Name_0000	序章
+Chapter_Name_0001	糖果屋大冒險
+Chapter_Name_0002	愛麗絲夢遊仙境
+Chapter_Name_0003	小木偶奇遇記
+Chapter_Name_0004	睡美人
+Chapter_Name_0005	小紅帽
+Chapter_Name_0006	胡桃夾子
+Chapter_Name_0007	人魚公主
+Chapter_Name_0008	寒冬森林鮮花盛開 (上)
+Chapter_Name_0009	寒冬森林鮮花盛開 (下)
+Chapter_Description_0000	0. 一切的開端
+Chapter_Description_0001	1. 糖果屋大冒險
+Chapter_Description_0002	2. 愛麗絲夢遊仙境
+Chapter_Description_0003	3. 小木偶奇遇記
+Chapter_Description_0004	4. 睡美人
+Chapter_Description_0005	5. 小紅帽
+Chapter_Description_0006	6. 胡桃夾子
+Chapter_Description_0007	7. 人魚公主
+Chapter_Description_0008	8. 寒冬森林鮮花盛開 (上)
+Chapter_Description_0009	9. 寒冬森林鮮花盛開 (下)
