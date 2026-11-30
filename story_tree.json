@@ -352,6 +352,141 @@
    "label": "메인 스토리",
    "children": [
     {
+     "id": "chapter0",
+     "title": [
+      "0. ",
+      "@Chapter_Name_0000"
+     ],
+     "children": [
+      {
+       "title": [
+        "@MainStorySet_StoryName_1001"
+       ],
+       "dialogId": 100
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1002"
+       ],
+       "dialogId": 380
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1003"
+       ],
+       "dialogId": 381
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1004"
+       ],
+       "dialogId": 382
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1005"
+       ],
+       "dialogId": 383
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1006"
+       ],
+       "dialogId": 384
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1007"
+       ],
+       "dialogId": 385
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1008"
+       ],
+       "dialogId": 386
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1009"
+       ],
+       "dialogId": 387
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1010"
+       ],
+       "dialogId": 388
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1011"
+       ],
+       "dialogId": 389
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1012"
+       ],
+       "dialogId": 390
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1013"
+       ],
+       "dialogId": 391
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_1014"
+       ],
+       "dialogId": 392
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10015"
+       ],
+       "dialogId": 101
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10016"
+       ],
+       "dialogId": 102
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10017"
+       ],
+       "dialogId": 103
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10018"
+       ],
+       "dialogId": 104
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10019"
+       ],
+       "dialogId": 105
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10020"
+       ],
+       "dialogId": 106
+      },
+      {
+       "title": [
+        "@MainStorySet_StoryName_10021"
+       ],
+       "dialogId": 107
+      }
+     ]
+    },
+    {
      "id": "chapter1",
      "title": [
       "1. ",
@@ -6063,54 +6198,6 @@
       },
       {
        "title": [
-        "#100"
-       ],
-       "dialogId": 100
-      },
-      {
-       "title": [
-        "#101"
-       ],
-       "dialogId": 101
-      },
-      {
-       "title": [
-        "#102"
-       ],
-       "dialogId": 102
-      },
-      {
-       "title": [
-        "#103"
-       ],
-       "dialogId": 103
-      },
-      {
-       "title": [
-        "#104"
-       ],
-       "dialogId": 104
-      },
-      {
-       "title": [
-        "#105"
-       ],
-       "dialogId": 105
-      },
-      {
-       "title": [
-        "#106"
-       ],
-       "dialogId": 106
-      },
-      {
-       "title": [
-        "#107"
-       ],
-       "dialogId": 107
-      },
-      {
-       "title": [
         "#117"
        ],
        "dialogId": 117
@@ -6558,84 +6645,6 @@
         "#362"
        ],
        "dialogId": 362
-      },
-      {
-       "title": [
-        "#380"
-       ],
-       "dialogId": 380
-      },
-      {
-       "title": [
-        "#381"
-       ],
-       "dialogId": 381
-      },
-      {
-       "title": [
-        "#382"
-       ],
-       "dialogId": 382
-      },
-      {
-       "title": [
-        "#383"
-       ],
-       "dialogId": 383
-      },
-      {
-       "title": [
-        "#384"
-       ],
-       "dialogId": 384
-      },
-      {
-       "title": [
-        "#385"
-       ],
-       "dialogId": 385
-      },
-      {
-       "title": [
-        "#386"
-       ],
-       "dialogId": 386
-      },
-      {
-       "title": [
-        "#387"
-       ],
-       "dialogId": 387
-      },
-      {
-       "title": [
-        "#388"
-       ],
-       "dialogId": 388
-      },
-      {
-       "title": [
-        "#389"
-       ],
-       "dialogId": 389
-      },
-      {
-       "title": [
-        "#390"
-       ],
-       "dialogId": 390
-      },
-      {
-       "title": [
-        "#391"
-       ],
-       "dialogId": 391
-      },
-      {
-       "title": [
-        "#392"
-       ],
-       "dialogId": 392
       }
      ]
     },
