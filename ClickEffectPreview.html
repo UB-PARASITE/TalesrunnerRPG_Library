@@ -66,7 +66,7 @@ function clickEffect(x,y){
  add({type:"sheet",name:"RectangleStar",cols:4,rows:2,reverse:true,x,y,t,d:550/SIMULATION_SPEED,size:125*.75,rotation:0,blend:"lighter"});
  for(let i=0;i<12;i++){
   const life=rand(.45,.8),a=rand(0,Math.PI*2);
-  add({type:"fragment",name:"GlowRectangle",x,y,t,d:life/SIMULATION_SPEED,life,speed:rand(1.1,5),angle:a,gravity:.157,rotation:rand(0,Math.PI*2),spinRate:6.4,size:rand(8,16),alphaKeys:[[0,1],[.5,.75],[.8,.36],[1,0]]});
+  add({type:"fragment",name:"GlowRectangle",x,y,t,d:life/SIMULATION_SPEED,life,speed:rand(1.1,5),angle:a,gravity:.157,rotation:rand(0,Math.PI*2),spinRate:6.4,size:rand(8,16),sizeStart:1,sizeEnd:.5,alphaKeys:[[0,1],[.5,.75],[.8,.36],[1,0]]});
  }
  for(let i=0;i<6;i++){
   const life=rand(.6,.85),a=i*Math.PI/3;
@@ -146,7 +146,14 @@ stage.addEventListener("pointerup",stopDrag);stage.addEventListener("pointercanc
 document.getElementById("replay").addEventListener("click",()=>clickEffect(width/2,height/2));
 document.getElementById("dragDemo").addEventListener("click",()=>{
  const y=height*.55,start=width*.2,end=width*.8,steps=28,t=now();
- for(let i=0;i<steps;i++){const q=i/(steps-1),x=start+(end-start)*q;add({type:"trail",x:x-12,y,t:t+i*18,d:350,sizeX:95,sizeY:23,rotation:0});if(i%3===0)add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y:y+(Math.random()-.5)*10,t:t+i*18,d:rand(.45,.7)/SIMULATION_SPEED,life:rand(.45,.7),speed:rand(.2,1.1),angle:rand(0,Math.PI*2),gravity:.105,rotation:rand(-.6,.6),spinRate:rand(-1.5,1.5),size:rand(13,22),sizeStart:1.1,sizeEnd:.7,alphaKeys:[[0,1],[.5,.875],[.8,.49],[1,0]]});}
+ for(let i=0;i<steps;i++){
+  const q=i/(steps-1),x=start+(end-start)*q,stamp=t+i*18;
+  add({type:"trail",x:x-12,y,t:stamp,d:350/SIMULATION_SPEED,sizeX:95,sizeY:23,rotation:0});
+  if(i%3===0){
+   const life=rand(.45,.7);
+   add({type:"dragStar",name:"CuteStarGoldTile",cols:4,rows:4,reverse:true,x,y:y+(Math.random()-.5)*10,t:stamp,d:life/SIMULATION_SPEED,life,speed:rand(.2,1.1),angle:rand(0,Math.PI*2),gravity:.105,rotation:rand(-.6,.6),spinRate:rand(-1.5,1.5),size:rand(13,22),sizeStart:1.1,sizeEnd:.7,alphaKeys:[[0,1],[.5,.875],[.8,.49],[1,0]]});
+  }
+ }
 });
 Promise.all([
  load("Glow01","Textures/Glow01.png"),
