@@ -61,7 +61,7 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #end{position:absolute;inset:0;z-index:5;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:20px}
 #end button{background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:8px 18px}
 #volctl{display:flex;align-items:center;gap:5px;background:#ffffff1f;border-radius:8px;padding:2px 7px;color:#fff;font-size:12px;white-space:nowrap}#vol{width:82px;accent-color:var(--ac);cursor:pointer}#preload:disabled{opacity:.65;cursor:wait}
-.portrait-test-character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}.portrait-test-stage{position:relative;height:min(62vh,620px);min-height:340px;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
+.portrait-test-character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}.character-profile-layout{display:grid;grid-template-columns:minmax(260px,42%) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}.character-profile-portrait{position:relative;height:min(68vh,680px);min-height:360px;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden}.character-profile-portrait .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform:translateX(-50%) scale(1.045);transform-origin:center center;pointer-events:none}.character-profile-info{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;min-height:220px}.character-profile-info h2{margin:0 0 4px;font-size:clamp(22px,3vw,30px)}.character-profile-fullname{color:var(--mu);margin-bottom:16px}.character-profile-field{margin:12px 0}.character-profile-field b{display:block;color:var(--mu);font-size:13px;margin-bottom:3px}.character-profile-story{white-space:pre-line;line-height:1.85;overflow-wrap:anywhere}.character-profile-status{color:var(--mu);font-size:13px;margin-top:8px}@media(max-width:700px){.character-profile-layout{grid-template-columns:1fr}.character-profile-portrait{height:min(55vh,520px);min-height:300px}}\n.portrait-test-stage{position:relative;height:min(62vh,620px);min-height:340px;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
 
 #bg{display:block}
 #bg .bg-image-layer,#bg .bg-spine-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -161,6 +161,34 @@ function renderPortraitBrowser(filter=''){
  const info=document.createElement('p');info.className='portrait-test-status';info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+PORTRAIT_TEST_CHARACTERS.length;m.append(info);
  const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value)};grid.append(b)});m.append(grid);
 }
+
+const HERO_PROFILE_FOLDER_OVERRIDES={MingMing:'Mingming',BigBo:'Bigbo',LaLa:'Lala',MeiMei:'Meimei'};
+function stopHeroProfile(){if(heroProfileRuntime?.unmount)heroProfileRuntime.unmount();heroProfileRuntime=null}
+function renderCharacterBrowser(filter=''){
+ const m=$('#mn');m.innerHTML='';
+ const dict=HERO_INFO_TEXT[uiLang==='zh'?'cht':'kor']||{},profile=HERO_PROFILE_TEXT[uiLang==='zh'?'cht':'kor']||{};
+ const entries=Object.keys(dict).filter(key=>/^Hero_Name_\\d{4}$/.test(key)).map(key=>{
+  const suffix=key.slice(-4),id=Number(suffix),mapped=loadedSourceBundle?.portraitMap?.entries?.[String(id)]||{};
+  return{id,suffix,name:dict[key],full:dict['Hero_FullName_'+suffix]||'',job:dict['Hero_Class_'+suffix]||'',story:profile['HeroProfile_Story_'+suffix]||'',res:mapped.res||'',folder:HERO_PROFILE_FOLDER_OVERRIDES[mapped.res]||mapped.res||''};
+ }).filter(item=>item.name);
+ if(heroProfileId!==null){
+  const item=entries.find(entry=>entry.id===heroProfileId);if(!item){heroProfileId=null;return renderCharacterBrowser(filter)}
+  const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回角色列表':'← 인물 목록';back.onclick=()=>{stopHeroProfile();heroProfileId=null;renderCharacterBrowser($('#q').value)};m.append(back);
+  const layout=document.createElement('div');layout.className='character-profile-layout';
+  const portrait=document.createElement('div');portrait.className='character-profile-portrait';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',item.name);portrait.append(canvas);layout.append(portrait);
+  const info=document.createElement('section');info.className='character-profile-info';const title=document.createElement('h2');title.textContent=item.name;info.append(title);
+  const fullname=document.createElement('div');fullname.className='character-profile-fullname';fullname.textContent=item.full;info.append(fullname);
+  const job=document.createElement('div');job.className='character-profile-field';job.innerHTML='<b>'+(uiLang==='zh'?'職業':'직업')+'</b><span></span>';job.querySelector('span').textContent=item.job||'—';info.append(job);
+  const story=document.createElement('div');story.className='character-profile-field';const label=document.createElement('b');label.textContent=uiLang==='zh'?'背景故事':'배경 이야기';const body=document.createElement('div');body.className='character-profile-story';body.innerHTML=item.story?clean(item.story):'—';story.append(label,body);info.append(story);
+  layout.append(info);m.append(layout);
+  if(item.folder){heroProfileRuntime=createSpinePortrait(item.res,item.folder,true);heroProfileRuntime.mount(canvas);heroProfileRuntime.setPaused(true);const status=document.createElement('div');status.className='character-profile-status';status.textContent=uiLang==='zh'?'角色立繪以 Spine 初始姿勢靜態呈現':'캐릭터 일러스트는 Spine 초기 포즈로 정지 표시됩니다';info.append(status)}
+  else{const status=document.createElement('div');status.className='character-profile-status';status.textContent=uiLang==='zh'?'目前沒有可用的立繪素材':'사용 가능한 일러스트가 없습니다';info.append(status)}
+  return;
+ }
+ const q=String(filter||'').trim().toLowerCase(),matches=entries.filter(item=>!q||[item.name,item.full,item.job].some(value=>String(value).toLowerCase().includes(q)));
+ const count=document.createElement('p');count.className='portrait-test-status';count.textContent=(uiLang==='zh'?'角色數量：':'인물 수: ')+matches.length+' / '+entries.length;m.append(count);
+ const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(item=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=item.name;b.append(name);if(item.full){const sub=document.createElement('span');sub.textContent=item.full;b.append(sub)}b.onclick=()=>{stopHeroProfile();heroProfileId=item.id;renderCharacterBrowser($('#q').value)};grid.append(b)});m.append(grid);
+}
 const characterSpineCache=new Map();
 function getCharacterSpine(folder){if(!characterSpineCache.has(folder))characterSpineCache.set(folder,createSpinePortrait(folder,folder));return characterSpineCache.get(folder)};
 const storyCharacterSpineCache=new Map();
@@ -196,7 +224,7 @@ async function loadPortraitSizeSettings(){
  console.info('Loaded portrait size settings:',Object.keys(parsed).length);
  return parsed;
 }
-let loadedSourceBundle=null;
+let loadedSourceBundle=null,HERO_INFO_TEXT={cht:{},kor:{}},HERO_PROFILE_TEXT={cht:{},kor:{}},heroProfileId=null,heroProfileRuntime=null;
 async function load(){
  $('#mn').innerHTML='<p>'+t('loading')+'</p>';
  try{
@@ -208,7 +236,7 @@ async function load(){
    catch(e){miss.push(file)}
   }));
   if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
-  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));
+  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));\n  const [heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor]=await Promise.all([get('Text_Hero_loc_cht.txt','TextAsset/'),get('Text_Hero_loc_kor.txt','TextAsset/'),get('Text_HeroProfile_loc_cht.txt','TextAsset/'),get('Text_HeroProfile_loc_kor.txt','TextAsset/')]);
   const translations={};
   try{
    const response=await fetch('https://api.github.com/repos/UB-PARASITE/TalesrunnerRPG_Library/contents/TextAsset',{cache:'no-store'});
@@ -221,7 +249,7 @@ async function load(){
    }));
    results.forEach(dict=>Object.entries(dict).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
   }catch(error){console.warn('Could not discover Traditional Chinese localization files:',error)}
-  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText};
+  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
   renderLocalizedData();
  }catch(e){
   $('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`
@@ -229,7 +257,7 @@ async function load(){
 }
 function renderLocalizedData(){
  if(!loadedSourceBundle)return;
- const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText}=loadedSourceBundle;
+ const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor}=loadedSourceBundle;\n HERO_INFO_TEXT={cht:parseTextAsset(heroInfoCht),kor:parseTextAsset(heroInfoKor)};HERO_PROFILE_TEXT={cht:parseTextAsset(heroProfileCht),kor:parseTextAsset(heroProfileKor)};
  const activeText={...tx};
  if(uiLang==='zh')Object.entries(translations).forEach(([key,value])=>{if(Object.prototype.hasOwnProperty.call(activeText,key))activeText[key]=value});
  hydrate(tr,sc,activeText,miss,portraitMap,portraitExpressions,translations,heroText);
@@ -270,7 +298,7 @@ function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={},hero
  for(const k in sc.talk)DB.talk[k]=sc.talk[k].map(t=>[t[0],t[1],cl(t[2])]);
  allStories=DB.cats.flatMap(c=>c.g.flatMap(g=>g.s.map(x=>({id:String(x[1]),title:g.n+' · '+x[0]})))).filter(x=>DB.S[x.id]);
  DB.cats.push({k:'talk',n:'로비 대화',g:[]});applyChapterLanguage();idx=null;cat=preserveSelection?Math.min(previousCat,DB.cats.length-1):0;activeTab=preserveSelection?previousActiveTab:'home';tabs();show();if(miss.length)$('#mn').insertAdjacentHTML('afterbegin','<p>⚠ '+t('readMissing')+miss.join(', ')+'</p>')}
-function tabs(){$('#tabs').innerHTML='';const home=document.createElement('button');home.className='tab'+(activeTab==='home'?' on':'');home.textContent=uiLang==='zh'?'首頁':'홈';home.onclick=()=>{activeTab='home';$('#q').value='';tabs();show()};$('#tabs').append(home);DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();activeTab='story';portraitTestFolder=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const p=document.createElement('button');p.className='tab'+(activeTab==='portraits'?' on':'');p.textContent=uiLang==='zh'?'立繪':'캐릭터';p.onclick=()=>{activeTab='portraits';portraitTestFolder=null;$('#q').value='';tabs();show()};$('#tabs').append(p)}
+function tabs(){$('#tabs').innerHTML='';const home=document.createElement('button');home.className='tab'+(activeTab==='home'?' on':'');home.textContent=uiLang==='zh'?'首頁':'홈';home.onclick=()=>{activeTab='home';$('#q').value='';tabs();show()};$('#tabs').append(home);DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();activeTab='story';portraitTestFolder=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const p=document.createElement('button');p.className='tab'+(activeTab==='portraits'?' on':'');p.textContent=uiLang==='zh'?'立繪':'캐릭터';p.onclick=()=>{stopHeroProfile();activeTab='portraits';portraitTestFolder=null;$('#q').value='';tabs();show()};$('#tabs').append(p);const c=document.createElement('button');c.className='tab'+(activeTab==='characters'?' on':'');c.textContent=uiLang==='zh'?'角色':'인물';c.onclick=()=>{stopPortraitTest();stopHeroProfile();activeTab='characters';portraitTestFolder=null;heroProfileId=null;$('#q').value='';tabs();show()};$('#tabs').append(c)}
 
 const HOME_SLIDES=['BgButterfly','BgChristmas','BgCry','BgDropWriter','BgElimsEden','BgFirstMeet','BgGirlsOnHill','BgSkyJump','BgTalesRunnerHero'].sort((a,b)=>b.localeCompare(a));
 function setSiteBackground(mode){
@@ -325,13 +353,13 @@ function renderHome(){
  panel.append(stage,infoRow);m.append(panel,footer);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());setHeroGender(gender);
 }
 
-function show(){if(activeTab!=='home')clearInterval(homeSlideTimer);if(activeTab==='home')return renderHome();if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);const c=DB.cats[cat],m=$('#mn');m.innerHTML='';if(c.k=='talk')return talks(m);
+function show(){if(activeTab!=='home')clearInterval(homeSlideTimer);if(activeTab==='home')return renderHome();if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);if(activeTab==='characters')return renderCharacterBrowser($('#q').value);const c=DB.cats[cat],m=$('#mn');m.innerHTML='';if(c.k=='talk')return talks(m);
  c.g.forEach((g,gi)=>{const d=document.createElement('details'),groupKey=c.k+':'+gi;d.open=!!expandedGroups[groupKey];d.innerHTML=`<summary>${g.n}<small>${g.s.length}${t('chapters')}</small></summary>`;d.addEventListener('toggle',()=>{expandedGroups[groupKey]=d.open;try{localStorage.setItem('expandedStoryGroups',JSON.stringify(expandedGroups))}catch(e){}});const gr=document.createElement('div');gr.className='grid';
   g.s.forEach(s=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<b>${s[0]}</b>`;b.onclick=()=>play(s[1],g.s.map(x=>x[1]),g.n+' · '+s[0]);gr.append(b)});d.append(gr);m.append(d)})}
 function talks(m,hid){const ch=document.createElement('div');ch.className='chips';Object.keys(DB.talk).forEach(h=>{const b=document.createElement('button');b.className='tab'+(h==hid?' on':'');b.textContent=DB.H[h]||'#'+h;b.onclick=()=>{m.innerHTML='';talks(m,h)};ch.append(b)});m.append(ch);
  if(hid!=null)DB.talk[hid].forEach(entry=>{const d=document.createElement('div');d.className='talk';d.innerHTML=`<small>${E[entry[1]]||''} ${entry[0]?t('touch'):t('defaultTalk')}</small><br>${entry[2]}`;m.append(d)});else m.append(Object.assign(document.createElement('p'),{textContent:t('chooseCharacter')}))}
 let idx;$('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,250)};
-function search(){if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);const q=$('#q').value.trim().toLowerCase();if(q.length<2)return show();
+function search(){if(activeTab==='portraits')return renderPortraitBrowser($('#q').value);if(activeTab==='characters')return renderCharacterBrowser($('#q').value);const q=$('#q').value.trim().toLowerCase();if(q.length<2)return show();
  if(!idx){idx=[];const w=(st,sid)=>st.forEach(x=>{if(x[0]=='T'||x[0]=='H'||x[0]=='L')idx.push([sid,strip(x[x[0]=='T'?2:1]),x[0]=='T'?DB.P[x[1]]||'':'']);else if(x[0]=='F'&&x[1])idx.push([sid,strip(x[2]),'']);else if(x[0]=='Q'){x[1].forEach(o=>idx.push([sid,strip(o),t('choice')]));x[2].forEach(b=>w(b,sid))}});for(const k in DB.S)w(DB.S[k].st,k)}
  const ti={};DB.cats.forEach(c=>c.g.forEach(g=>g.s.forEach(s=>ti[s[1]]=[c.n+' › '+g.n+' › '+s[0],g.s.map(x=>x[1])])));const m=$('#mn');m.innerHTML='';let n=0;
  for(const k in ti)if(ti[k][0].toLowerCase().includes(q)&&n<300){n++;const b=document.createElement('button');b.className='hit';b.innerHTML=`<b>${ti[k][0]}</b>`;b.onclick=()=>play(k,ti[k][1],ti[k][0]);m.append(b)}
