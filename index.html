@@ -236,7 +236,8 @@ async function load(){
    catch(e){miss.push(file)}
   }));
   if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
-  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));\n  const [heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor]=await Promise.all([get('Text_Hero_loc_cht.txt','TextAsset/'),get('Text_Hero_loc_kor.txt','TextAsset/'),get('Text_HeroProfile_loc_cht.txt','TextAsset/'),get('Text_HeroProfile_loc_kor.txt','TextAsset/')]);
+  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));
+  const [heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor]=await Promise.all([get('Text_Hero_loc_cht.txt','TextAsset/'),get('Text_Hero_loc_kor.txt','TextAsset/'),get('Text_HeroProfile_loc_cht.txt','TextAsset/'),get('Text_HeroProfile_loc_kor.txt','TextAsset/')]);
   const translations={};
   try{
    const response=await fetch('https://api.github.com/repos/UB-PARASITE/TalesrunnerRPG_Library/contents/TextAsset',{cache:'no-store'});
