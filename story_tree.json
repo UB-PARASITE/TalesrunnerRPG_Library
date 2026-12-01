@@ -5844,6 +5844,14 @@
             },
             {
               "title": [
+                "@Hero_Name_0064",
+                " 생일 (12/21)"
+              ],
+              "dialogId": 30051,
+              "heroId": 64
+            },
+            {
+              "title": [
                 "@Hero_Name_0054",
                 " 생일 (7/6)"
               ],
@@ -5889,14 +5897,6 @@
               ],
               "dialogId": 30059,
               "heroId": 59
-            },
-            {
-              "title": [
-                "@Hero_Name_0064",
-                " 생일 (12/21)"
-              ],
-              "dialogId": 30051,
-              "heroId": 64
             },
             {
               "title": [
