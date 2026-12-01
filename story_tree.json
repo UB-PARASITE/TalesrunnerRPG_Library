@@ -477,12 +477,6 @@
                 "@MainStorySet_StoryName_10020"
               ],
               "dialogId": 106
-            },
-            {
-              "title": [
-                "@MainStorySet_StoryName_10021"
-              ],
-              "dialogId": 107
             }
           ]
         },
@@ -6127,6 +6121,12 @@
                 "#99"
               ],
               "dialogId": 99
+            },
+            {
+              "title": [
+                "#107"
+              ],
+              "dialogId": 107
             },
             {
               "title": [
