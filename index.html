@@ -258,7 +258,8 @@ async function load(){
 }
 function renderLocalizedData(){
  if(!loadedSourceBundle)return;
- const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor}=loadedSourceBundle;\n HERO_INFO_TEXT={cht:parseTextAsset(heroInfoCht),kor:parseTextAsset(heroInfoKor)};HERO_PROFILE_TEXT={cht:parseTextAsset(heroProfileCht),kor:parseTextAsset(heroProfileKor)};
+ const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor}=loadedSourceBundle;
+ HERO_INFO_TEXT={cht:parseTextAsset(heroInfoCht),kor:parseTextAsset(heroInfoKor)};HERO_PROFILE_TEXT={cht:parseTextAsset(heroProfileCht),kor:parseTextAsset(heroProfileKor)};
  const activeText={...tx};
  if(uiLang==='zh')Object.entries(translations).forEach(([key,value])=>{if(Object.prototype.hasOwnProperty.call(activeText,key))activeText[key]=value});
  hydrate(tr,sc,activeText,miss,portraitMap,portraitExpressions,translations,heroText);
