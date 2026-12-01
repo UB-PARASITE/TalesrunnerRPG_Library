@@ -48,7 +48,7 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 .ch .fig{height:min(46vh,300px);border-radius:90px 90px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18px;font-size:46px;box-shadow:0 6px 24px #0008}
 .ch .em{font-size:38px;line-height:1.1}.ch .nm{font-size:13px;margin-top:6px;background:#0009;border-radius:8px;display:inline-block;padding:1px 8px}
 #ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:clamp(18px,3.4vw,30px);white-space:pre-line;background:#000a;z-index:2;line-height:1.8}
-#ov.t{font-weight:700;letter-spacing:.06em;font-size:clamp(24px,5vw,44px)}#ov.l{align-items:center;justify-content:flex-start;padding-top:20px;font-size:clamp(18px,3vw,28px)}
+#ov.t{font-weight:700;letter-spacing:.06em;font-size:clamp(24px,5vw,44px)}#ov.l{align-items:flex-start;padding-top:20vh;font-size:clamp(18px,3vw,28px)}#ov.label{align-items:center;justify-content:flex-start;padding-top:20px;font-size:clamp(18px,3vw,28px)}
 #cur{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s;z-index:1}
 #dlg{position:absolute;left:0;right:0;bottom:0;height:clamp(159px,calc(75px + 12.6vw),186px);z-index:3;background:linear-gradient(#0000,#000d 25%);padding:30px 5vw 14px;cursor:pointer}
 #nm{display:table;margin-left:auto;margin-right:auto;background:var(--ac);color:var(--ac2);font-weight:700;border-radius:8px;padding:1px 14px;margin-bottom:6px}
@@ -348,7 +348,7 @@ function snap(l){hist.push({st:stack.map(x=>[x[0],x[1]]),sc:JSON.parse(JSON.stri
 function ex(s){const k=s[0];
  if(k=='T'){if(s[3]&&s[3]!=(gender?1:2))return 0;sc.spk=s[1];sc.log.push([s[1]>=0?DB.P[s[1]]||'':'',s[2]]);snap(['T',s]);line(s);return 1}
  if(k=='H'){sc.ov={c:'t',t:s[1]};sc.log.push(['',strip(s[1])]);snap(['O']);ovr();pause();return 1}
- if(k=='L'){sc.ov={c:'l',t:s[1]};sc.lOverlayActive=true;sc.log.push(['',strip(s[1])]);ovr();return 0}
+ if(k=='L'){sc.ov={c:'label',t:s[1]};sc.lOverlayActive=true;sc.log.push(['',strip(s[1])]);ovr();return 0}
  if(k=='F'){if(s[1]){sc.ov={c:'',t:s[2]};sc.log.push(['',strip(s[2])]);snap(['O']);ovr();pause();return 1}sc.ov=null;ovr();return 0}
  if(k=='Q'){snap(['Q',s]);choice(s);return 1}
  if(k=='B'){sc.bg=s[1];bg()}else if(k=='C'){if(!sc.ch[s[1]])sc.ord.push(s[1]);sc.ch[s[1]]={p:s[2],e:208};rch()}
