@@ -341,11 +341,13 @@ function renderHome(){
  const noticeList=document.createElement('ol');const noticeItems=uiLang==='zh'?[
  '這是非官方的劇情播放器，內容取自已停止營運的 Talesrunner RPG。',
  '由於機能限制，部分內容可能無法還原。',
- '為了讓劇情播放體驗更加流暢，建議在右上角進行「預載入素材」。但素材所需空間較大，使用行動網絡時，請注意流動數據的消耗量。'
+ '為了讓劇情播放體驗更加流暢，建議在右上角進行「預載入素材」。但素材所需空間較大，使用行動網絡時，請注意流動數據的消耗量。',
+ '本網站不支援手機模式。若需要使用手機閱讀，請盡量使用直式，但部分文字可能無法閱讀；使用橫式時，立繪可能會被遮擋。'
 ]:[
  '본 사이트는 비공식 스토리 플레이어이며, 서비스가 종료된 테일즈런너RPG의 콘텐츠를 사용합니다.',
  '기능상의 제한으로 인해 일부 콘텐츠는 원본과 동일하게 재현되지 않을 수 있습니다.',
- '보다 원활한 스토리 감상을 위해 우측 상단의 ‘자료 미리 불러오기’를 권장합니다. 단, 자료 용량이 크므로 모바일 네트워크 이용 시 데이터 사용량에 유의해 주세요.'
+ '보다 원활한 스토리 감상을 위해 우측 상단의 ‘자료 미리 불러오기’를 권장합니다. 단, 자료 용량이 크므로 모바일 네트워크 이용 시 데이터 사용량에 유의해 주세요.',
+ '본 사이트는 모바일 모드를 지원하지 않습니다. 휴대전화로 감상해야 하는 경우 가급적 세로 모드로 이용해 주세요. 일부 텍스트가 표시되지 않을 수 있으며, 가로 모드에서는 캐릭터 일러스트가 가려질 수 있습니다.'
 ];noticeItems.forEach(value=>{const li=document.createElement('li');li.textContent=value;noticeList.append(li)});notice.append(noticeList);
  const credits=document.createElement('div');credits.className='credits';credits.textContent='ⓒ RHAON Entertainment. All Rights Reserved. Blomics. All Rights Reserved.\nConstruct & integrate by Claude. Edit & modify by ChatGPT. Polish & translate (Traditional Chinese) by UB.';notice.append(credits);
  const infoRow=document.createElement('div');infoRow.className='home-info-row';infoRow.append(controls,notice);
