@@ -59,7 +59,7 @@ def parse(rows,i,stop):
             elif t2==2: out.append(['X',pid])
             elif t2==15: out.append(['XA'])
             elif t2==62: out.append(['E',pid,t3])
-            elif t2==61: out.append(['M',pid,pos(0,t3)])
+            elif t2==61: out.append(['P',pid,pos(0,t3)])  # Move command dropped: keep only the post-move position (instant placement)
         elif t1==22 and t2==62: out.append(['E',pid,t3])
         elif t1==19 and t2==1 and t3>=100: out.append(['I',pid,t3])
         elif t1==13: out.append(['K',1 if t2==1 else 0])
@@ -124,12 +124,16 @@ for g,h in gmap.items(): fgh[h]=(g,fg[g])
 print('friendship groups remapped (group->hero):',{g:(h,tx.get(hero[h])) for g,h in gmap.items() if g!=h})
 print('heroes without friendship stories:',[(h,tx.get(hero[h])) for h in sorted(hero) if h not in fgh])
 tree.append({'id':'fr','label':'호감도 스토리','children':[{'id':'hero%d'%h,'heroId':h,'friendshipGroup':fgh[h][0],'title':['@'+hero[h]],'children':fgh[h][1]} for h in sorted(fgh)]})
+# Birthday record of 악마 카인 (hero 64) has birthDayDialogId=-1 and month/day=0, but dialog 30051 (BirthDayDialog_Text_0430-0436) is its orphaned story.
+# User-confirmed: date 12/21, portrait = 악마 카인 (64) although the speaker rows use 53 (카인).
+for _b in T['birthdays']:
+    if _b['id']==64 and _b['birthDayDialogId']==-1: _b['month'],_b['day'],_b['birthDayDialogId']=12,21,30051
 bl=[node(['@'+hero[b['id']],' 생일 (%d/%d)'%(b['month'],b['day'])] if b['id'] in hero else ['#%d'%b['id']],b['birthDayDialogId'],heroId=b['id']) for b in T['birthdays'] if story(b['birthDayDialogId'])]
 # Birthday stories carry no Bg/BGM/Sound/Character-placement rows. Fixed resources (user-verified in game):
 # Bg=BirthdayRoom, BGM=BirthDay, image BirthdayCake (horizontally centred, bottom-aligned), no Sound/Voice.
 # BirthdayCharacterImage rows use portraitId -1 = the birthday hero (birthdays.id).
 def _bd(st,h):
-    return [['E',h,x[2]] if x[0]=='E' and x[1]==-1 else x for x in st]
+    return [['E',h,x[2]] if x[0]=='E' and x[1]==-1 else (['T',h]+x[2:] if x[0]=='T' and x[1]!=h else x) for x in st]
 for b in T['birthdays']:
     k=str(b['birthDayDialogId'])
     if k in S:
