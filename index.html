@@ -167,7 +167,7 @@ function stopHeroProfile(){if(heroProfileRuntime?.unmount)heroProfileRuntime.unm
 function renderCharacterBrowser(filter=''){
  const m=$('#mn');m.innerHTML='';
  const dict=HERO_INFO_TEXT[uiLang==='zh'?'cht':'kor']||{},profile=HERO_PROFILE_TEXT[uiLang==='zh'?'cht':'kor']||{};
- const entries=Object.keys(dict).filter(key=>/^Hero_Name_\\d{4}$/.test(key)).map(key=>{
+ const entries=Object.keys(dict).filter(key=>/^Hero_Name_\d{4}$/.test(key)).map(key=>{
   const suffix=key.slice(-4),id=Number(suffix),mapped=loadedSourceBundle?.portraitMap?.entries?.[String(id)]||{};
   return{id,suffix,name:dict[key],full:dict['Hero_FullName_'+suffix]||'',job:dict['Hero_Class_'+suffix]||'',story:profile['HeroProfile_Story_'+suffix]||'',res:mapped.res||'',assetName:HERO_PROFILE_ASSET_OVERRIDES[mapped.res]?.name||mapped.res||'',folder:HERO_PROFILE_ASSET_OVERRIDES[mapped.res]?.folder||mapped.res||''};
  }).filter(item=>item.name);
