@@ -162,14 +162,14 @@ function renderPortraitBrowser(filter=''){
  const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value)};grid.append(b)});m.append(grid);
 }
 
-const HERO_PROFILE_FOLDER_OVERRIDES={MingMing:'Mingming',BigBo:'Bigbo',LaLa:'Lala',MeiMei:'Meimei'};
+const HERO_PROFILE_ASSET_OVERRIDES={MingMing:{name:'Mingming',folder:'Mingming'},BigBo:{name:'Bigbo',folder:'Bigbo'},LaLa:{name:'Lala',folder:'Lala'},MeiMei:{name:'Meimei',folder:'Meimei'}};
 function stopHeroProfile(){if(heroProfileRuntime?.unmount)heroProfileRuntime.unmount();heroProfileRuntime=null}
 function renderCharacterBrowser(filter=''){
  const m=$('#mn');m.innerHTML='';
  const dict=HERO_INFO_TEXT[uiLang==='zh'?'cht':'kor']||{},profile=HERO_PROFILE_TEXT[uiLang==='zh'?'cht':'kor']||{};
  const entries=Object.keys(dict).filter(key=>/^Hero_Name_\\d{4}$/.test(key)).map(key=>{
   const suffix=key.slice(-4),id=Number(suffix),mapped=loadedSourceBundle?.portraitMap?.entries?.[String(id)]||{};
-  return{id,suffix,name:dict[key],full:dict['Hero_FullName_'+suffix]||'',job:dict['Hero_Class_'+suffix]||'',story:profile['HeroProfile_Story_'+suffix]||'',res:mapped.res||'',folder:HERO_PROFILE_FOLDER_OVERRIDES[mapped.res]||mapped.res||''};
+  return{id,suffix,name:dict[key],full:dict['Hero_FullName_'+suffix]||'',job:dict['Hero_Class_'+suffix]||'',story:profile['HeroProfile_Story_'+suffix]||'',res:mapped.res||'',assetName:HERO_PROFILE_ASSET_OVERRIDES[mapped.res]?.name||mapped.res||'',folder:HERO_PROFILE_ASSET_OVERRIDES[mapped.res]?.folder||mapped.res||''};
  }).filter(item=>item.name);
  if(heroProfileId!==null){
   const item=entries.find(entry=>entry.id===heroProfileId);if(!item){heroProfileId=null;return renderCharacterBrowser(filter)}
@@ -181,7 +181,7 @@ function renderCharacterBrowser(filter=''){
   const job=document.createElement('div');job.className='character-profile-field';job.innerHTML='<b>'+(uiLang==='zh'?'職業':'직업')+'</b><span></span>';job.querySelector('span').textContent=item.job||'—';info.append(job);
   const story=document.createElement('div');story.className='character-profile-field';const label=document.createElement('b');label.textContent=uiLang==='zh'?'背景故事':'배경 이야기';const body=document.createElement('div');body.className='character-profile-story';body.innerHTML=item.story?clean(item.story):'—';story.append(label,body);info.append(story);
   layout.append(info);m.append(layout);
-  if(item.folder){heroProfileRuntime=createSpinePortrait(item.res,item.folder,true);heroProfileRuntime.mount(canvas);heroProfileRuntime.setPaused(true);const status=document.createElement('div');status.className='character-profile-status';status.textContent=uiLang==='zh'?'角色立繪以 Spine 初始姿勢靜態呈現':'캐릭터 일러스트는 Spine 초기 포즈로 정지 표시됩니다';info.append(status)}
+  if(item.folder){heroProfileRuntime=createSpinePortrait(item.assetName,item.folder,true);heroProfileRuntime.mount(canvas);heroProfileRuntime.setPaused(true);const status=document.createElement('div');status.className='character-profile-status';status.textContent=uiLang==='zh'?'角色立繪以 Spine 初始姿勢靜態呈現':'캐릭터 일러스트는 Spine 초기 포즈로 정지 표시됩니다';info.append(status)}
   else{const status=document.createElement('div');status.className='character-profile-status';status.textContent=uiLang==='zh'?'目前沒有可用的立繪素材':'사용 가능한 일러스트가 없습니다';info.append(status)}
   return;
  }
