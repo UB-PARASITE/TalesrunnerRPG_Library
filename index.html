@@ -785,12 +785,23 @@ async function prepareAssetServiceWorker(){
  }
 }
 async function startApplication(){
- await prepareAssetServiceWorker();
+ const cacheReady=await prepareAssetServiceWorker();
  applyLanguage();setHeroGender(gender);
+ if(!cacheReady){
+  const main=$('#mn');main.innerHTML='';
+  const message=document.createElement('p');
+  message.textContent=uiLang==='zh'
+   ?'無法確認素材快取服務已啟動。為避免繞過已預載入的素材，已暫停載入。請重新整理頁面後再試。'
+   :'리소스 캐시 서비스가 활성화되었는지 확인할 수 없습니다. 미리 불러온 자료를 우회하지 않도록 로드를 중단했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.';
+  const retry=document.createElement('button');retry.className='tab';
+  retry.textContent=uiLang==='zh'?'重新載入':'새로고침';
+  retry.onclick=()=>location.reload();
+  main.append(message,retry);
+  return;
+ }
  setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());
  playHomeBgm(homeBgmTrack);load();
- // Load click FX only after the service worker has had the opportunity to take
- // control, so its textures and sound can use the same preloaded cache.
+ // Load click FX only after the cache-first worker has been positively verified.
  const clickEffect=document.createElement('script');clickEffect.src='./click-effect.js';clickEffect.async=false;document.body.append(clickEffect);
 }
 startApplication();
