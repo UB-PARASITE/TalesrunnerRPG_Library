@@ -130,7 +130,7 @@ function renderPortraitBrowser(filter='',staticMode=portraitTestStaticMode){
  portraitTestStaticMode=!!staticMode;
  const m=$('#mn');m.innerHTML='';
  if(portraitTestFolder){
-  const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回角色':'← 인물';back.onclick=()=>{stopPortraitTest();portraitTestFolder=null;portraitTestRuntime=null;portraitTestAnimation=null;renderCombinedBrowser($('#q').value)};m.append(back);
+  const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回立繪列表':'← 일러스트 목록';back.onclick=()=>{stopPortraitTest();portraitTestFolder=null;portraitTestRuntime=null;portraitTestAnimation=null;renderCombinedBrowser($('#q').value)};m.append(back);
   const folder=portraitTestFolder,title=document.createElement('h2');title.textContent=portraitLabel(folder);m.append(title);
   const stage=document.createElement('div');stage.className='portrait-test-stage';const viewport=document.createElement('div');viewport.className='portrait-test-viewport';const canvas=document.createElement('canvas');canvas.className='portrait-test-canvas';viewport.append(canvas);stage.append(viewport);m.append(stage);
   const view={x:0,y:0,scale:1},pointers=new Map();let dragStart=null,pinchStart=null;
@@ -144,14 +144,16 @@ function renderPortraitBrowser(filter='',staticMode=portraitTestStaticMode){
   const status=document.createElement('p');status.className='portrait-test-status';status.textContent=uiLang==='zh'?'正在載入 Spine 資產…':'Spine 리소스 불러오는 중…';m.append(status);
   const heading=document.createElement('h3');heading.textContent=uiLang==='zh'?'動畫清單':'애니메이션 목록';m.append(heading);
   const controls=document.createElement('div');controls.className='portrait-test-controls';let runtimePaused=!!staticMode;
-  if(!staticMode){const pause=document.createElement('button');pause.className='tab';const syncPause=()=>{pause.textContent=uiLang==='zh'?(runtimePaused?'繼續':'暫停'):(runtimePaused?'계속':'일시정지');pause.classList.toggle('on',runtimePaused)};syncPause();pause.onclick=()=>{runtimePaused=!runtimePaused;portraitTestRuntime?.setPaused(runtimePaused);syncPause()};controls.append(pause)}
-  else{const fixed=document.createElement('span');fixed.className='portrait-test-status';fixed.textContent=uiLang==='zh'?'固定姿勢模式：動畫已暫停':'고정 포즈 모드: 애니메이션 정지';controls.append(fixed)}
+  const pause=document.createElement('button');pause.className='tab';const syncPause=()=>{pause.textContent=uiLang==='zh'?(runtimePaused?'繼續':'暫停'):(runtimePaused?'계속':'일시정지');pause.classList.toggle('on',runtimePaused)};syncPause();
+  if(staticMode){pause.disabled=true;pause.title=uiLang==='zh'?'靜態立繪固定於目前姿勢':'정적 일러스트는 현재 포즈로 고정됩니다'}
+  else pause.onclick=()=>{runtimePaused=!runtimePaused;portraitTestRuntime?.setPaused(runtimePaused);syncPause()};
+  controls.append(pause);
   const reset=document.createElement('button');reset.className='tab';reset.textContent=uiLang==='zh'?'重置位置／大小':'위치／크기 초기화';reset.onclick=()=>{view.x=0;view.y=0;view.scale=1;applyView()};controls.append(reset);m.append(controls);
   const list=document.createElement('div');list.className='portrait-test-animation-list';m.append(list);
   const runtime=getPortraitTestSpine(folder);portraitTestRuntime=runtime;runtime.setPaused(!!staticMode);runtime.mount(canvas);
   const fill=()=>{if(portraitTestFolder!==folder)return;const names=runtime.getAnimations();if(!names.length){if(runtime.hasFailed()){status.textContent=uiLang==='zh'?'載入失敗，請檢查該角色的 .skel / .atlas 資產。':'로드 실패: .skel / .atlas 리소스를 확인하세요.';return}requestAnimationFrame(fill);return}
    status.textContent=(uiLang==='zh'?'共 ':'총 ')+names.length+(uiLang==='zh'?' 個動畫':'개 애니메이션');
-   if(!list.childElementCount){names.forEach(name=>{const b=document.createElement('button');b.className='tab';b.dataset.animation=name;b.textContent=/^idel$/i.test(name)?'Idle':name;b.title=name;b.onclick=()=>{runtime.playAnimation(name);if(staticMode)runtime.setPaused(true);else runtime.setPaused(false);runtimePaused=false;portraitTestAnimation=name;list.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};list.append(b)});
+   if(!list.childElementCount){names.forEach(name=>{const b=document.createElement('button');b.className='tab';b.dataset.animation=name;b.textContent=/^idel$/i.test(name)?'Idle':name;b.title=name;b.onclick=()=>{runtime.playAnimation(name);runtimePaused=!!staticMode;runtime.setPaused(runtimePaused);syncPause();portraitTestAnimation=name;list.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};list.append(b)});
     const preferred=names.find(n=>/^idle$/i.test(n))||names.find(n=>/^idel$/i.test(n))||names.find(n=>/^normal$/i.test(n))||names[0],initial=[...list.querySelectorAll('button')].find(b=>b.dataset.animation===preferred);if(initial)initial.click();
    }
   };fill();return;
@@ -221,7 +223,9 @@ function renderCombinedBrowser(filter=''){
  const dict=HERO_INFO_TEXT[uiLang==='zh'?'cht':'kor']||{},entries=Object.keys(dict).filter(key=>/^Hero_Name_\d{4}$/.test(key)).map(key=>{const suffix=key.slice(-4),id=Number(suffix);return{id,name:dict[key],full:dict['Hero_FullName_'+suffix]||'',job:dict['Hero_Class_'+suffix]||''}}).filter(item=>item.name).filter(item=>!q||[item.name,item.full,item.job].some(value=>String(value).toLowerCase().includes(q)));
  const makeSection=(key,label,count,build)=>{const d=document.createElement('details');d.className='portrait-foldout';d.open=key==='characters';const summary=document.createElement('summary');summary.textContent=label+' ('+count+')';d.append(summary);const body=document.createElement('div');body.className='portrait-foldout-body';build(body);d.append(body);m.append(d)};
  makeSection('characters',uiLang==='zh'?'角色':'인물',entries.length,body=>{const grid=document.createElement('div');grid.className='portrait-test-character-grid';entries.forEach(item=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=item.name;b.append(name);b.onclick=()=>{stopHeroProfile();heroProfileId=item.id;renderCharacterBrowser($('#q').value)};grid.append(b)});body.append(grid)});
- const portraitMatches=PORTRAIT_TEST_CHARACTERS.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
+ const characterNames=new Set(entries.map(item=>String(item.name||'').trim().toLowerCase()).filter(Boolean));
+ const uniquePortraits=PORTRAIT_TEST_CHARACTERS.filter(folder=>!characterNames.has(String(portraitLabel(folder)).trim().toLowerCase()));
+ const portraitMatches=uniquePortraits.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
  const buildPortraits=staticMode=>body=>{const grid=document.createElement('div');grid.className='portrait-test-character-grid';portraitMatches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,staticMode)};grid.append(b)});body.append(grid)};
  makeSection('dynamic',uiLang==='zh'?'動態立繪':'동적 일러스트',portraitMatches.length,buildPortraits(false));
  makeSection('static',uiLang==='zh'?'靜態立繪':'정적 일러스트',portraitMatches.length,buildPortraits(true));
