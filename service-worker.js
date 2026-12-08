@@ -1,35 +1,50 @@
 const CACHE_NAME = 'trrpg-story-assets-v1';
-self.addEventListener('install', event => { self.skipWaiting(); });
+
+self.addEventListener('install', event => {
+  event.waitUntil(self.skipWaiting());
+});
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith('trrpg-story-assets-') && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await Promise.all(
+      names
+        .filter(name => name.startsWith('trrpg-story-assets-') && name !== CACHE_NAME)
+        .map(name => caches.delete(name))
+    );
     await self.clients.claim();
   })());
 });
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  const isLiveStoryData = ['/story_tree.json', '/story_scripts.json', '/audio_names.json'].some(path => url.pathname.endsWith(path)) || url.pathname.includes('/TextAsset/');
+
+  // Keep the page shell and manifest fresh. All actual story/media resources
+  // use the shared preloaded cache first, including TextAsset and story JSON.
+  const isAppShell =
+    request.mode === 'navigate' ||
+    /\/(?:index\.html|service-worker\.js|asset_manifest\.json)$/.test(url.pathname);
+  if (isAppShell) return;
+
   event.respondWith((async () => {
-    if (isLiveStoryData) {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+
+    // No preloaded copy exists: fetch it once, then keep a local copy for
+    // subsequent use. A failed cache write must not prevent the response.
+    const response = await fetch(request);
+    if (response.ok && response.type !== 'opaque') {
       try {
-        const fresh = await fetch(new Request(request, { cache: 'no-store' }));
-        if (fresh.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, fresh.clone());
-        }
-        return fresh;
+        await cache.put(request, response.clone());
       } catch (error) {
-        const cached = await caches.match(request);
-        if (cached) return cached;
-        throw error;
+        console.warn('Asset cache write failed:', url.pathname, error);
       }
     }
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    return fetch(request);
+    return response;
   })());
 });
