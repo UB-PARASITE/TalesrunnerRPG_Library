@@ -737,16 +737,45 @@ async function waitForWorkerController(expected,timeoutMs=8000){
   onChange();
  });
 }
+async function pingAssetServiceWorker(worker,timeoutMs=4000){
+ if(!worker||typeof MessageChannel==='undefined')return false;
+ return await new Promise(resolve=>{
+  let finished=false;
+  const channel=new MessageChannel();
+  const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.port1.close();channel.port2.close();resolve(value)};
+  const timer=setTimeout(()=>finish(false),timeoutMs);
+  channel.port1.onmessage=event=>finish(event.data?.type==='ASSET_CACHE_PONG'&&event.data?.version===2);
+  try{worker.postMessage({type:'ASSET_CACHE_PING'},[channel.port2])}catch(error){finish(false)}
+ });
+}
 async function prepareAssetServiceWorker(){
  if(!('serviceWorker'in navigator)||!/^https?:$/.test(location.protocol))return false;
  try{
   const registration=await navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'});
   if(registration.installing)await waitForWorkerState(registration.installing);
+  else{
+   try{await registration.update()}catch(updateError){console.warn('Service worker update check failed:',updateError)}
+   if(registration.installing)await waitForWorkerState(registration.installing);
+  }
   await navigator.serviceWorker.ready;
-  const active=registration.active||navigator.serviceWorker.controller;
-  const controlled=await waitForWorkerController(active);
-  if(!controlled)console.warn('The page is not controlled by the asset service worker; cached asset priority is unavailable.');
-  return controlled;
+  let active=registration.active||navigator.serviceWorker.controller;
+  if(active)await waitForWorkerController(active,12000);
+  let controller=navigator.serviceWorker.controller;
+  if(await pingAssetServiceWorker(controller))return true;
+
+  // Confirm the newest cache-first worker is active before the first story
+  // or media request is allowed to run.
+  try{
+   await registration.update();
+   if(registration.installing)await waitForWorkerState(registration.installing);
+   await navigator.serviceWorker.ready;
+   active=registration.active||navigator.serviceWorker.controller;
+   if(active)await waitForWorkerController(active,12000);
+  }catch(updateError){console.warn('Service worker activation retry failed:',updateError)}
+  controller=navigator.serviceWorker.controller;
+  const verified=await pingAssetServiceWorker(controller);
+  if(!verified)console.warn('The cache-first asset service worker could not be confirmed; cached asset priority is unavailable.');
+  return verified;
  }catch(error){
   console.warn('Service worker registration or activation failed:',error);
   return false;
