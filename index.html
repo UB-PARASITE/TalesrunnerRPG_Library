@@ -121,12 +121,13 @@ const HERO_SPINE_MAP={"0":"Chowon","1":"Helya","2":"Luna","3":"Ellin","4":"Queen
 const PORTRAIT_TEST_CHARACTERS=["Old/JaneDoe","Old/Lilith","Aire","Alice","Ameli","Anastasia","Arc","Bada","Bigbo","BriarRose","Cain","CainDevil","Cecilia","CheonNyeonHo","CheshireCat","Chocola","Chowon","Chrystian","Clode","Dieter","DnD","Dobi","DobiBoss","Drosselmeyer","Eden","Efrat","Efrat_Mask","Elims","Ellin","Flare","Florence","Gretel","Hansel","Harang","Haru","Helya","Hoseon","IronMask","IronMask2","JaneDoe","JaneDoeHunter","Jargal","Joan","Kai","Kismet","KKobi","KKobiBoss","Lala","Larissa","Leila","Lilith","Lina","Lucian","Luna","Malfi","Marie","Maximilien","Meimei","Miho","Mikhail","Mingming","Monica","Npcboy1","Npcgirl1","Olivier","Ophelia","OrientalMan","OrientalZombie","PeachCrush","Pinocchio","QueenHeart","QueenSpade","RabbitNana","RaccoonPandora","Rough","Saladin","Sasha","Saya","Scarlet","Sherazard","Siho","Sophie","Story/ArtefactBook","Story/BlackSheep","Story/Celouneige","Story/CelouneigeBoss","Story/DonutziBerry","Story/DrHell","Story/EfratCat","Story/LittleAmungA","Story/LittleAmungB","Story/LittleAmungC","Story/MantaDog","Story/MobMimi","Story/MobPipi","Story/NpcEdward","Story/NpcKing1","Story/NpcKing2","Story/NpcMan","Story/NpcRapel","Story/NpcReina","Story/NpcWoman","Story/NutcrackerSpear","Story/OwlNascha","Story/PeachCrushDrone","Story/RaccoonBully","Story/RaccoonFire","Story/RaccoonLeaf","Story/RaccoonMermaid","Story/RaccoonRudolf","Story/RaccoonSleep","Story/RaccoonSnow","Story/RatKnight","Story/SashaGrandma","Story/Sight","Story/SightOfDarkness","Story/SoldierSpear","Story/SpringSpirit","Story/TrumpSoldier","Tabris","Tina","Undine","Vera","VeraJuJu","VeraWangnoon","WitchCecilia","WriterFemale","WriterMale","YanZisuka","Yeono","Zepeto"];
 let PORTRAIT_TEST_LABELS={};
 let PORTRAIT_EXPRESSION_DATA=null;
-let portraitTestFolder=null,portraitTestRuntime=null,portraitTestAnimation=null;
+let portraitTestFolder=null,portraitTestRuntime=null,portraitTestAnimation=null,portraitTestStaticMode=false;
 const portraitTestCache=new Map();
 function getPortraitTestSpine(folder){if(!portraitTestCache.has(folder)){const name=folder.split('/').pop();portraitTestCache.set(folder,createSpinePortrait(name,folder,true))}return portraitTestCache.get(folder)}
 function portraitLabel(folder){const value=String(folder);if(value.startsWith('Old/'))return portraitLabel(value.slice(4))+' (Old)';const short=value.replace(/^Story\//,'');return PORTRAIT_TEST_LABELS[value]||PORTRAIT_TEST_LABELS[value.toLowerCase()]||PORTRAIT_TEST_LABELS[short]||PORTRAIT_TEST_LABELS[short.toLowerCase()]||value.split('/').pop()}
-function stopPortraitTest(){if(portraitTestRuntime?.unmount)portraitTestRuntime.unmount();}
-function renderPortraitBrowser(filter='',staticMode=false){
+function stopPortraitTest(){if(portraitTestRuntime?.unmount)portraitTestRuntime.unmount();portraitTestRuntime=null;}
+function renderPortraitBrowser(filter='',staticMode=portraitTestStaticMode){
+ portraitTestStaticMode=!!staticMode;
  const m=$('#mn');m.innerHTML='';
  if(portraitTestFolder){
   const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回角色列表':'← 캐릭터 목록';back.onclick=()=>{stopPortraitTest();portraitTestFolder=null;portraitTestRuntime=null;portraitTestAnimation=null;renderCombinedBrowser($('#q').value)};m.append(back);
@@ -159,7 +160,7 @@ function renderPortraitBrowser(filter='',staticMode=false){
  const q=String(filter||'').trim().toLowerCase();
  const matches=PORTRAIT_TEST_CHARACTERS.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
  const info=document.createElement('p');info.className='portrait-test-status';info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+PORTRAIT_TEST_CHARACTERS.length;m.append(info);
- const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,portraits===staticPortraits)};grid.append(b)});m.append(grid);
+ const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,portraitTestStaticMode)};grid.append(b)});m.append(grid);
 }
 
 const HERO_PROFILE_ASSET_OVERRIDES={MingMing:{name:'Mingming',folder:'Mingming'},BigBo:{name:'Bigbo',folder:'Bigbo'},LaLa:{name:'Lala',folder:'Lala'},MeiMei:{name:'Meimei',folder:'Meimei'}};
@@ -218,6 +219,7 @@ function renderCharacterBrowser(filter=''){
 }
 function renderCombinedBrowser(filter=''){
  if(heroProfileId!==null)return renderCharacterBrowser(filter);
+ if(portraitTestFolder!==null)return renderPortraitBrowser(filter,portraitTestStaticMode);
  const m=$('#mn');m.innerHTML='';const q=String(filter||'').trim().toLowerCase();
  const dict=HERO_INFO_TEXT[uiLang==='zh'?'cht':'kor']||{},portraitMap=loadedSourceBundle?.portraitMap?.entries||{};
  const entries=Object.keys(dict).filter(key=>/^Hero_Name_\d{4}$/.test(key)).map(key=>{
@@ -253,7 +255,7 @@ function renderCombinedBrowser(filter=''){
   const matches=filtered(portraits),info=document.createElement('p');info.className='portrait-test-status';
   info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+portraits.length;body.append(info);
   const grid=document.createElement('div');grid.className='portrait-test-character-grid';
-  matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,staticMode)};grid.append(b)});
+  matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;portraitTestStaticMode=!!staticMode;renderPortraitBrowser($('#q').value,portraitTestStaticMode)};grid.append(b)});
   body.append(grid);
  };
  makeSection('dynamic',uiLang==='zh'?'動態立繪':'동적 일러스트',filtered(dynamicPortraits).length,buildPortraits(dynamicPortraits,false));
@@ -372,7 +374,7 @@ function hydrate(tr,sc,tx,miss,portraitMap,portraitExpressions,chapterZh={},hero
  for(const k in sc.talk)DB.talk[k]=sc.talk[k].map(t=>[t[0],t[1],cl(t[2])]);
  allStories=DB.cats.flatMap(c=>c.g.flatMap(g=>g.s.map(x=>({id:String(x[1]),title:g.n+' · '+x[0]})))).filter(x=>DB.S[x.id]);
  DB.cats.push({k:'talk',n:'로비 대화',g:[]});applyChapterLanguage();idx=null;cat=preserveSelection?Math.min(previousCat,DB.cats.length-1):0;activeTab=preserveSelection?previousActiveTab:'home';stopHeroProfile();tabs();show();if(miss.length)$('#mn').insertAdjacentHTML('afterbegin','<p>⚠ '+t('readMissing')+miss.join(', ')+'</p>')}
-function tabs(){$('#tabs').innerHTML='';const home=document.createElement('button');home.className='tab'+(activeTab==='home'?' on':'');home.textContent=uiLang==='zh'?'首頁':'홈';home.onclick=()=>{stopPortraitTest();stopHeroProfile();activeTab='home';$('#q').value='';tabs();show()};$('#tabs').append(home);DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();stopHeroProfile();activeTab='story';portraitTestFolder=null;heroProfileId=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const c=document.createElement('button');c.className='tab'+(activeTab==='characters'?' on':'');c.textContent=uiLang==='zh'?'角色':'인물';c.onclick=()=>{stopPortraitTest();stopHeroProfile();activeTab='characters';portraitTestFolder=null;heroProfileId=null;$('#q').value='';tabs();show()};$('#tabs').append(c)}
+function tabs(){$('#tabs').innerHTML='';const home=document.createElement('button');home.className='tab'+(activeTab==='home'?' on':'');home.textContent=uiLang==='zh'?'首頁':'홈';home.onclick=()=>{stopPortraitTest();stopHeroProfile();portraitTestFolder=null;activeTab='home';$('#q').value='';tabs();show()};$('#tabs').append(home);DB.cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(activeTab==='story'&&i==cat?' on':'');b.textContent=categoryName(c);b.onclick=()=>{stopPortraitTest();stopHeroProfile();activeTab='story';portraitTestFolder=null;heroProfileId=null;cat=i;$('#q').value='';tabs();show()};$('#tabs').append(b)});const c=document.createElement('button');c.className='tab'+(activeTab==='characters'?' on':'');c.textContent=uiLang==='zh'?'角色':'인물';c.onclick=()=>{stopPortraitTest();stopHeroProfile();activeTab='characters';portraitTestFolder=null;heroProfileId=null;$('#q').value='';tabs();show()};$('#tabs').append(c)}
 
 const HOME_SLIDES=['BgButterfly','BgChristmas','BgCry','BgDropWriter','BgElimsEden','BgFirstMeet','BgGirlsOnHill','BgSkyJump','BgTalesRunnerHero'].sort((a,b)=>b.localeCompare(a));
 function setSiteBackground(mode){
