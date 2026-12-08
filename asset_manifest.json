@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "totalBytes": 1739157767,
+  "totalBytes": 1739230966,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -5368,11 +5368,11 @@
     },
     {
       "url": "./story_scripts.json",
-      "size": 2663493
+      "size": 2686813
     },
     {
       "url": "./story_tree.json",
-      "size": 131099
+      "size": 180175
     },
     {
       "url": "./TextAsset/Text_Chapter_loc_cht.txt",
@@ -5380,7 +5380,7 @@
     },
     {
       "url": "./TextAsset/Text_Chapter_loc_kor.txt",
-      "size": 919
+      "size": 931
     },
     {
       "url": "./TextAsset/Text_Dialog_loc_kor.txt",
@@ -5420,7 +5420,7 @@
     },
     {
       "url": "./TextAsset/Text_MainStorySet_loc_kor.txt",
-      "size": 7479
+      "size": 8270
     },
     {
       "url": "./TextAsset/Text_Mob_loc_kor.txt",
