@@ -67,9 +67,8 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #bg{display:block}
 #bg .bg-image-layer,#bg .bg-spine-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #bg .bg-image-layer{display:flex;align-items:center;justify-content:center}
-#bg .bg-image-layer .bg-blur{position:absolute;inset:-28px;display:flex;filter:blur(24px);opacity:.9;transform:scale(1.04);z-index:0}
-#bg .bg-image-layer .bg-blur img{width:50%;height:100%;flex:1 1 50%;object-fit:cover}
 #bg .bg-image-layer>img{position:relative;z-index:1;display:block;flex:none;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain}
+#bg .bg-solid-layer{position:absolute;inset:0;pointer-events:none}
 #bg .bg-spine-layer canvas{display:block;width:100%;height:100%}#im{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}#im img{display:block;max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;transform:scale(.75);transform-origin:bottom center}
 
 body{background:transparent}
@@ -503,6 +502,8 @@ function pause(){$('#tx').textContent='';$('#nm').style.display='none';$('#nx').
 const BACKGROUND_STATIC_NAMES=["Alice_Forest","Alice_QueenHeartCastle","AngelCity_Chapel","BackgroundAlchemy","BackgroundArena","BackgroundArena_Night","BackgroundBlue","BaseCamp","BaseCamp_Daytime","BaseCamp_In","BaseCamp_Night","BgAnastasia","BgFlare","BgFlorence","BgGachaKai","BgGachaVera","BgHaru","BgJanedoe","BgKai","BgLeila","BgLina","BgLucian","BgLuna","BgMaximilien","BgMingming","BgMonica","BgOphelia","BgPeachCrush","BgQueenHeart","BgSasha","BgSaya","BgSophie","BgWitchCecilia","BirthdayRoom","Black","Cabin_Default","Cafeteria","Campfire_Off","Campfire_On","Cave_Default","Cemetry","Cliff","DnDroom_Dark","DnDroom_Default","ElimsRoom_Clean","ElimsRoom_Default","Event001_BeachCamp","Event001_BeachDaytime","Event001_BeachNight","Event001_SeaDaytime","Event001_SeaNight","EventBackgroundBg","FleurGarden","FlowerGarden","FlowerVillage_Default","FlowerVillage_SnowDaytime","FlowerVillage_SnowNight","Forest_Daytime","Forest_Default","Forest_Sunset","ForestDark_Default","ForestDark_Dessert","ForestDark_House","Genesis3_desert_default","Genesis3_desert_night","Genesis3_LightBringer","Genesis3_ShivanShmitter_inside","Genesis3_ShivanShmitter_outside","Genesis3_Zamakhshari","Genesis3_ZamakhshariTemple","Hall_Default","Hall_Destroyed","HenryCastleHall","HenryGarden_Daytime","HenryGarden_Night","HenryGarden_Sunset","Illust_C0_00_00","Illust_C0_01_00","Illust_C0_01_01","Illust_C0_01_02","Illust_C0_02_00","Illust_C0_02_01","Illust_C0_02_02","Illust_C0_03_01","Illust_C0_03_02","Illust_C0_03_03","Illust_C0_03_04","Illust_C0_04_01","Illust_C0_04_02","Illust_C0_04_03","Illust_C0_04_04","Illust_C0_05_04","Illust_C0_06_01","Illust_C0_06_02","Illust_C0_Desk","Illust_C1_00","Illust_C1_01","Illust_C1_02","Illust_C1_03_WriterFemale","Illust_C1_03_WriterMale","Illust_C2_01","Illust_C3_01","Illust_C4_01","Illust_C5_01","Illust_C5_02_01","Illust_C5_02_02","Illust_C6_01","Illust_C7_01","Illust_C8_01","Illust_C9_01","Illust_C9_02","Illust_C9_03","Illust_EfratSpace","Illust_S3_01","InFrontOfThatchedHouse_Default","InFrontOfThatchedHouse_Night","JargalHome","JScompany","KismetShelter","Library","Library_Default","Library_Light","MarieLivingRoom_Daytime","MarieLivingRoom_Night","MaximilienHouse","NightForest_Default","OrientalVillage_Daytime","OrientalVillage_FESNight","OrientalVillage_Night","OrientalVillage_Past","PainterdWorld","PandoraForest","PandoraForest_foot","PandoraGrassland_daytime","PandoraGrassland_night","PandoraVillage_daytime","PandoraVillage_night","Pinocchio_Circus_Dark","Pinocchio_Circus_Light","Pinocchio_GeppettoAtleir","PoorBedroom","RainwolfHouse","Red","RoseGarden_Red","RoseGarden_White","RuralTown","Seaside_Daytime","Seaside_Night","Seaside_Sunset","SightWorld","SightWorld_Dark","Sky_daytime","Sky_sunset","SkyNight_NoStar","SkyNight_Star","SleepingBeauty_Hall","SleepingBeauty_Room","SleepingBeauty_RoseRoom","SnowSky_Daytime","SnowSky_Night","SnowyGrassland","SubStory2BgAnastasia","SubStory2MainBg","SubStory2MainBg_2","SubStory2MarketBg","SubStory2ReadBg","TabrisChaple_Default","TabrisChaple_Night","TalesLand_Default","TalesLand_Night","TalesLand_Past","TalesLand_PastBlur","TalesLand_Sunset","TalesLandArcade","Typhoon","UtilityRoom","Village_Default","Volcano","Volcano_default","White","WildValley","WinterTree_Hall_Daytime","WinterTree_Hall_Night","WinterTree_Memory","WinterTree_Memory_Snow","WinterTreeForest","WinterTreeForest_Dark","WinterTreeForest2_Dark","WinterTreeForest2_Fire","WinterTreeForest2_Flower","WritersRoom_dawn","WritersRoom_daytime","WritersRoom_default","WritersRoom_night","WritersRoom_rainy"],BACKGROUND_STATIC_MAP=new Map(BACKGROUND_STATIC_NAMES.map(n=>[n.toLowerCase(),n])),BACKGROUND_SPINE_NAMES=["ChapterEnding","PrologueDesk","PrologueDeskFemale","PrologueDeskMale","PrologueEfrat","PrologueEyes","PrologueParty","PrologueSleeping_Female","PrologueSleeping_Male","PrologueTrain_Female","PrologueTrain_Male"],BACKGROUND_SPINE_MAP=new Map(BACKGROUND_SPINE_NAMES.map(n=>[n.toLowerCase(),n]));
 const spineBackgroundCache=new Map(),activeBackgroundSpines=new Set();
 function getSpineBackground(folder){if(!spineBackgroundCache.has(folder))spineBackgroundCache.set(folder,createSpineBackground(folder,folder));return spineBackgroundCache.get(folder)}
+const BACKGROUND_SOLID_COLORS=new Map([['black','#000000'],['white','#ffffff'],['red','#ff0000']]);
+let backgroundRenderGeneration=0;
 function resolveBackgroundLayer(raw){
  let name=String(raw||'').trim().replace(/,\d+$/,'').replace(/\.png$/i,'');
  if(!name||/^transparent$/i.test(name))return null;
@@ -511,40 +512,64 @@ function resolveBackgroundLayer(raw){
  else if(key==='prologuesleeping%writergender')name='PrologueSleeping_'+heroGender;
  else if(key==='prologuetrain%writergender')name='PrologueTrain_'+heroGender;
  else if(key==='illust_c1_03_%writergender')name='Illust_C1_03_Writer'+heroGender;
+ const solidColor=BACKGROUND_SOLID_COLORS.get(name.toLowerCase());
+ if(solidColor)return{type:'solid',name,color:solidColor};
  const spineFolder=BACKGROUND_SPINE_MAP.get(name.toLowerCase());
  if(spineFolder)return{type:'spine',name:spineFolder};
  const staticName=BACKGROUND_STATIC_MAP.get(name.toLowerCase());
  if(staticName)return{type:'image',name:staticName};
  return null;
 }
-function appendStaticBackground(layer,item,zIndex,useBlur){
- const wrap=document.createElement('div');wrap.className='bg-image-layer';wrap.style.zIndex=String(zIndex);
+function appendStaticBackground(layer,item,zIndex,renderGeneration){
+ const left=new Image(),right=new Image();
  const leftUrl='./Background/'+encodeURIComponent(item.name+' (Left).png'),rightUrl='./Background/'+encodeURIComponent(item.name+' (Right).png');
- if(useBlur){
-  const blur=document.createElement('div');blur.className='bg-blur';
-  const blurLeft=new Image(),blurRight=new Image();blurLeft.alt=blurRight.alt='';blurLeft.setAttribute('aria-hidden','true');blurRight.setAttribute('aria-hidden','true');
-  blurLeft.src=leftUrl;blurRight.src=rightUrl;blur.append(blurLeft,blurRight);wrap.append(blur);
- }
- const left=new Image(),right=new Image();left.alt=item.name+' background left';right.alt=item.name+' background right';
- const onError=()=>{wrap.remove();console.warn('Background image pair failed to load:',item.name)};
- left.onerror=onError;right.onerror=onError;left.src=leftUrl;right.src=rightUrl;wrap.append(left,right);layer.append(wrap);
+ left.alt=item.name+' background left';right.alt=item.name+' background right';
+ left.decoding='async';right.decoding='async';
+ let failed=false,committed=false;
+ const onError=()=>{
+  if(failed||committed)return;
+  failed=true;
+  console.warn('Background image pair failed to load:',item.name);
+ };
+ const commitWhenBothReady=async()=>{
+  if(failed||committed||!left.complete||!right.complete)return;
+  if(!left.naturalWidth||!left.naturalHeight||!right.naturalWidth||!right.naturalHeight){onError();return}
+  committed=true;
+  await Promise.allSettled([
+   typeof left.decode==='function'?left.decode():Promise.resolve(),
+   typeof right.decode==='function'?right.decode():Promise.resolve()
+  ]);
+  if(renderGeneration!==backgroundRenderGeneration)return;
+  const wrap=document.createElement('div');wrap.className='bg-image-layer';wrap.style.zIndex=String(zIndex);
+  wrap.append(left,right);
+  layer.append(wrap);
+ };
+ left.onload=commitWhenBothReady;right.onload=commitWhenBothReady;
+ left.onerror=onError;right.onerror=onError;
+ left.src=leftUrl;right.src=rightUrl;
+ if(left.complete&&right.complete)commitWhenBothReady();
 }
 
 function bg(){
  const b=String(sc.bg||'').trim(),st=$('#st'),layer=$('#bg');
+ const renderGeneration=++backgroundRenderGeneration;
  activeBackgroundSpines.forEach(p=>p.unmount());activeBackgroundSpines.clear();layer.innerHTML='';
- if(!b){st.style.background='#111';return}
- const hueValue=hue(b),lightness=/night|dark|cave|dungeon|ruin/i.test(b)?18:/sunset|evening/i.test(b)?40:46;
- st.style.background=/black/i.test(b)?'#000':`linear-gradient(160deg,hsl(${hueValue},35%,${lightness}%),hsl(${(hueValue+50)%360},40%,${lightness-12}%))`;
+ // A missing/late background remains transparent; no generated gradient or blur
+ // duplicate is displayed while the actual resources are still loading.
+ st.style.background='transparent';
+ if(!b)return;
  const resolved=b.split('+').map(resolveBackgroundLayer).filter(Boolean);
  if(!resolved.length)return;
  let zIndex=0;
  for(let i=resolved.length-1;i>=0;i--){
   const item=resolved[i];
-  if(item.type==='image'){appendStaticBackground(layer,item,zIndex++,i===resolved.length-1);continue}
+  if(item.type==='image'){appendStaticBackground(layer,item,zIndex++,renderGeneration);continue}
+  if(item.type==='solid'){
+   const solid=document.createElement('div');solid.className='bg-solid-layer';solid.style.zIndex=String(zIndex++);solid.style.background=item.color;layer.append(solid);continue;
+  }
   const wrap=document.createElement('div');wrap.className='bg-spine-layer';wrap.style.zIndex=String(zIndex++);
-  const placeholder=document.createElement('div');wrap.append(placeholder);layer.append(wrap);
-  const runtime=getSpineBackground(item.name);activeBackgroundSpines.add(runtime);runtime.mount(placeholder);
+  const mountTarget=document.createElement('div');wrap.append(mountTarget);layer.append(wrap);
+  const runtime=getSpineBackground(item.name);activeBackgroundSpines.add(runtime);runtime.mount(mountTarget);
  }
 }
 
@@ -690,11 +715,51 @@ async function deletePreloadedAssets(){if(!('caches'in window)){alert(uiLang==='
  catch(error){alert((uiLang==='zh'?'刪除失敗：':'삭제 실패: ')+String(error?.message||error))}
 }
 function assetPriority(path){return path.startsWith('./story_')?0:path.startsWith('./TextAsset/')?1:path.startsWith('./Background/')?2:path.startsWith('./Characters/')?3:path.startsWith('./SFX/')?4:path.startsWith('./BGM/')?5:6}
-async function preloadAssets(){const button=$('#preload');if(button.disabled)return;if(!('caches'in window)||!('serviceWorker'in navigator)){alert(t('preloadUnsupported'));return}button.disabled=true;const original=t('preload');try{button.textContent=t('readingManifest');const response=await fetch('./asset_manifest.json',{cache:'no-store'});if(!response.ok)throw Error(t('manifestFail',response.status));const manifest=await response.json();const estimate=await navigator.storage?.estimate?.()||{};const free=Number.isFinite(estimate.quota)&&Number.isFinite(estimate.usage)?Math.max(0,estimate.quota-estimate.usage):null;const total=manifest.totalBytes||manifest.files.reduce((n,f)=>n+(f.size||0),0);const fmt=n=>(n/1024/1024/1024).toFixed(2)+' GB';if(free!==null&&free<total&&!confirm(t('storageConfirm',fmt(total),fmt(free)))){button.textContent=original;return}try{await navigator.storage?.persist?.()}catch(e){}const cache=await caches.open(ASSET_CACHE);const files=[...manifest.files].sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));let done=0,downloaded=0,failed=0,quotaHit=false;const update=()=>{button.textContent=t('progress',done,files.length,fmt(downloaded))};update();for(const file of files){const url=new URL(file.url,document.baseURI).href;try{if(await cache.match(url)){done++;downloaded+=file.size||0;update();continue}const asset=await fetch(url);if(!asset.ok)throw Error('HTTP '+asset.status);await cache.put(url,asset);downloaded+=file.size||0}catch(e){failed++;if(e?.name==='QuotaExceededError'||/quota|storage full/i.test(String(e?.message||e))){quotaHit=true;break}}done++;update()}const message=t('cached',done,files.length,fmt(downloaded))+(quotaHit?'\n'+t('quota'):'')+(failed?'\n'+t('failed',failed):'')+'\n'+t('cachedHint');button.textContent=quotaHit||failed?t('partial'):t('preloadDone');alert(message)}catch(e){button.textContent=t('preloadFail');alert(t('preloadError',String(e.message||e)))}finally{button.disabled=false;if(button.textContent===original)button.textContent=original}}
+async function preloadAssets(){const button=$('#preload');if(button.disabled)return;if(!('caches'in window)||!('serviceWorker'in navigator)||!navigator.serviceWorker.controller){alert(t('preloadUnsupported'));return}button.disabled=true;const original=t('preload');try{button.textContent=t('readingManifest');const response=await fetch('./asset_manifest.json',{cache:'no-store'});if(!response.ok)throw Error(t('manifestFail',response.status));const manifest=await response.json();const estimate=await navigator.storage?.estimate?.()||{};const free=Number.isFinite(estimate.quota)&&Number.isFinite(estimate.usage)?Math.max(0,estimate.quota-estimate.usage):null;const total=manifest.totalBytes||manifest.files.reduce((n,f)=>n+(f.size||0),0);const fmt=n=>(n/1024/1024/1024).toFixed(2)+' GB';if(free!==null&&free<total&&!confirm(t('storageConfirm',fmt(total),fmt(free)))){button.textContent=original;return}try{await navigator.storage?.persist?.()}catch(e){}const cache=await caches.open(ASSET_CACHE);const files=[...manifest.files].sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));let done=0,downloaded=0,failed=0,quotaHit=false;const update=()=>{button.textContent=t('progress',done,files.length,fmt(downloaded))};update();for(const file of files){const url=new URL(file.url,document.baseURI).href;try{if(await cache.match(url,{ignoreSearch:true})){done++;downloaded+=file.size||0;update();continue}const asset=await fetch(url);if(!asset.ok)throw Error('HTTP '+asset.status);await cache.put(url,asset);downloaded+=file.size||0}catch(e){failed++;if(e?.name==='QuotaExceededError'||/quota|storage full/i.test(String(e?.message||e))){quotaHit=true;break}}done++;update()}const message=t('cached',done,files.length,fmt(downloaded))+(quotaHit?'\n'+t('quota'):'')+(failed?'\n'+t('failed',failed):'')+'\n'+t('cachedHint');button.textContent=quotaHit||failed?t('partial'):t('preloadDone');alert(message)}catch(e){button.textContent=t('preloadFail');alert(t('preloadError',String(e.message||e)))}finally{button.disabled=false;if(button.textContent===original)button.textContent=original}}
 $('#preload').onclick=preloadAssets;$('#lang').onclick=()=>{uiLang=uiLang==='ko'?'zh':'ko';try{localStorage.setItem('uiLanguage',uiLang)}catch(e){}if(loadedSourceBundle)renderLocalizedData();applyLanguage();if(!$('#pl').classList.contains('on'))show()};
 $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#15131c';r.dataset.theme=d?'light':'dark'};
 document.addEventListener('keydown',e=>{if(!$('#pl').classList.contains('on'))return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();adv()}else if(e.key=='ArrowLeft')back();else if(e.key=='Escape'){if($('#guideModal').classList.contains('on'))$('#guideModal').classList.remove('on');else $('#bk').click()}});
-if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Service worker registration failed:',e));
-applyLanguage();setHeroGender(gender);setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());playHomeBgm(homeBgmTrack);load();
-</script>
-<script src="./click-effect.js"></script></body></html>
+async function waitForWorkerState(worker){
+ if(!worker||worker.state==='activated'||worker.state==='redundant')return;
+ await new Promise(resolve=>{
+  const onState=()=>{if(worker.state==='activated'||worker.state==='redundant'){worker.removeEventListener('statechange',onState);resolve()}};
+  worker.addEventListener('statechange',onState);onState();
+ });
+}
+async function waitForWorkerController(expected,timeoutMs=8000){
+ if(expected&&navigator.serviceWorker.controller===expected)return true;
+ return await new Promise(resolve=>{
+  let finished=false;
+  const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',onChange);resolve(!!navigator.serviceWorker.controller&&(!expected||navigator.serviceWorker.controller===expected))};
+  const onChange=()=>{if(!expected||navigator.serviceWorker.controller===expected)finish()};
+  const timer=setTimeout(finish,timeoutMs);
+  navigator.serviceWorker.addEventListener('controllerchange',onChange);
+  onChange();
+ });
+}
+async function prepareAssetServiceWorker(){
+ if(!('serviceWorker'in navigator)||!/^https?:$/.test(location.protocol))return false;
+ try{
+  const registration=await navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'});
+  if(registration.installing)await waitForWorkerState(registration.installing);
+  await navigator.serviceWorker.ready;
+  const active=registration.active||navigator.serviceWorker.controller;
+  const controlled=await waitForWorkerController(active);
+  if(!controlled)console.warn('The page is not controlled by the asset service worker; cached asset priority is unavailable.');
+  return controlled;
+ }catch(error){
+  console.warn('Service worker registration or activation failed:',error);
+  return false;
+ }
+}
+async function startApplication(){
+ await prepareAssetServiceWorker();
+ applyLanguage();setHeroGender(gender);
+ setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());
+ playHomeBgm(homeBgmTrack);load();
+ // Load click FX only after the service worker has had the opportunity to take
+ // control, so its textures and sound can use the same preloaded cache.
+ const clickEffect=document.createElement('script');clickEffect.src='./click-effect.js';clickEffect.async=false;document.body.append(clickEffect);
+}
+startApplication();
+</script></body></html>
