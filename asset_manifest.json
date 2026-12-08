@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "totalBytes": 1709625171,
+  "version": 2,
+  "totalBytes": 1709622207,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -273,14 +273,6 @@
     {
       "url": "./Background/BirthdayRoom (Right).png",
       "size": 506673
-    },
-    {
-      "url": "./Background/Black (Left).png",
-      "size": 494
-    },
-    {
-      "url": "./Background/Black (Right).png",
-      "size": 494
     },
     {
       "url": "./Background/Cabin_Default (Left).png",
@@ -1167,14 +1159,6 @@
       "size": 620347
     },
     {
-      "url": "./Background/Red (Left).png",
-      "size": 494
-    },
-    {
-      "url": "./Background/Red (Right).png",
-      "size": 494
-    },
-    {
       "url": "./Background/RoseGarden_Red (Left).png",
       "size": 521272
     },
@@ -1773,14 +1757,6 @@
     {
       "url": "./Background/Volcano_default (Right).png",
       "size": 404782
-    },
-    {
-      "url": "./Background/White (Left).png",
-      "size": 494
-    },
-    {
-      "url": "./Background/White (Right).png",
-      "size": 494
     },
     {
       "url": "./Background/WildValley (Left).png",
