@@ -1,4 +1,11 @@
 const CACHE_NAME = 'trrpg-story-assets-v1';
+const ASSET_CACHE_BEHAVIOR_VERSION = 2;
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'ASSET_CACHE_PING') {
+    event.ports?.[0]?.postMessage({ type: 'ASSET_CACHE_PONG', version: ASSET_CACHE_BEHAVIOR_VERSION });
+  }
+});
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
