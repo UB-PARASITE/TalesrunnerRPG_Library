@@ -234,7 +234,7 @@ function renderCombinedBrowser(filter=''){
   const suffix=key.slice(-4),id=Number(suffix),mapped=portraitMap[String(id)]||{},override=HERO_PROFILE_ASSET_OVERRIDES[mapped.res]||{};
   return String(override.folder||mapped.res||'').toLowerCase();
  }).filter(Boolean));
- const availablePortraits=PORTRAIT_TEST_CHARACTERS.filter(folder=>!characterPortraitNames.has(folder.replace(/^(?:Old|Story)\//i,'').toLowerCase()));
+ const availablePortraits=PORTRAIT_TEST_CHARACTERS.filter(folder=>!characterPortraitNames.has(folder.toLowerCase()));
  const dynamicNames=loadedSourceBundle?.dynamicPortraits||new Set();
  const hasRootFolder=name=>PORTRAIT_TEST_CHARACTERS.some(folder=>folder.toLowerCase()===name.toLowerCase());
  const isDynamicPortrait=folder=>{
@@ -249,15 +249,15 @@ function renderCombinedBrowser(filter=''){
  const dynamicPortraits=availablePortraits.filter(isDynamicPortrait);
  const staticPortraits=availablePortraits.filter(folder=>!isDynamicPortrait(folder));
  const filtered=list=>list.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
- const buildPortraits=portraits=>body=>{
+ const buildPortraits=(portraits,staticMode)=>body=>{
   const matches=filtered(portraits),info=document.createElement('p');info.className='portrait-test-status';
   info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+portraits.length;body.append(info);
   const grid=document.createElement('div');grid.className='portrait-test-character-grid';
-  matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,true)};grid.append(b)});
+  matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,staticMode)};grid.append(b)});
   body.append(grid);
  };
- makeSection('dynamic',uiLang==='zh'?'動態立繪':'동적 일러스트',filtered(dynamicPortraits).length,buildPortraits(dynamicPortraits));
- makeSection('static',uiLang==='zh'?'靜態立繪':'정적 일러스트',filtered(staticPortraits).length,buildPortraits(staticPortraits));
+ makeSection('dynamic',uiLang==='zh'?'動態立繪':'동적 일러스트',filtered(dynamicPortraits).length,buildPortraits(dynamicPortraits,false));
+ makeSection('static',uiLang==='zh'?'靜態立繪':'정적 일러스트',filtered(staticPortraits).length,buildPortraits(staticPortraits,true));
 }
 const characterSpineCache=new Map();
 function getCharacterSpine(folder){if(!characterSpineCache.has(folder))characterSpineCache.set(folder,createSpinePortrait(folder,folder));return characterSpineCache.get(folder)};
