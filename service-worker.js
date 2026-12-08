@@ -1,5 +1,5 @@
 const CACHE_NAME = 'trrpg-story-assets-v1';
-const ASSET_CACHE_BEHAVIOR_VERSION = 2;
+const ASSET_CACHE_BEHAVIOR_VERSION = 3;
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'ASSET_CACHE_PING') {
