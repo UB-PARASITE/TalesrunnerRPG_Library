@@ -176,14 +176,24 @@ function renderCharacterBrowser(filter=''){
   const layout=document.createElement('div');layout.className='character-profile-layout';
   const portraitPanel=document.createElement('section');portraitPanel.className='character-profile-portrait';
   const portraitHeading=document.createElement('h3');portraitHeading.textContent=uiLang==='zh'?'立繪':'캐릭터 일러스트';portraitPanel.append(portraitHeading);
-  const stage=document.createElement('div');stage.className='character-profile-stage';const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',item.name+' Spine portrait');stage.append(canvas);portraitPanel.append(stage);
+  const stage=document.createElement('div');stage.className='character-profile-stage';const viewport=document.createElement('div');viewport.className='portrait-test-viewport';const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',item.name+' Spine portrait');viewport.append(canvas);stage.append(viewport);portraitPanel.append(stage);
+  const view={x:0,y:0,scale:1},pointers=new Map();let dragStart=null,pinchStart=null;
+  const clampViewScale=value=>Math.max(.25,Math.min(4,value)),viewPoint=e=>({x:e.clientX,y:e.clientY}),viewDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),viewMidpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const applyProfileView=()=>{const target=viewport.querySelector('.spine-stage');if(target)target.style.transform=`translateX(-50%) translate3d(${view.x}px,${view.y}px,0) scale(${view.scale})`};
+  viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;viewport.setPointerCapture(e.pointerId);pointers.set(e.pointerId,viewPoint(e));if(pointers.size===1){dragStart={x:e.clientX,y:e.clientY,viewX:view.x,viewY:view.y};pinchStart=null;viewport.classList.add('dragging')}else if(pointers.size===2){const pts=[...pointers.values()],mid=viewMidpoint(pts[0],pts[1]);pinchStart={distance:Math.max(1,viewDistance(pts[0],pts[1])),scale:view.scale,viewX:view.x,viewY:view.y,midX:mid.x,midY:mid.y};dragStart=null}},{passive:true});
+  viewport.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,viewPoint(e));if(pointers.size>=2&&pinchStart){const pts=[...pointers.values()],mid=viewMidpoint(pts[0],pts[1]);view.scale=clampViewScale(pinchStart.scale*viewDistance(pts[0],pts[1])/pinchStart.distance);view.x=pinchStart.viewX+mid.x-pinchStart.midX;view.y=pinchStart.viewY+mid.y-pinchStart.midY;applyProfileView()}else if(pointers.size===1&&dragStart){view.x=dragStart.viewX+e.clientX-dragStart.x;view.y=dragStart.viewY+e.clientY-dragStart.y;applyProfileView()}});
+  const endProfilePointer=e=>{pointers.delete(e.pointerId);if(pointers.size===1){const [id,p]=[...pointers.entries()][0];dragStart={x:p.x,y:p.y,viewX:view.x,viewY:view.y};pinchStart=null}else if(!pointers.size){dragStart=null;pinchStart=null;viewport.classList.remove('dragging')}else if(pointers.size>=2){const pts=[...pointers.values()],mid=viewMidpoint(pts[0],pts[1]);pinchStart={distance:Math.max(1,viewDistance(pts[0],pts[1])),scale:view.scale,viewX:view.x,viewY:view.y,midX:mid.x,midY:mid.y}}};
+  viewport.addEventListener('pointerup',endProfilePointer);viewport.addEventListener('pointercancel',endProfilePointer);viewport.addEventListener('lostpointercapture',endProfilePointer);viewport.addEventListener('wheel',e=>{e.preventDefault();view.scale=clampViewScale(view.scale*Math.exp(-e.deltaY*.0015));applyProfileView()},{passive:false});
   const portraitControls=document.createElement('div');portraitControls.className='portrait-test-controls';
-  let staticPose=false;const dynamicButton=document.createElement('button'),staticButton=document.createElement('button');dynamicButton.className='tab on';staticButton.className='tab';
+  let staticPose=false,profilePaused=false;const dynamicButton=document.createElement('button'),staticButton=document.createElement('button'),pauseButton=document.createElement('button'),resetButton=document.createElement('button');dynamicButton.className='tab on';staticButton.className='tab';pauseButton.className='tab';resetButton.className='tab';
   const syncMode=()=>{dynamicButton.classList.toggle('on',!staticPose);staticButton.classList.toggle('on',staticPose)};
-  dynamicButton.textContent=uiLang==='zh'?'動態立繪':'동적 일러스트';staticButton.textContent=uiLang==='zh'?'靜態立繪':'정적 일러스트';
-  dynamicButton.onclick=()=>{staticPose=false;heroProfileRuntime?.setPaused(false);syncMode()};
-  staticButton.onclick=()=>{staticPose=true;heroProfileRuntime?.setPaused(true);syncMode()};
-  portraitControls.append(dynamicButton,staticButton);portraitPanel.append(portraitControls);
+  const syncProfilePause=()=>{pauseButton.textContent=uiLang==='zh'?(profilePaused?'繼續':'暫停'):(profilePaused?'계속':'일시정지');pauseButton.classList.toggle('on',profilePaused)};
+  dynamicButton.textContent=uiLang==='zh'?'動態立繪':'동적 일러스트';staticButton.textContent=uiLang==='zh'?'靜態立繪':'정적 일러스트';resetButton.textContent=uiLang==='zh'?'重置位置／大小':'위치／크기 초기화';
+  dynamicButton.onclick=()=>{staticPose=false;profilePaused=false;heroProfileRuntime?.setPaused(false);syncMode();syncProfilePause()};
+  staticButton.onclick=()=>{staticPose=true;profilePaused=true;heroProfileRuntime?.setPaused(true);syncMode();syncProfilePause()};
+  pauseButton.onclick=()=>{profilePaused=!profilePaused;heroProfileRuntime?.setPaused(profilePaused);syncProfilePause()};
+  resetButton.onclick=()=>{view.x=0;view.y=0;view.scale=1;applyProfileView()};
+  syncProfilePause();portraitControls.append(dynamicButton,staticButton,pauseButton,resetButton);portraitPanel.append(portraitControls);
   const animationHeading=document.createElement('h4');animationHeading.textContent=uiLang==='zh'?'動畫清單':'애니메이션 목록';portraitPanel.append(animationHeading);
   const animationList=document.createElement('div');animationList.className='portrait-test-animation-list';portraitPanel.append(animationList);
   layout.append(portraitPanel);
@@ -194,7 +204,7 @@ function renderCharacterBrowser(filter=''){
   if(item.folder){
    const runtime=getCharacterSpine(item.folder);heroProfileRuntime=runtime;const settings=getPortraitSizeSettings(item.folder);runtime.setRenderMultiplier(settings.renderScale);runtime.mount(canvas);runtime.setPaused(false);
    const fill=()=>{if(heroProfileId!==item.id)return;const names=runtime.getAnimations();if(!names.length){if(runtime.hasFailed()){animationHeading.textContent=uiLang==='zh'?'Spine 素材載入失敗':'Spine 리소스 로드 실패';return}requestAnimationFrame(fill);return}
-    if(!animationList.childElementCount){names.forEach(name=>{const b=document.createElement('button');b.className='tab';b.textContent=/^idel$/i.test(name)?'Idle':name;b.onclick=()=>{runtime.playAnimation(name);if(staticPose)runtime.setPaused(true);animationList.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};animationList.append(b)});
+    if(!animationList.childElementCount){names.forEach(name=>{const b=document.createElement('button');b.className='tab';b.textContent=/^idel$/i.test(name)?'Idle':name;b.onclick=()=>{runtime.playAnimation(name);profilePaused=!!staticPose;runtime.setPaused(profilePaused);syncProfilePause();animationList.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};animationList.append(b)});
      const preferred=names.find(n=>/^idle$/i.test(n))||names.find(n=>/^idel$/i.test(n))||names.find(n=>/^normal$/i.test(n))||names[0],initial=[...animationList.querySelectorAll('button')].find(b=>b.textContent===(/^idel$/i.test(preferred)?'Idle':preferred));if(initial)initial.click();
     }
    };fill();
