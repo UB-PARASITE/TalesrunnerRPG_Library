@@ -67,7 +67,9 @@ function playClick() {
       bufPromise.catch(() => {});
     }
     if (ac.state === 'suspended') ac.resume();
-    const vol = (typeof masterVolume === 'number') ? masterVolume : 1;
+    const master = (typeof masterVolume === 'number') ? masterVolume : 1;
+    const effect = (typeof sfxVolume === 'number') ? sfxVolume : 1;
+    const vol = master * effect;
     if (vol <= 0) return;
     bufPromise.then(buf => {
       const src = ac.createBufferSource(), gain = ac.createGain();
