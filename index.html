@@ -246,7 +246,7 @@ function renderCombinedBrowser(filter=''){
   const suffix=key.slice(-4),id=Number(suffix),mapped=portraitMap[String(id)]||{};
   return{id,name:dict[key],full:dict['Hero_FullName_'+suffix]||'',job:dict['Hero_Class_'+suffix]||'',res:mapped.res||''};
  }).filter(item=>item.name).filter(item=>!q||[item.name,item.full,item.job].some(value=>String(value).toLowerCase().includes(q)));
- const makeSection=(key,label,count,build)=>{const d=document.createElement('details');d.className='portrait-foldout';d.open=key==='characters';const summary=document.createElement('summary');summary.textContent=label+' ('+count+')';d.append(summary);const body=document.createElement('div');body.className='portrait-foldout-body';build(body);d.append(body);m.append(d)};
+ const makeSection=(key,label,count,build)=>{const d=document.createElement('details');d.className='portrait-foldout';d.open=typeof characterFoldoutOpenState[key]==='boolean'?characterFoldoutOpenState[key]:key==='characters';d.addEventListener('toggle',()=>{characterFoldoutOpenState[key]=d.open;saveCharacterFoldoutOpenState()});const summary=document.createElement('summary');summary.textContent=label+' ('+count+')';d.append(summary);const body=document.createElement('div');body.className='portrait-foldout-body';build(body);d.append(body);m.append(d)};
  makeSection('characters',uiLang==='zh'?'角色':'인물',entries.length,body=>{
   const grid=document.createElement('div');grid.className='portrait-test-character-grid';
   entries.forEach(item=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=item.name;b.append(name);b.onclick=()=>{stopHeroProfile();heroProfileId=item.id;renderCharacterBrowser($('#q').value)};grid.append(b)});
@@ -289,6 +289,16 @@ const E={200:'😐',201:'😠',202:'😑',203:'😢',204:'😊',205:'😡',206:'
 let DB,cat=0,activeTab='home',cur=null,list=[],allStories=[],sc,stack,hist,gender=1,auto=0,skip=0,typ=null,tmr=null,total=1,read={},bgmAudio=null,bgmKey='',sfxAudios=[],homeBgmTrack='Launcher',homeAudioPending=false,homeBgmPosition=0,homeSlideTimer=null;
 try{read=JSON.parse(localStorage.getItem('rd')||'{}')}catch(e){}
 let expandedGroups={};try{expandedGroups=JSON.parse(localStorage.getItem('expandedStoryGroups')||'{}')}catch(e){}
+let characterFoldoutOpenState={characters:true,dynamic:false,static:false};
+try{
+ const savedFoldouts=JSON.parse(localStorage.getItem('characterFoldoutOpenState')||'null');
+ if(savedFoldouts&&typeof savedFoldouts==='object'){
+  for(const key of ['characters','dynamic','static'])if(typeof savedFoldouts[key]==='boolean')characterFoldoutOpenState[key]=savedFoldouts[key];
+ }
+}catch(e){}
+function saveCharacterFoldoutOpenState(){
+ try{localStorage.setItem('characterFoldoutOpenState',JSON.stringify(characterFoldoutOpenState))}catch(e){}
+}
 const strip=h=>h.replace(/<[^>]+>/g,''),hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 let masterVolume=1;try{const savedVolume=localStorage.getItem('masterVolume');if(savedVolume!==null)masterVolume=Math.max(0,Math.min(1,Number(savedVolume)||0));gender=localStorage.getItem('heroGender')==='0'?0:1;homeBgmTrack=['Launcher','Lobby','Town'].includes(localStorage.getItem('homeBgmTrack'))?localStorage.getItem('homeBgmTrack'):'Launcher'}catch(e){}
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
