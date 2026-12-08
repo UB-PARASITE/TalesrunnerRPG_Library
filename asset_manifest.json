@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "totalBytes": 1739230966,
+  "totalBytes": 1739234337,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -4805,6 +4805,14 @@
     {
       "url": "./dynamic.txt",
       "size": 621
+    },
+    {
+      "url": "./Effect/OpenEye/DialogOpenEye.json",
+      "size": 2760
+    },
+    {
+      "url": "./Effect/OpenEye/OpenEye.json",
+      "size": 611
     },
     {
       "url": "./portrait_expressions.json",
