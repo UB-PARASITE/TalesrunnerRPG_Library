@@ -12,15 +12,10 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(
-      names
-        .filter(name => name.startsWith('trrpg-story-assets-') && name !== CACHE_NAME)
-        .map(name => caches.delete(name))
-    );
-    await self.clients.claim();
-  })());
+  // Keep previously cached story assets across service-worker updates.
+  // Cache cleanup is intentionally not automatic; users may clear site data
+  // through browser settings if they explicitly want to reclaim storage.
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', event => {
