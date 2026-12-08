@@ -230,9 +230,9 @@ function renderCombinedBrowser(filter=''){
   entries.forEach(item=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=item.name;b.append(name);b.onclick=()=>{stopHeroProfile();heroProfileId=item.id;renderCharacterBrowser($('#q').value)};grid.append(b)});
   body.append(grid);
  });
- const characterPortraitNames=new Set(Object.keys(dict).filter(key=>/^Hero_Name_\\d{4}$/.test(key)).map(key=>{
+ const characterPortraitNames=new Set(Object.keys(dict).filter(key=>/^Hero_Name_\d{4}$/.test(key)).map(key=>{
   const suffix=key.slice(-4),id=Number(suffix),mapped=portraitMap[String(id)]||{},override=HERO_PROFILE_ASSET_OVERRIDES[mapped.res]||{};
-  return String(override.folder||mapped.res||'').replace(/^(?:Old|Story)\\//i,'').toLowerCase();
+  return String(override.folder||mapped.res||'').replace(/^(?:Old|Story)\//i,'').toLowerCase();
  }).filter(Boolean));
  const availablePortraits=PORTRAIT_TEST_CHARACTERS.filter(folder=>!characterPortraitNames.has(folder.replace(/^(?:Old|Story)\//i,'').toLowerCase()));
  const dynamicNames=loadedSourceBundle?.dynamicPortraits||new Set();
