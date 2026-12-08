@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "totalBytes": 1709622207,
+  "version": 3,
+  "totalBytes": 1739157767,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -2203,6 +2203,10 @@
       "size": 187341
     },
     {
+      "url": "./Character_size.txt",
+      "size": 2710
+    },
+    {
       "url": "./Characters/Aire/Aire_2.png",
       "size": 523460
     },
@@ -2675,6 +2679,30 @@
       "size": 933054
     },
     {
+      "url": "./Characters/Dobi/Dobi.atlas",
+      "size": 2001
+    },
+    {
+      "url": "./Characters/Dobi/Dobi.png",
+      "size": 167827
+    },
+    {
+      "url": "./Characters/Dobi/Dobi.skel",
+      "size": 2997
+    },
+    {
+      "url": "./Characters/DobiBoss/DobiBoss.atlas",
+      "size": 89
+    },
+    {
+      "url": "./Characters/DobiBoss/DobiBoss.png",
+      "size": 475097
+    },
+    {
+      "url": "./Characters/DobiBoss/DobiBoss.skel",
+      "size": 350
+    },
+    {
       "url": "./Characters/Drosselmeyer/Drosselmeyer_2.png",
       "size": 579738
     },
@@ -2701,6 +2729,38 @@
     {
       "url": "./Characters/Drosselmeyer/Drosselmeyer.skel",
       "size": 447963
+    },
+    {
+      "url": "./Characters/Eden/Eden_2.png",
+      "size": 429347
+    },
+    {
+      "url": "./Characters/Eden/Eden_3.png",
+      "size": 458713
+    },
+    {
+      "url": "./Characters/Eden/Eden_4.png",
+      "size": 402065
+    },
+    {
+      "url": "./Characters/Eden/Eden_5.png",
+      "size": 257869
+    },
+    {
+      "url": "./Characters/Eden/Eden_6.png",
+      "size": 90293
+    },
+    {
+      "url": "./Characters/Eden/Eden.atlas",
+      "size": 6791
+    },
+    {
+      "url": "./Characters/Eden/Eden.png",
+      "size": 794443
+    },
+    {
+      "url": "./Characters/Eden/Eden.skel",
+      "size": 469050
     },
     {
       "url": "./Characters/Efrat_Mask/Efrat_Mask_2.png",
@@ -2947,6 +3007,66 @@
       "size": 370885
     },
     {
+      "url": "./Characters/Hoseon/Hoseon_2.png",
+      "size": 473779
+    },
+    {
+      "url": "./Characters/Hoseon/Hoseon_3.png",
+      "size": 150096
+    },
+    {
+      "url": "./Characters/Hoseon/Hoseon.atlas",
+      "size": 627
+    },
+    {
+      "url": "./Characters/Hoseon/Hoseon.png",
+      "size": 599648
+    },
+    {
+      "url": "./Characters/Hoseon/Hoseon.skel",
+      "size": 817
+    },
+    {
+      "url": "./Characters/IronMask/IronMask_2.png",
+      "size": 184392
+    },
+    {
+      "url": "./Characters/IronMask/IronMask.atlas",
+      "size": 246
+    },
+    {
+      "url": "./Characters/IronMask/IronMask.png",
+      "size": 142970
+    },
+    {
+      "url": "./Characters/IronMask/IronMask.skel",
+      "size": 367
+    },
+    {
+      "url": "./Characters/IronMask2/IronMask2_2.png",
+      "size": 313271
+    },
+    {
+      "url": "./Characters/IronMask2/IronMask2_3.png",
+      "size": 303158
+    },
+    {
+      "url": "./Characters/IronMask2/IronMask2_4.png",
+      "size": 303229
+    },
+    {
+      "url": "./Characters/IronMask2/IronMask2.atlas",
+      "size": 536
+    },
+    {
+      "url": "./Characters/IronMask2/IronMask2.png",
+      "size": 483113
+    },
+    {
+      "url": "./Characters/IronMask2/IronMask2.skel",
+      "size": 1798
+    },
+    {
       "url": "./Characters/JaneDoe/JaneDoe_2.png",
       "size": 620382
     },
@@ -2969,6 +3089,42 @@
     {
       "url": "./Characters/JaneDoe/JaneDoe.skel",
       "size": 655242
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter_2.png",
+      "size": 744437
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter_3.png",
+      "size": 390784
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter_4.png",
+      "size": 273125
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter_5.png",
+      "size": 378917
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter_6.png",
+      "size": 348755
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter_7.png",
+      "size": 338531
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter.atlas",
+      "size": 5690
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter.png",
+      "size": 1044973
+    },
+    {
+      "url": "./Characters/JaneDoeHunter/JaneDoeHunter.skel",
+      "size": 387207
     },
     {
       "url": "./Characters/Jargal/Jargal_2.png",
@@ -3065,6 +3221,30 @@
     {
       "url": "./Characters/Kismet/Kismet.skel",
       "size": 610397
+    },
+    {
+      "url": "./Characters/KKobi/KKobi.atlas",
+      "size": 1035
+    },
+    {
+      "url": "./Characters/KKobi/KKobi.png",
+      "size": 126801
+    },
+    {
+      "url": "./Characters/KKobi/KKobi.skel",
+      "size": 1608
+    },
+    {
+      "url": "./Characters/KKobiBoss/KKobiBoss.atlas",
+      "size": 109
+    },
+    {
+      "url": "./Characters/KKobiBoss/KKobiBoss.png",
+      "size": 448968
+    },
+    {
+      "url": "./Characters/KKobiBoss/KKobiBoss.skel",
+      "size": 276
     },
     {
       "url": "./Characters/Lala/Lala_2.png",
@@ -3423,6 +3603,78 @@
       "size": 905136
     },
     {
+      "url": "./Characters/Npcboy1/Npcboy1.atlas",
+      "size": 189
+    },
+    {
+      "url": "./Characters/Npcboy1/Npcboy1.png",
+      "size": 160928
+    },
+    {
+      "url": "./Characters/Npcboy1/Npcboy1.skel",
+      "size": 371
+    },
+    {
+      "url": "./Characters/Npcgirl1/Npcgirl1.atlas",
+      "size": 208
+    },
+    {
+      "url": "./Characters/Npcgirl1/Npcgirl1.png",
+      "size": 134744
+    },
+    {
+      "url": "./Characters/Npcgirl1/Npcgirl1.skel",
+      "size": 372
+    },
+    {
+      "url": "./Characters/Old/JaneDoe/JaneDoe_2.png",
+      "size": 428585
+    },
+    {
+      "url": "./Characters/Old/JaneDoe/JaneDoe_3.png",
+      "size": 203354
+    },
+    {
+      "url": "./Characters/Old/JaneDoe/JaneDoe.atlas",
+      "size": 4715
+    },
+    {
+      "url": "./Characters/Old/JaneDoe/JaneDoe.png",
+      "size": 498192
+    },
+    {
+      "url": "./Characters/Old/JaneDoe/JaneDoe.skel",
+      "size": 1132792
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith_2.png",
+      "size": 751551
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith_3.png",
+      "size": 584454
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith_4.png",
+      "size": 465401
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith_5.png",
+      "size": 185023
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith.atlas",
+      "size": 8888
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith.png",
+      "size": 761831
+    },
+    {
+      "url": "./Characters/Old/Lilith/Lilith.skel",
+      "size": 1462594
+    },
+    {
       "url": "./Characters/Olivier/Olivier_2.png",
       "size": 539760
     },
@@ -3469,6 +3721,30 @@
     {
       "url": "./Characters/Ophelia/Ophelia.skel",
       "size": 685069
+    },
+    {
+      "url": "./Characters/OrientalMan/OrientalMan.atlas",
+      "size": 190
+    },
+    {
+      "url": "./Characters/OrientalMan/OrientalMan.png",
+      "size": 180092
+    },
+    {
+      "url": "./Characters/OrientalMan/OrientalMan.skel",
+      "size": 370
+    },
+    {
+      "url": "./Characters/OrientalZombie/OrientalZombie.atlas",
+      "size": 201
+    },
+    {
+      "url": "./Characters/OrientalZombie/OrientalZombie.png",
+      "size": 262727
+    },
+    {
+      "url": "./Characters/OrientalZombie/OrientalZombie.skel",
+      "size": 373
     },
     {
       "url": "./Characters/PeachCrush/PeachCrush_2.png",
@@ -3535,6 +3811,22 @@
       "size": 143780
     },
     {
+      "url": "./Characters/QueenSpade/QueenSpade_2.png",
+      "size": 46693
+    },
+    {
+      "url": "./Characters/QueenSpade/QueenSpade.atlas",
+      "size": 679
+    },
+    {
+      "url": "./Characters/QueenSpade/QueenSpade.png",
+      "size": 484169
+    },
+    {
+      "url": "./Characters/QueenSpade/QueenSpade.skel",
+      "size": 1260
+    },
+    {
       "url": "./Characters/RabbitNana/RabbitNana.atlas",
       "size": 1231
     },
@@ -3545,6 +3837,18 @@
     {
       "url": "./Characters/RabbitNana/RabbitNana.skel",
       "size": 42026
+    },
+    {
+      "url": "./Characters/RaccoonPandora/RaccoonPandora.atlas",
+      "size": 125
+    },
+    {
+      "url": "./Characters/RaccoonPandora/RaccoonPandora.png",
+      "size": 166818
+    },
+    {
+      "url": "./Characters/RaccoonPandora/RaccoonPandora.skel",
+      "size": 240
     },
     {
       "url": "./Characters/Rough/Rough_2.png",
@@ -4255,6 +4559,22 @@
       "size": 3821714
     },
     {
+      "url": "./Characters/Undine/Undine_2.png",
+      "size": 297200
+    },
+    {
+      "url": "./Characters/Undine/Undine.atlas",
+      "size": 222
+    },
+    {
+      "url": "./Characters/Undine/Undine.png",
+      "size": 297877
+    },
+    {
+      "url": "./Characters/Undine/Undine.skel",
+      "size": 321
+    },
+    {
       "url": "./Characters/Vera/Vera_2.png",
       "size": 430088
     },
@@ -4269,6 +4589,30 @@
     {
       "url": "./Characters/Vera/Vera.skel",
       "size": 658987
+    },
+    {
+      "url": "./Characters/VeraJuJu/VeraJuJu.atlas",
+      "size": 786
+    },
+    {
+      "url": "./Characters/VeraJuJu/VeraJuJu.png",
+      "size": 29928
+    },
+    {
+      "url": "./Characters/VeraJuJu/VeraJuJu.skel",
+      "size": 1586
+    },
+    {
+      "url": "./Characters/VeraWangnoon/VeraWangnoon.atlas",
+      "size": 801
+    },
+    {
+      "url": "./Characters/VeraWangnoon/VeraWangnoon.png",
+      "size": 27861
+    },
+    {
+      "url": "./Characters/VeraWangnoon/VeraWangnoon.skel",
+      "size": 1584
     },
     {
       "url": "./Characters/WitchCecilia/WitchCecilia_2.png",
@@ -4347,6 +4691,30 @@
       "size": 474903
     },
     {
+      "url": "./Characters/YanZisuka/YanZisuka_2.png",
+      "size": 490723
+    },
+    {
+      "url": "./Characters/YanZisuka/YanZisuka_3.png",
+      "size": 257612
+    },
+    {
+      "url": "./Characters/YanZisuka/YanZisuka_4.png",
+      "size": 237276
+    },
+    {
+      "url": "./Characters/YanZisuka/YanZisuka.atlas",
+      "size": 767
+    },
+    {
+      "url": "./Characters/YanZisuka/YanZisuka.png",
+      "size": 457063
+    },
+    {
+      "url": "./Characters/YanZisuka/YanZisuka.skel",
+      "size": 1027
+    },
+    {
       "url": "./Characters/Yeono/Yeono_2.png",
       "size": 941719
     },
@@ -4401,6 +4769,50 @@
     {
       "url": "./Characters/Zepeto/Zepeto.skel",
       "size": 856382
+    },
+    {
+      "url": "./ClickEffect/Audio/Click.wav",
+      "size": 42422
+    },
+    {
+      "url": "./ClickEffect/Textures/CuteStarGoldTile.png",
+      "size": 45967
+    },
+    {
+      "url": "./ClickEffect/Textures/Glow01.png",
+      "size": 15358
+    },
+    {
+      "url": "./ClickEffect/Textures/GlowRectangle.png",
+      "size": 7981
+    },
+    {
+      "url": "./ClickEffect/Textures/Pulse01.png",
+      "size": 91150
+    },
+    {
+      "url": "./ClickEffect/Textures/RectangleStar.png",
+      "size": 102804
+    },
+    {
+      "url": "./ClickEffect/Textures/Spin01Tile01.png",
+      "size": 32772
+    },
+    {
+      "url": "./ClickEffect/Textures/TrailerGold.png",
+      "size": 9689
+    },
+    {
+      "url": "./dynamic.txt",
+      "size": 621
+    },
+    {
+      "url": "./portrait_expressions.json",
+      "size": 78909
+    },
+    {
+      "url": "./portrait_spine_map.json",
+      "size": 33191
     },
     {
       "url": "./SFX/Fountain.wav",
@@ -4963,6 +5375,10 @@
       "size": 131099
     },
     {
+      "url": "./TextAsset/Text_Chapter_loc_cht.txt",
+      "size": 810
+    },
+    {
       "url": "./TextAsset/Text_Chapter_loc_kor.txt",
       "size": 919
     },
@@ -4975,8 +5391,32 @@
       "size": 17652
     },
     {
+      "url": "./TextAsset/Text_Hero_loc_cht.txt",
+      "size": 7925
+    },
+    {
       "url": "./TextAsset/Text_Hero_loc_kor.txt",
       "size": 7969
+    },
+    {
+      "url": "./TextAsset/Text_HeroEnglish_loc_cht.txt",
+      "size": 3669
+    },
+    {
+      "url": "./TextAsset/Text_HeroEnglish_loc_kor.txt",
+      "size": 3713
+    },
+    {
+      "url": "./TextAsset/Text_HeroProfile_loc_cht.txt",
+      "size": 59165
+    },
+    {
+      "url": "./TextAsset/Text_HeroProfile_loc_kor.txt",
+      "size": 59685
+    },
+    {
+      "url": "./TextAsset/Text_MainStorySet_loc_cht.txt",
+      "size": 8479
     },
     {
       "url": "./TextAsset/Text_MainStorySet_loc_kor.txt",
@@ -4991,6 +5431,10 @@
       "size": 13652
     },
     {
+      "url": "./TextAsset/Text_SubStory_loc_cht.txt",
+      "size": 723
+    },
+    {
       "url": "./TextAsset/Text_SubStory_loc_kor.txt",
       "size": 793
     },
@@ -5001,6 +5445,10 @@
     {
       "url": "./TextAsset/Text_Talk_loc_kor.txt",
       "size": 156274
+    },
+    {
+      "url": "./TextAsset/Text_Writer_loc_cht.txt",
+      "size": 24
     },
     {
       "url": "./TextAsset/Text_Writer_loc_kor.txt",
@@ -5087,40 +5535,24 @@
       "size": 18256940
     },
     {
+      "url": "./UI/LobbyLandscape_panorama_dedup.png",
+      "size": 8214572
+    },
+    {
+      "url": "./UI/Story/NoSpeakerBase.png",
+      "size": 299
+    },
+    {
+      "url": "./UI/Story/SelectStoryBase.png",
+      "size": 20128
+    },
+    {
+      "url": "./UI/Story/SpeakBase.png",
+      "size": 3979
+    },
+    {
       "url": "./UI/Town.wav",
       "size": 17257004
-    },
-    {
-      "url": "./ClickEffect/Audio/Click.wav",
-      "size": 42422
-    },
-    {
-      "url": "./ClickEffect/Textures/CuteStarGoldTile.png",
-      "size": 45967
-    },
-    {
-      "url": "./ClickEffect/Textures/Glow01.png",
-      "size": 15358
-    },
-    {
-      "url": "./ClickEffect/Textures/GlowRectangle.png",
-      "size": 7981
-    },
-    {
-      "url": "./ClickEffect/Textures/Pulse01.png",
-      "size": 91150
-    },
-    {
-      "url": "./ClickEffect/Textures/RectangleStar.png",
-      "size": 102804
-    },
-    {
-      "url": "./ClickEffect/Textures/Spin01Tile01.png",
-      "size": 32772
-    },
-    {
-      "url": "./ClickEffect/Textures/TrailerGold.png",
-      "size": 9689
     }
   ]
 }
