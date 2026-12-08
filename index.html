@@ -130,7 +130,7 @@ function renderPortraitBrowser(filter='',staticMode=portraitTestStaticMode){
  portraitTestStaticMode=!!staticMode;
  const m=$('#mn');m.innerHTML='';
  if(portraitTestFolder){
-  const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回角色列表':'← 캐릭터 목록';back.onclick=()=>{stopPortraitTest();portraitTestFolder=null;portraitTestRuntime=null;portraitTestAnimation=null;renderCombinedBrowser($('#q').value)};m.append(back);
+  const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回角色列表':'← 캐릭터 목록';back.onclick=closePortraitPreview;m.append(back);
   const folder=portraitTestFolder,title=document.createElement('h2');title.textContent=portraitLabel(folder);m.append(title);
   const stage=document.createElement('div');stage.className='portrait-test-stage';const viewport=document.createElement('div');viewport.className='portrait-test-viewport';const canvas=document.createElement('canvas');canvas.className='portrait-test-canvas';viewport.append(canvas);stage.append(viewport);m.append(stage);
   const view={x:0,y:0,scale:1},pointers=new Map();let dragStart=null,pinchStart=null;
@@ -160,7 +160,26 @@ function renderPortraitBrowser(filter='',staticMode=portraitTestStaticMode){
  const q=String(filter||'').trim().toLowerCase();
  const matches=PORTRAIT_TEST_CHARACTERS.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
  const info=document.createElement('p');info.className='portrait-test-status';info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+PORTRAIT_TEST_CHARACTERS.length;m.append(info);
- const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,portraitTestStaticMode)};grid.append(b)});m.append(grid);
+ const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;renderPortraitBrowser($('#q').value,staticMode)};grid.append(b)});m.append(grid);
+}
+
+
+function openPortraitPreview(folder,staticMode=false){
+ stopPortraitTest();
+ portraitTestFolder=String(folder||'');
+ portraitTestRuntime=null;
+ portraitTestAnimation=null;
+ portraitTestStaticMode=!!staticMode;
+ activeTab='characters';
+ renderPortraitBrowser($('#q').value,portraitTestStaticMode);
+}
+function closePortraitPreview(){
+ stopPortraitTest();
+ portraitTestFolder=null;
+ portraitTestRuntime=null;
+ portraitTestAnimation=null;
+ portraitTestStaticMode=false;
+ renderCombinedBrowser($('#q').value);
 }
 
 const HERO_PROFILE_ASSET_OVERRIDES={MingMing:{name:'Mingming',folder:'Mingming'},BigBo:{name:'Bigbo',folder:'Bigbo'},LaLa:{name:'Lala',folder:'Lala'},MeiMei:{name:'Meimei',folder:'Meimei'}};
@@ -255,7 +274,7 @@ function renderCombinedBrowser(filter=''){
   const matches=filtered(portraits),info=document.createElement('p');info.className='portrait-test-status';
   info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+portraits.length;body.append(info);
   const grid=document.createElement('div');grid.className='portrait-test-character-grid';
-  matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>{stopPortraitTest();portraitTestFolder=folder;portraitTestRuntime=null;portraitTestAnimation=null;portraitTestStaticMode=!!staticMode;renderPortraitBrowser($('#q').value,portraitTestStaticMode)};grid.append(b)});
+  matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>openPortraitPreview(folder,staticMode);grid.append(b)});
   body.append(grid);
  };
  makeSection('dynamic',uiLang==='zh'?'動態立繪':'동적 일러스트',filtered(dynamicPortraits).length,buildPortraits(dynamicPortraits,false));
