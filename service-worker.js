@@ -1,5 +1,6 @@
 const CACHE_NAME = 'trrpg-story-assets-v1';
-const ASSET_CACHE_BEHAVIOR_VERSION = 3;
+const ASSET_CACHE_BEHAVIOR_VERSION = 4;
+const FORCE_REFRESH_HEADER = 'x-trrpg-force-asset-refresh';
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'ASSET_CACHE_PING') {
@@ -25,24 +26,30 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Keep the page shell and manifest fresh. All actual story/media resources
-  // use the shared preloaded cache first, including TextAsset and story JSON.
+  // Keep the page shell and manifest fresh.
   const isAppShell =
     request.mode === 'navigate' ||
-    /\/(?:index\.html|service-worker\.js|asset_manifest\.json)$/.test(url.pathname);
+    /\\/(?:index\\.html|service-worker\\.js|asset_manifest\\.json)$/.test(url.pathname);
   if (isAppShell) return;
 
+  const forceRefresh = request.headers.get(FORCE_REFRESH_HEADER) === '1';
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
+    if (!forceRefresh) {
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached) return cached;
+    }
 
-    // No preloaded copy exists: fetch it once, then keep a local copy for
-    // subsequent use. A failed cache write must not prevent the response.
-    const response = await fetch(request);
+    // Forced refreshes bypass Cache Storage and the browser HTTP cache, then
+    // replace the existing entry under its canonical URL.
+    const networkRequest = forceRefresh
+      ? new Request(url.href, { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
+      : request;
+    const response = await fetch(networkRequest);
     if (response.ok && response.type !== 'opaque') {
       try {
-        await cache.put(request, response.clone());
+        const cacheKey = new Request(url.href, { method: 'GET' });
+        await cache.put(cacheKey, response.clone());
       } catch (error) {
         console.warn('Asset cache write failed:', url.pathname, error);
       }
