@@ -6,6 +6,10 @@ Anastasia
 Arc
 Bada
 Bigbo
+Boss/Asla
+Boss/Gomdolking
+Boss/Voltaire
+Boss/Windia
 BriarRose
 Cain
 CainDevil
