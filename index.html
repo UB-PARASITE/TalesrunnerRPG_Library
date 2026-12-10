@@ -821,6 +821,7 @@ async function preloadAssets(){
    }
   };
   await Promise.all(Array.from({length:Math.min(8,files.length)},()=>scanWorker()));
+  downloadPlan.sort((a,b)=>assetPriority(a.file.url)-assetPriority(b.file.url)||(a.file.size||0)-(b.file.size||0));
   metadata.formatVersion=1;
   metadata.manifestVersion=manifest.version;
   try{await saveAssetCacheMetadata(metadataCache,metadata)}catch(error){console.warn('Asset cache metadata migration failed:',error)}
