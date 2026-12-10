@@ -726,7 +726,7 @@ const ASSET_CACHE='trrpg-story-assets-v1';
 const ASSET_META_CACHE='trrpg-story-assets-meta-v1';
 const ASSET_META_URL=new URL('./__trrpg_asset_preload_metadata__.json',document.baseURI).href;
 async function deletePreloadedAssets(){if(!('caches'in window)){alert(uiLang==='zh'?'此瀏覽器不支援刪除預載入素材。':'이 브라우저는 미리 불러온 자료 삭제를 지원하지 않습니다.');return}
- const warning=uiLang==='zh'?'刪除後將清除目前瀏覽器中預載入的素材及版本索引。\\n若繼續閱讀劇情，所需素材仍會繼續載入。\\n\\n請輸入大寫 F 以確認刪除：':'삭제하면 현재 브라우저에 미리 저장된 자료와 버전 색인이 제거됩니다.\\n스토리를 계속 읽으면 필요한 자료는 계속 다시 불러옵니다.\\n\\n삭제를 확인하려면 대문자 F를 입력하세요:';
+ const warning=uiLang==='zh'?'刪除後將清除目前瀏覽器中預載入的素材及版本索引。\n若繼續閱讀劇情，所需素材仍會繼續載入。\n\n請輸入大寫 F 以確認刪除：':'삭제하면 현재 브라우저에 미리 저장된 자료와 버전 색인이 제거됩니다.\n스토리를 계속 읽으면 필요한 자료는 계속 다시 불러옵니다.\n\n삭제를 확인하려면 대문자 F를 입력하세요:';
  const answer=prompt(warning,'');if(answer!=='F')return;
  try{const results=await Promise.all([caches.delete(ASSET_CACHE),caches.delete(ASSET_META_CACHE)]);const deleted=results.some(Boolean);alert(uiLang==='zh'?(deleted?'已刪除預載入素材及版本索引。':'找不到預載入素材快取。'):(deleted?'미리 불러온 자료와 버전 색인을 삭제했습니다.':'삭제할 미리 불러온 자료 캐시가 없습니다.'))}
  catch(error){alert((uiLang==='zh'?'刪除失敗：':'삭제 실패: ')+String(error?.message||error))}
@@ -866,10 +866,10 @@ async function preloadAssets(){
 
   try{await saveAssetCacheMetadata(metadataCache,metadata)}catch(error){failed++;console.error('Asset cache metadata could not be saved:',error)}
   const message=t('cached',files.length,reused,downloadedFiles,fmt(downloaded),failed)
-   +(quotaHit?'\\n'+t('quota'):'')
-   +(legacyFallback?'\\n'+t('legacyVerifyFallback',legacyFallback):'')
-   +'\\n'+t('cachedHint')
-   +(persistentStorage?'':'\\n'+t('storageNotPersistent'));
+   +(quotaHit?'\n'+t('quota'):'')
+   +(legacyFallback?'\n'+t('legacyVerifyFallback',legacyFallback):'')
+   +'\n'+t('cachedHint')
+   +(persistentStorage?'':'\n'+t('storageNotPersistent'));
   button.textContent=quotaHit||failed?t('partial'):t('preloadDone');
   alert(message);
  }catch(error){
