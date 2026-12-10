@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "totalBytes": 1745389071,
+  "version": 6,
+  "totalBytes": 1745324890,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -6914,8 +6914,8 @@
     },
     {
       "url": "./TextAsset/Text_Mob_loc_kor.txt",
-      "size": 64508,
-      "sha": "d4108d657faac28f3cb2e088c3941c3cb10f2d9f"
+      "size": 327,
+      "sha": "b048c46ccb5952d4d757869d917b13d636e8993c"
     },
     {
       "url": "./TextAsset/Text_Portrait_loc_kor.txt",
