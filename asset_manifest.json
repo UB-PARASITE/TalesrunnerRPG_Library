@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "totalBytes": 1745324914,
+  "version": 8,
+  "totalBytes": 1745331681,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -6913,9 +6913,19 @@
       "sha": "d532a620244db790c499cf9c386ef7a133b47ac9"
     },
     {
+      "url": "./TextAsset/Text_Mob_loc_cht.txt",
+      "size": 343,
+      "sha": "2770eb63d6935ced71e12bb2713b7cfafcc4a28e"
+    },
+    {
       "url": "./TextAsset/Text_Mob_loc_kor.txt",
       "size": 351,
       "sha": "2d9d189435d67906054915eaad8f082db0888df2"
+    },
+    {
+      "url": "./TextAsset/Text_Portrait_loc_cht.txt",
+      "size": 6424,
+      "sha": "4760d162eb00a31517afdf663f21cba514ad7445"
     },
     {
       "url": "./TextAsset/Text_Portrait_loc_kor.txt",
