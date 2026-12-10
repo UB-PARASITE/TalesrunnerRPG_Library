@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "totalBytes": 1739234337,
+  "version": 5,
+  "totalBytes": 1745389071,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -2991,6 +2991,131 @@
       "url": "./Characters/Bigbo/Bigbo.skel",
       "size": 395912,
       "sha": "40516a60ba0bf9656b41e59f589d9e0cd587362a"
+    },
+    {
+      "url": "./Characters/Boss/Asla/Asla_2.png",
+      "size": 423365,
+      "sha": "c9c462de5dfb39c1446b2ccbcc3a5acb9ad42144"
+    },
+    {
+      "url": "./Characters/Boss/Asla/Asla_3.png",
+      "size": 275242,
+      "sha": "a6fe9149be365ad7438b76a1e79d422dc2b8275d"
+    },
+    {
+      "url": "./Characters/Boss/Asla/Asla.atlas",
+      "size": 1618,
+      "sha": "d741593a2eb862d87e332dbf8ab32c4114be80ce"
+    },
+    {
+      "url": "./Characters/Boss/Asla/Asla.png",
+      "size": 474038,
+      "sha": "a04f8158cc3833fe4b9f499f38c348137bbd099d"
+    },
+    {
+      "url": "./Characters/Boss/Asla/Asla.skel",
+      "size": 48946,
+      "sha": "6e7a1f0606e889e89c06f6097b8c2bd4b779e8a2"
+    },
+    {
+      "url": "./Characters/Boss/Gomdolking/Gomdolking_2.png",
+      "size": 419270,
+      "sha": "e44854bcdb26a3114f6259d0aa5b90c84cf804fc"
+    },
+    {
+      "url": "./Characters/Boss/Gomdolking/Gomdolking_3.png",
+      "size": 140679,
+      "sha": "9cced4ec2afc6938c93bc6326e86b9efd8c8b6b2"
+    },
+    {
+      "url": "./Characters/Boss/Gomdolking/Gomdolking.atlas",
+      "size": 2418,
+      "sha": "aeceee6766ead5385a5146361c348b96db6d2ed0"
+    },
+    {
+      "url": "./Characters/Boss/Gomdolking/Gomdolking.png",
+      "size": 484708,
+      "sha": "b2c4a585166e4564b2c97335fecb454df80716cd"
+    },
+    {
+      "url": "./Characters/Boss/Gomdolking/Gomdolking.skel",
+      "size": 45311,
+      "sha": "c48f8a962fe7e8fd8085f200dfca46f75bfd3bbb"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire_2.png",
+      "size": 292773,
+      "sha": "d1a20c406c0d4d3dec95aac8d2acf0c7d3badf8a"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire_3.png",
+      "size": 290408,
+      "sha": "efa2a4d80364a0ff271eb26012b7897d350be68b"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire_4.png",
+      "size": 341772,
+      "sha": "e4de5e9e26461e68508932f70e2842ac67c5f8b4"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire_5.png",
+      "size": 264518,
+      "sha": "b5f196f34645ff70ef0fb2ec43bc733e652b1f2a"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire.atlas",
+      "size": 3123,
+      "sha": "d72b08e751799f992a47f297ac4be891f35c07ae"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire.png",
+      "size": 363286,
+      "sha": "57cc16bdeda6577977296d1c61712a4036c6016d"
+    },
+    {
+      "url": "./Characters/Boss/Voltaire/Voltaire.skel",
+      "size": 45303,
+      "sha": "fe9c21d33e6f157a1e10fc146ec6dc994ba95afe"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia_2.png",
+      "size": 497582,
+      "sha": "fb31ea6bd1888f0ba480ff475240726f82921349"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia_3.png",
+      "size": 273159,
+      "sha": "37a370decebc0e1ee653900097ac8b5c02755d44"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia_4.png",
+      "size": 222752,
+      "sha": "ca0091d8fe28b92e2642dffece60c49c3ab87d0c"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia_5.png",
+      "size": 300388,
+      "sha": "f5e505169a0f5ae7a642273700a1b37e39128225"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia_6.png",
+      "size": 214679,
+      "sha": "ebdcfca9d652e8344328d46bd8baa60b55b3ba2f"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia.atlas",
+      "size": 9454,
+      "sha": "278595175ef80a5931973221a44883fbdda19855"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia.png",
+      "size": 489069,
+      "sha": "512342da12302ae16785716a1beab9fb0202ec83"
+    },
+    {
+      "url": "./Characters/Boss/Windia/Windia.skel",
+      "size": 230821,
+      "sha": "cb05f5fece7640707d106c9be22c9d4a3832fd4b"
     },
     {
       "url": "./Characters/BriarRose/BriarRose_2.png",
@@ -6004,8 +6129,8 @@
     },
     {
       "url": "./dynamic.txt",
-      "size": 621,
-      "sha": "692f78b3c90fc5bd7281b2f00e6dfcf966323a4b"
+      "size": 673,
+      "sha": "e7e6e8129c4ffd97f0f1e17bc11fbdc35aaaf640"
     },
     {
       "url": "./Effect/OpenEye/DialogOpenEye.json",
