@@ -29,7 +29,9 @@ self.addEventListener('fetch', event => {
   // Keep the page shell and manifest fresh.
   const isAppShell =
     request.mode === 'navigate' ||
-    /\\/(?:index\\.html|service-worker\\.js|asset_manifest\\.json)$/.test(url.pathname);
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/service-worker.js') ||
+    url.pathname.endsWith('/asset_manifest.json');
   if (isAppShell) return;
 
   const forceRefresh = request.headers.get(FORCE_REFRESH_HEADER) === '1';
