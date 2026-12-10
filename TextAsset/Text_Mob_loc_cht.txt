@@ -1,0 +1,13 @@
+Mob_Name_1057	士兵
+Mob_Name_1303	賽雷內茲
+Mob_Name_1306	春季精靈
+Mob_Name_1309	露亞．賽雷內茲
+Mob_Name_1327	伊頓
+Mob_Name_5000	伏泰爾
+Mob_Name_5003	阿斯拉
+Mob_Name_5006	溫迪亞
+Mob_Name_5009	暴力熊
+Mob_Title_5000	烈焰火龍
+Mob_Title_5003	雪山吞噬者
+Mob_Title_5006	刀刃之風
+Mob_Title_5009	世紀災難

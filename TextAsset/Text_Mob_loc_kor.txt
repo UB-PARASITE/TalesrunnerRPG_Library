@@ -3,7 +3,11 @@ Mob_Name_1303	세르네쥬
 Mob_Name_1306	봄의 정령
 Mob_Name_1309	루아 세르네쥬
 Mob_Name_1327	이든
-Mob_Name_5000	화염룡 볼테르 (쉬움)
-Mob_Name_5003	설원의 포식자 아슬라 (쉬움)
-Mob_Name_5006	칼날의 바람 윈디아 (쉬움)
-Mob_Name_5009	세기의 참사 곰돌킹 (쉬움)
+Mob_Name_5000	볼테르
+Mob_Name_5003	아슬라
+Mob_Name_5006	윈디아
+Mob_Name_5009	곰돌킹
+Mob_Title_5000	화염룡
+Mob_Title_5003	설원의 포식자
+Mob_Title_5006	칼날의 바람
+Mob_Title_5009	세기의 참사
