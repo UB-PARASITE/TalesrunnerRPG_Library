@@ -333,17 +333,6 @@ async function load(){
  try{
   await loadPortraitSizeSettings().catch(e=>{PORTRAIT_SIZE_SETTINGS=Object.create(null);console.warn('Portrait size settings unavailable; using defaults:',e)});
   const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),tx={},miss=[];
-  await Promise.all(tr.textFiles.map(async file=>{
-   file=file.replace('{lang}',tr.lang);
-   try{(await get(file,tr.textDir)).replace(/^\uFEFF/,'').split('\n').forEach(line=>{const i=line.indexOf('\t');if(i>0)tx[line.slice(0,i)]=line.slice(i+1).replace(/\r$/,'')})}
-   catch(e){miss.push(file)}
-  }));
-  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
-  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));
-  const dynamicPortraitText=await get('dynamic.txt','');
-  const dynamicPortraits=new Set(dynamicPortraitText.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(value=>value.trim().toLowerCase()).filter(Boolean));
-  const [heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor]=await Promise.all([get('Text_Hero_loc_cht.txt','TextAsset/'),get('Text_Hero_loc_kor.txt','TextAsset/'),get('Text_HeroProfile_loc_cht.txt','TextAsset/'),get('Text_HeroProfile_loc_kor.txt','TextAsset/')]);
-  const translations={};
   const translationFiles=[
    'Text_Chapter_loc_cht.txt',
    'Text_HeroEnglish_loc_cht.txt',
@@ -355,11 +344,29 @@ async function load(){
    'Text_SubStory_loc_cht.txt',
    'Text_Writer_loc_cht.txt'
   ];
-  const translationResults=await Promise.all(translationFiles.map(async name=>{
-   try{return parseTextAsset(await get(name,'TextAsset/'))}
-   catch(error){console.warn('Localization file unavailable:',name,error);return{}}
-  }));
-  translationResults.forEach(dict=>Object.entries(dict).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
+  const textAssetRequests=new Map();
+  const loadTextAsset=name=>{
+   const path=tr.textDir+name;
+   if(!textAssetRequests.has(path))textAssetRequests.set(path,get(name,tr.textDir));
+   return textAssetRequests.get(path);
+  };
+  const coreTextNames=tr.textFiles.map(file=>file.replace('{lang}',tr.lang));
+  const [coreTextContents,heroTextRaw,dynamicPortraitText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor,translationContents]=await Promise.all([
+   Promise.all(coreTextNames.map(loadTextAsset)),
+   loadTextAsset('Text_HeroEnglish_loc_kor.txt'),
+   get('dynamic.txt',''),
+   loadTextAsset('Text_Hero_loc_cht.txt'),
+   loadTextAsset('Text_Hero_loc_kor.txt'),
+   loadTextAsset('Text_HeroProfile_loc_cht.txt'),
+   loadTextAsset('Text_HeroProfile_loc_kor.txt'),
+   Promise.all(translationFiles.map(loadTextAsset))
+  ]);
+  coreTextContents.forEach(raw=>raw.replace(/^\uFEFF/,'').split('\n').forEach(line=>{const i=line.indexOf('\t');if(i>0)tx[line.slice(0,i)]=line.slice(i+1).replace(/\r$/,'')}));
+  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
+  const heroText=parseTextAsset(heroTextRaw);
+  const dynamicPortraits=new Set(dynamicPortraitText.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(value=>value.trim().toLowerCase()).filter(Boolean));
+  const translations={};
+  translationContents.forEach(raw=>Object.entries(parseTextAsset(raw)).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
   loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,dynamicPortraits,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
   renderLocalizedData();
  }catch(e){
@@ -802,7 +809,7 @@ async function preloadAssets(){
   const cache=await caches.open(ASSET_CACHE);
   const metadataCache=await caches.open(ASSET_META_CACHE);
   const metadata=await readAssetCacheMetadata(metadataCache);
-  const files=[...manifest.files].sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));
+  const files=manifest.files.filter(file=>!file.url.startsWith('./TextAsset/')).sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));
   const currentPaths=new Set(files.map(file=>file.url));
   for(const key of Object.keys(metadata.assets))if(!currentPaths.has(key))delete metadata.assets[key];
 
