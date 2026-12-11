@@ -935,7 +935,7 @@ async function pingAssetServiceWorker(worker,timeoutMs=4000){
   const channel=new MessageChannel();
   const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.port1.close();channel.port2.close();resolve(value)};
   const timer=setTimeout(()=>finish(false),timeoutMs);
-  channel.port1.onmessage=event=>finish(event.data?.type==='ASSET_CACHE_PONG'&&event.data?.version===4);
+  channel.port1.onmessage=event=>finish(event.data?.type==='ASSET_CACHE_PONG'&&event.data?.version===5);
   try{worker.postMessage({type:'ASSET_CACHE_PING'},[channel.port2])}catch(error){finish(false)}
  });
 }
