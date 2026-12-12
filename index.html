@@ -599,24 +599,46 @@ function bg(){
 
 let activeStoryPortraits=new Set();
 const retainedStoryPortraits=new Map();
+const pendingStoryPortraitDisposals=new Set();
 const STORY_PORTRAIT_RETAIN_LIMIT=6;
+let storyPortraitDisposalTimer=0;
+function scheduleStoryPortraitDisposal(){
+ if(storyPortraitDisposalTimer)return;
+ storyPortraitDisposalTimer=setTimeout(()=>{
+  storyPortraitDisposalTimer=0;
+  const portrait=pendingStoryPortraitDisposals.values().next().value;
+  if(portrait){
+   pendingStoryPortraitDisposals.delete(portrait);
+   if(!activeStoryPortraits.has(portrait)&&!retainedStoryPortraits.has(portrait))portrait.unmount();
+  }
+  if(pendingStoryPortraitDisposals.size)scheduleStoryPortraitDisposal();
+ },16);
+}
+function queueStoryPortraitDisposal(portrait){
+ portrait.suspend();
+ pendingStoryPortraitDisposals.add(portrait);
+ scheduleStoryPortraitDisposal();
+}
 function retainStoryPortrait(portrait){
  portrait.suspend();
+ pendingStoryPortraitDisposals.delete(portrait);
  retainedStoryPortraits.delete(portrait);
  retainedStoryPortraits.set(portrait,performance.now());
  while(retainedStoryPortraits.size>STORY_PORTRAIT_RETAIN_LIMIT){
   const [oldest]=retainedStoryPortraits;
   retainedStoryPortraits.delete(oldest);
-  oldest.unmount();
+  queueStoryPortraitDisposal(oldest);
  }
 }
 function releaseActiveStoryPortraits(){
- for(const portrait of activeStoryPortraits)retainStoryPortrait(portrait);
+ const active=[...activeStoryPortraits];
  activeStoryPortraits.clear();
+ active.forEach(portrait=>portrait.suspend());
+ active.forEach(retainStoryPortrait);
 }
 function rch(){const c=$('#chars');c.innerHTML='';const nextPortraits=new Set(),by={};sc.ord.forEach(i=>{const o=sc.ch[i];if(o)(by[o.p]=by[o.p]||[]).push(i)});
  for(const p in by)by[p].forEach((i,j)=>{const o=sc.ch[i],nm=DB.P[i]||'#'+i,h=hue(nm),d=document.createElement('div');d.className='ch'+(sc.spk==i?' sp':'');d.style.left=`calc(${POS[p]||'50%'} + ${(j-(by[p].length-1)/2)*(by[p].length>1?9:0)}vw + ${String(i)==='64'?180:0}px)`;
-  const isWriter=String(i)==='2000'||nm==='작가',isCecilia=String(i)==='25',isBriarRose=String(i)==='19',spineFolder=HERO_SPINE_MAP[String(i)]||PORTRAIT_SPINE_MAP[String(i)],storyFolder=STORY_PORTRAIT_SPINE_MAP[String(i)];if(isWriter||isCecilia||isBriarRose||spineFolder||storyFolder){const portraitKey=isWriter?(gender?'WriterMale':'WriterFemale'):isCecilia?'Cecilia':isBriarRose?'BriarRose':spineFolder||storyFolder,portraitSettings=getPortraitSizeSettings(portraitKey);d.classList.add('spine-ch');d.style.bottom=portraitSettings.bottom+'px';d.style.setProperty('--portrait-scale',String(portraitSettings.scale));if(sc.spk==i)d.classList.add('speaking');const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',(isWriter?(gender?'Writer Male':'Writer Female'):isCecilia?'Cecilia':isBriarRose?'BriarRose':(spineFolder||storyFolder))+' Spine animation');d.append(canvas);d.insertAdjacentHTML('beforeend',`<span class=nm>${nm}</span>`);c.append(d);const portrait=isWriter?(gender?WriterMaleSpine:WriterFemaleSpine):isCecilia?CeciliaSpine:isBriarRose?BriarRoseSpine:spineFolder?getCharacterSpine(spineFolder):getStoryCharacterSpine(storyFolder);retainedStoryPortraits.delete(portrait);portrait.setRenderMultiplier(portraitSettings.renderScale);portrait.mount(canvas);portrait.setExpression(o.e,isWriter?null:i);nextPortraits.add(portrait);return}
+  const isWriter=String(i)==='2000'||nm==='작가',isCecilia=String(i)==='25',isBriarRose=String(i)==='19',spineFolder=HERO_SPINE_MAP[String(i)]||PORTRAIT_SPINE_MAP[String(i)],storyFolder=STORY_PORTRAIT_SPINE_MAP[String(i)];if(isWriter||isCecilia||isBriarRose||spineFolder||storyFolder){const portraitKey=isWriter?(gender?'WriterMale':'WriterFemale'):isCecilia?'Cecilia':isBriarRose?'BriarRose':spineFolder||storyFolder,portraitSettings=getPortraitSizeSettings(portraitKey);d.classList.add('spine-ch');d.style.bottom=portraitSettings.bottom+'px';d.style.setProperty('--portrait-scale',String(portraitSettings.scale));if(sc.spk==i)d.classList.add('speaking');const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',(isWriter?(gender?'Writer Male':'Writer Female'):isCecilia?'Cecilia':isBriarRose?'BriarRose':(spineFolder||storyFolder))+' Spine animation');d.append(canvas);d.insertAdjacentHTML('beforeend',`<span class=nm>${nm}</span>`);c.append(d);const portrait=isWriter?(gender?WriterMaleSpine:WriterFemaleSpine):isCecilia?CeciliaSpine:isBriarRose?BriarRoseSpine:spineFolder?getCharacterSpine(spineFolder):getStoryCharacterSpine(storyFolder);pendingStoryPortraitDisposals.delete(portrait);retainedStoryPortraits.delete(portrait);portrait.setRenderMultiplier(portraitSettings.renderScale);portrait.mount(canvas);portrait.setExpression(o.e,isWriter?null:i);nextPortraits.add(portrait);return}
   d.innerHTML=`<div class=fig style="background:linear-gradient(#fff3,#0004),hsl(${h},45%,45%)"><div>${[...nm][0]}</div><div class=em>${E[o.e]||'🙂'}</div></div><span class=nm>${nm}</span>`;c.append(d)});for(const portrait of activeStoryPortraits)if(!nextPortraits.has(portrait))retainStoryPortrait(portrait);activeStoryPortraits=nextPortraits}
 
 function createSpinePortrait(name,folder,testMode=false){
@@ -741,7 +763,7 @@ function back(){if(hist.length<2)return;clearInterval(typ);typ=null;hist.pop();c
 function ex2(s){hist.push({st:stack.map(x=>[x[0],x[1]]),sc:JSON.parse(JSON.stringify(sc)),l:['T',s]});line(s)}
 function go(d){const local=list.indexOf(String(cur)),next=local+d;if(local<0||next<0||next>=list.length)return;const target=String(list[next]);cur=target;const item=allStories.find(x=>x.id===cur);if(item)$('#ttl').textContent=item.title;start()}
 $('#dlg').onclick=adv;$('#ov').onclick=adv;$('#end').onclick=e=>e.stopPropagation();$('#guideBtn').onclick=()=>{if($('#guideBtn').hidden)return;$('#guideModal').classList.add('on')};$('#guideClose').onclick=()=>$('#guideModal').classList.remove('on');$('#guideModal').onclick=e=>{if(e.target===$('#guideModal'))$('#guideModal').classList.remove('on')};
-$('#bk').onclick=()=>{clearTimeout(tmr);clearInterval(typ);typ=null;stopAudio();releaseActiveStoryPortraits();auto=skip=0;$('#pl').classList.remove('on');['b3','b4'].forEach(i=>$('#'+i).classList.remove('on'));show();playHomeBgm(homeBgmTrack,true)};
+$('#bk').onclick=()=>{clearTimeout(tmr);clearInterval(typ);typ=null;stopAudio();$('#pl').classList.remove('on');releaseActiveStoryPortraits();auto=skip=0;['b3','b4'].forEach(i=>$('#'+i).classList.remove('on'));show();playHomeBgm(homeBgmTrack,true)};
 $('#pv').onclick=()=>go(-1);$('#nxs').onclick=$('#e1').onclick=()=>go(1);$('#e2').onclick=()=>$('#bk').click();$('#b1').onclick=back;
 $('#b2').onclick=()=>{const l=$('#lg');if(l.style.display=='block')return l.style.display='none';l.innerHTML=sc.log.map(x=>`<p>${x[0]?'<b>'+(x[0]===UI.ko.choice?t('choice'):x[0])+'</b> ':''}${x[1].replace(/\n/g,' ')}</p>`).join('')||'<p>'+t('noLog')+'</p>';l.style.display='block';l.scrollTop=1e9};
 $('#b3').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);aut()};$('#b4').onclick=e=>{skip=!skip;e.target.classList.toggle('on',skip);if(skip&&typ)window._f();aut()};
