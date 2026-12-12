@@ -333,17 +333,6 @@ async function load(){
  try{
   await loadPortraitSizeSettings().catch(e=>{PORTRAIT_SIZE_SETTINGS=Object.create(null);console.warn('Portrait size settings unavailable; using defaults:',e)});
   const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),tx={},miss=[];
-  await Promise.all(tr.textFiles.map(async file=>{
-   file=file.replace('{lang}',tr.lang);
-   try{(await get(file,tr.textDir)).replace(/^\uFEFF/,'').split('\n').forEach(line=>{const i=line.indexOf('\t');if(i>0)tx[line.slice(0,i)]=line.slice(i+1).replace(/\r$/,'')})}
-   catch(e){miss.push(file)}
-  }));
-  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
-  const heroText=parseTextAsset(await get('Text_HeroEnglish_loc_kor.txt','TextAsset/'));
-  const dynamicPortraitText=await get('dynamic.txt','');
-  const dynamicPortraits=new Set(dynamicPortraitText.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(value=>value.trim().toLowerCase()).filter(Boolean));
-  const [heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor]=await Promise.all([get('Text_Hero_loc_cht.txt','TextAsset/'),get('Text_Hero_loc_kor.txt','TextAsset/'),get('Text_HeroProfile_loc_cht.txt','TextAsset/'),get('Text_HeroProfile_loc_kor.txt','TextAsset/')]);
-  const translations={};
   const translationFiles=[
    'Text_Chapter_loc_cht.txt',
    'Text_HeroEnglish_loc_cht.txt',
@@ -355,11 +344,29 @@ async function load(){
    'Text_SubStory_loc_cht.txt',
    'Text_Writer_loc_cht.txt'
   ];
-  const translationResults=await Promise.all(translationFiles.map(async name=>{
-   try{return parseTextAsset(await get(name,'TextAsset/'))}
-   catch(error){console.warn('Localization file unavailable:',name,error);return{}}
-  }));
-  translationResults.forEach(dict=>Object.entries(dict).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
+  const textAssetRequests=new Map();
+  const loadTextAsset=name=>{
+   const path=tr.textDir+name;
+   if(!textAssetRequests.has(path))textAssetRequests.set(path,get(name,tr.textDir));
+   return textAssetRequests.get(path);
+  };
+  const coreTextNames=tr.textFiles.map(file=>file.replace('{lang}',tr.lang));
+  const [coreTextContents,heroTextRaw,dynamicPortraitText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor,translationContents]=await Promise.all([
+   Promise.all(coreTextNames.map(loadTextAsset)),
+   loadTextAsset('Text_HeroEnglish_loc_kor.txt'),
+   get('dynamic.txt',''),
+   loadTextAsset('Text_Hero_loc_cht.txt'),
+   loadTextAsset('Text_Hero_loc_kor.txt'),
+   loadTextAsset('Text_HeroProfile_loc_cht.txt'),
+   loadTextAsset('Text_HeroProfile_loc_kor.txt'),
+   Promise.all(translationFiles.map(loadTextAsset))
+  ]);
+  coreTextContents.forEach(raw=>raw.replace(/^\uFEFF/,'').split('\n').forEach(line=>{const i=line.indexOf('\t');if(i>0)tx[line.slice(0,i)]=line.slice(i+1).replace(/\r$/,'')}));
+  if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
+  const heroText=parseTextAsset(heroTextRaw);
+  const dynamicPortraits=new Set(dynamicPortraitText.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(value=>value.trim().toLowerCase()).filter(Boolean));
+  const translations={};
+  translationContents.forEach(raw=>Object.entries(parseTextAsset(raw)).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
   loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,dynamicPortraits,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
   renderLocalizedData();
  }catch(e){
@@ -592,28 +599,50 @@ function bg(){
 
 let activeStoryPortraits=new Set();
 const retainedStoryPortraits=new Map();
+const pendingStoryPortraitDisposals=new Set();
 const STORY_PORTRAIT_RETAIN_LIMIT=6;
+let storyPortraitDisposalTimer=0;
+function scheduleStoryPortraitDisposal(){
+ if(storyPortraitDisposalTimer)return;
+ storyPortraitDisposalTimer=setTimeout(()=>{
+  storyPortraitDisposalTimer=0;
+  const portrait=pendingStoryPortraitDisposals.values().next().value;
+  if(portrait){
+   pendingStoryPortraitDisposals.delete(portrait);
+   if(!activeStoryPortraits.has(portrait)&&!retainedStoryPortraits.has(portrait))portrait.unmount();
+  }
+  if(pendingStoryPortraitDisposals.size)scheduleStoryPortraitDisposal();
+ },16);
+}
+function queueStoryPortraitDisposal(portrait){
+ portrait.suspend();
+ pendingStoryPortraitDisposals.add(portrait);
+ scheduleStoryPortraitDisposal();
+}
 function retainStoryPortrait(portrait){
  portrait.suspend();
+ pendingStoryPortraitDisposals.delete(portrait);
  retainedStoryPortraits.delete(portrait);
  retainedStoryPortraits.set(portrait,performance.now());
  while(retainedStoryPortraits.size>STORY_PORTRAIT_RETAIN_LIMIT){
   const [oldest]=retainedStoryPortraits;
   retainedStoryPortraits.delete(oldest);
-  oldest.unmount();
+  queueStoryPortraitDisposal(oldest);
  }
 }
 function releaseActiveStoryPortraits(){
- for(const portrait of activeStoryPortraits)retainStoryPortrait(portrait);
+ const active=[...activeStoryPortraits];
  activeStoryPortraits.clear();
+ active.forEach(portrait=>portrait.suspend());
+ active.forEach(retainStoryPortrait);
 }
 function rch(){const c=$('#chars');c.innerHTML='';const nextPortraits=new Set(),by={};sc.ord.forEach(i=>{const o=sc.ch[i];if(o)(by[o.p]=by[o.p]||[]).push(i)});
  for(const p in by)by[p].forEach((i,j)=>{const o=sc.ch[i],nm=DB.P[i]||'#'+i,h=hue(nm),d=document.createElement('div');d.className='ch'+(sc.spk==i?' sp':'');d.style.left=`calc(${POS[p]||'50%'} + ${(j-(by[p].length-1)/2)*(by[p].length>1?9:0)}vw + ${String(i)==='64'?180:0}px)`;
-  const isWriter=String(i)==='2000'||nm==='작가',isCecilia=String(i)==='25',isBriarRose=String(i)==='19',spineFolder=HERO_SPINE_MAP[String(i)]||PORTRAIT_SPINE_MAP[String(i)],storyFolder=STORY_PORTRAIT_SPINE_MAP[String(i)];if(isWriter||isCecilia||isBriarRose||spineFolder||storyFolder){const portraitKey=isWriter?(gender?'WriterMale':'WriterFemale'):isCecilia?'Cecilia':isBriarRose?'BriarRose':spineFolder||storyFolder,portraitSettings=getPortraitSizeSettings(portraitKey);d.classList.add('spine-ch');d.style.bottom=portraitSettings.bottom+'px';d.style.setProperty('--portrait-scale',String(portraitSettings.scale));if(sc.spk==i)d.classList.add('speaking');const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',(isWriter?(gender?'Writer Male':'Writer Female'):isCecilia?'Cecilia':isBriarRose?'BriarRose':(spineFolder||storyFolder))+' Spine animation');d.append(canvas);d.insertAdjacentHTML('beforeend',`<span class=nm>${nm}</span>`);c.append(d);const portrait=isWriter?(gender?WriterMaleSpine:WriterFemaleSpine):isCecilia?CeciliaSpine:isBriarRose?BriarRoseSpine:spineFolder?getCharacterSpine(spineFolder):getStoryCharacterSpine(storyFolder);retainedStoryPortraits.delete(portrait);portrait.setRenderMultiplier(portraitSettings.renderScale);portrait.mount(canvas);portrait.setExpression(o.e,isWriter?null:i);nextPortraits.add(portrait);return}
+  const isWriter=String(i)==='2000'||nm==='작가',isCecilia=String(i)==='25',isBriarRose=String(i)==='19',spineFolder=HERO_SPINE_MAP[String(i)]||PORTRAIT_SPINE_MAP[String(i)],storyFolder=STORY_PORTRAIT_SPINE_MAP[String(i)];if(isWriter||isCecilia||isBriarRose||spineFolder||storyFolder){const portraitKey=isWriter?(gender?'WriterMale':'WriterFemale'):isCecilia?'Cecilia':isBriarRose?'BriarRose':spineFolder||storyFolder,portraitSettings=getPortraitSizeSettings(portraitKey);d.classList.add('spine-ch');d.style.bottom=portraitSettings.bottom+'px';d.style.setProperty('--portrait-scale',String(portraitSettings.scale));if(sc.spk==i)d.classList.add('speaking');const canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',(isWriter?(gender?'Writer Male':'Writer Female'):isCecilia?'Cecilia':isBriarRose?'BriarRose':(spineFolder||storyFolder))+' Spine animation');d.append(canvas);d.insertAdjacentHTML('beforeend',`<span class=nm>${nm}</span>`);c.append(d);const portrait=isWriter?(gender?WriterMaleSpine:WriterFemaleSpine):isCecilia?CeciliaSpine:isBriarRose?BriarRoseSpine:spineFolder?getCharacterSpine(spineFolder):getStoryCharacterSpine(storyFolder);pendingStoryPortraitDisposals.delete(portrait);retainedStoryPortraits.delete(portrait);portrait.setRenderMultiplier(portraitSettings.renderScale);portrait.mount(canvas);portrait.setExpression(o.e,isWriter?null:i);nextPortraits.add(portrait);return}
   d.innerHTML=`<div class=fig style="background:linear-gradient(#fff3,#0004),hsl(${h},45%,45%)"><div>${[...nm][0]}</div><div class=em>${E[o.e]||'🙂'}</div></div><span class=nm>${nm}</span>`;c.append(d)});for(const portrait of activeStoryPortraits)if(!nextPortraits.has(portrait))retainStoryPortrait(portrait);activeStoryPortraits=nextPortraits}
 
 function createSpinePortrait(name,folder,testMode=false){
- let canvas=null,ctx=null,shader=null,batcher=null,skeletonRenderer=null,assetManager=null,skeleton=null,state=null,bounds=null,fixedScale=0,ready=false,loading=false,failed=false,last=0,frame=0,mounted=false,paused=false,expression=208,expressionPortraitId=null,activeExpressionAnimation=null,generation=0,renderMultiplier=1,forcedAttachments=new Map();
+ let canvas=null,ctx=null,shader=null,batcher=null,skeletonRenderer=null,assetManager=null,skeleton=null,state=null,bounds=null,fixedScale=0,ready=false,loading=false,failed=false,last=0,lastRenderedAt=0,frame=0,mounted=false,paused=false,expression=208,expressionPortraitId=null,activeExpressionAnimation=null,generation=0,renderMultiplier=1,forcedAttachments=new Map();
  const assetBase='./Characters/'+folder+'/',DISPLAY_SCALE=2;
  function mount(target){mounted=true;if(!canvas){canvas=document.createElement('canvas');canvas.className='spine-stage';canvas.setAttribute('aria-label',name+' Spine animation')}target.replaceWith(canvas);if(ready){drawOnce();return}if(loading||failed)return;loading=true;const token=++generation;
   try{ctx=new spine.ManagedWebGLRenderingContext(canvas,{alpha:true,premultipliedAlpha:true});if(!ctx.gl)throw Error('WebGL unavailable');shader=spine.Shader.newTwoColoredTextured(ctx);batcher=new spine.PolygonBatcher(ctx);skeletonRenderer=new spine.SkeletonRenderer(ctx);assetManager=new spine.AssetManager(ctx,assetBase);assetManager.loadBinary(name+'.skel');assetManager.loadTextureAtlas(name+'.atlas');poll(token)}catch(e){failed=true;loading=false;console.error(name+' Spine init failed:',e)}
@@ -621,7 +650,31 @@ function createSpinePortrait(name,folder,testMode=false){
  function poll(token){if(token!==generation)return;if(!assetManager.isLoadingComplete()){if(assetManager.hasErrors()){failed=true;loading=false;console.error(name+' Spine assets failed:',assetManager.getErrors());return}setTimeout(()=>poll(token),80);return}
   try{const atlas=assetManager.require(name+'.atlas'),loader=new spine.SkeletonBinary(new spine.AtlasAttachmentLoader(atlas));loader.scale=1;const data=loader.readSkeletonData(assetManager.require(name+'.skel'));skeleton=new spine.Skeleton(data);if(name==='Efrat_Mask'){skeleton.setSkinByName('Mask');skeleton.setSlotsToSetupPose()}bounds=(()=>{skeleton.setToSetupPose();skeleton.updateWorldTransform();const offset=new spine.Vector2(),size=new spine.Vector2();skeleton.getBounds(offset,size,[]);return{offset,size}})();const sd=new spine.AnimationStateData(data);state=new spine.AnimationState(sd);   const names=data.animations.map(a=>a.name);const initial=names.includes('Idle')?'Idle':names.includes('Normal')?'Normal':names[0];if(initial){state.setAnimation(0,initial,true);activeExpressionAnimation=initial}ready=true;loading=false;if(!testMode)applyExpression(expression,expressionPortraitId);last=performance.now()/1000;render()}catch(e){failed=true;loading=false;console.error(name+' Spine parse failed:',e)}
  }
- function render(){if(!ready||!mounted)return;if(!canvas?.isConnected){frame=0;return}const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),isTouchDevice=window.matchMedia('(pointer: coarse)').matches,pixelRatio=Math.min((window.devicePixelRatio||1)*DISPLAY_SCALE*renderMultiplier,isTouchDevice?1.5:6);if(canvas.width!==Math.round(w*pixelRatio)||canvas.height!==Math.round(h*pixelRatio)){canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio)}const gl=ctx.gl;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const now=performance.now()/1000,delta=Math.min(.05,Math.max(0,now-last));last=now;if(!paused)state.update(delta);state.apply(skeleton);for(const entries of forcedAttachments.values())for(const entry of entries){const slot=skeleton.slots[entry.slotIndex];if(slot)slot.setAttachment(entry.attachment)}skeleton.updateWorldTransform();const cx=bounds.offset.x+bounds.size.x/2,visibleH=Math.max(1,h-(testMode?0:150)),referenceW=Math.min(window.innerWidth*1.12,800);if(!fixedScale)fixedScale=Math.min((referenceW/1.6)/Math.max(bounds.size.x,1),visibleH/Math.max(bounds.size.y,1))*(name==='Chocola'?.95:1.35);const scale=fixedScale,viewW=w/scale,viewH=h/scale,cy=bounds.offset.y+bounds.size.y/2;const mvp=new spine.Matrix4();mvp.ortho2d(cx-viewW/2,cy-viewH/2,viewW,viewH);shader.bind();shader.setUniformi(spine.Shader.SAMPLER,0);shader.setUniform4x4f(spine.Shader.MVP_MATRIX,mvp.values);batcher.begin(shader);skeletonRenderer.premultipliedAlpha=true;skeletonRenderer.draw(batcher,skeleton);batcher.end();shader.unbind();frame=requestAnimationFrame(render)}
+ function render(){
+  if(!ready||!mounted)return;
+  if(!canvas?.isConnected){frame=0;return}
+  const nowMs=performance.now();
+  if(!testMode&&nowMs-lastRenderedAt<1000/30){frame=requestAnimationFrame(render);return}
+  lastRenderedAt=nowMs;
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),isTouchDevice=window.matchMedia('(pointer: coarse)').matches;
+  const requestedPixelRatio=Math.min((window.devicePixelRatio||1)*DISPLAY_SCALE*renderMultiplier,isTouchDevice?1.5:6);
+  const activeCount=Math.max(1,activeStoryPortraits.size);
+  const budgetPixelRatio=Math.sqrt(12000000/(w*h*activeCount));
+  const pixelRatio=testMode?requestedPixelRatio:Math.max(.35,Math.min(requestedPixelRatio,budgetPixelRatio));
+  if(canvas.width!==Math.round(w*pixelRatio)||canvas.height!==Math.round(h*pixelRatio)){canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio)}
+  const gl=ctx.gl;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  const now=nowMs/1000,delta=Math.min(.05,Math.max(0,now-last));last=now;
+  if(!paused)state.update(delta);state.apply(skeleton);
+  for(const entries of forcedAttachments.values())for(const entry of entries){const slot=skeleton.slots[entry.slotIndex];if(slot)slot.setAttachment(entry.attachment)}
+  skeleton.updateWorldTransform();
+  const cx=bounds.offset.x+bounds.size.x/2,visibleH=Math.max(1,h-(testMode?0:150)),referenceW=Math.min(window.innerWidth*1.12,800);
+  if(!fixedScale)fixedScale=Math.min((referenceW/1.6)/Math.max(bounds.size.x,1),visibleH/Math.max(bounds.size.y,1))*(name==='Chocola'?.95:1.35);
+  const scale=fixedScale,viewW=w/scale,viewH=h/scale,cy=bounds.offset.y+bounds.size.y/2,mvp=new spine.Matrix4();
+  mvp.ortho2d(cx-viewW/2,cy-viewH/2,viewW,viewH);
+  shader.bind();shader.setUniformi(spine.Shader.SAMPLER,0);shader.setUniform4x4f(spine.Shader.MVP_MATRIX,mvp.values);
+  batcher.begin(shader);skeletonRenderer.premultipliedAlpha=true;skeletonRenderer.draw(batcher,skeleton);batcher.end();shader.unbind();
+  frame=requestAnimationFrame(render);
+ }
  function drawOnce(){if(ready&&mounted&&!frame)render()}
  function suspend(){mounted=false;if(frame)cancelAnimationFrame(frame);frame=0;return ready}
  function setExpression(id,portraitId=null){expression=Number(id);expressionPortraitId=portraitId==null?null:String(portraitId);if(ready){applyExpression(expression,expressionPortraitId);drawOnce()}}
@@ -734,7 +787,7 @@ function back(){if(hist.length<2)return;clearInterval(typ);typ=null;hist.pop();c
 function ex2(s){hist.push({st:stack.map(x=>[x[0],x[1]]),sc:JSON.parse(JSON.stringify(sc)),l:['T',s]});line(s)}
 function go(d){const local=list.indexOf(String(cur)),next=local+d;if(local<0||next<0||next>=list.length)return;const target=String(list[next]);cur=target;const item=allStories.find(x=>x.id===cur);if(item)$('#ttl').textContent=item.title;start()}
 $('#dlg').onclick=adv;$('#ov').onclick=adv;$('#end').onclick=e=>e.stopPropagation();$('#guideBtn').onclick=()=>{if($('#guideBtn').hidden)return;$('#guideModal').classList.add('on')};$('#guideClose').onclick=()=>$('#guideModal').classList.remove('on');$('#guideModal').onclick=e=>{if(e.target===$('#guideModal'))$('#guideModal').classList.remove('on')};
-$('#bk').onclick=()=>{clearTimeout(tmr);clearInterval(typ);typ=null;stopAudio();releaseActiveStoryPortraits();auto=skip=0;$('#pl').classList.remove('on');['b3','b4'].forEach(i=>$('#'+i).classList.remove('on'));show();playHomeBgm(homeBgmTrack,true)};
+$('#bk').onclick=()=>{$('#pl').classList.remove('on');clearTimeout(tmr);clearInterval(typ);typ=null;releaseActiveStoryPortraits();stopAudio();auto=skip=0;['b3','b4'].forEach(i=>$('#'+i).classList.remove('on'));show();playHomeBgm(homeBgmTrack,true)};
 $('#pv').onclick=()=>go(-1);$('#nxs').onclick=$('#e1').onclick=()=>go(1);$('#e2').onclick=()=>$('#bk').click();$('#b1').onclick=back;
 $('#b2').onclick=()=>{const l=$('#lg');if(l.style.display=='block')return l.style.display='none';l.innerHTML=sc.log.map(x=>`<p>${x[0]?'<b>'+(x[0]===UI.ko.choice?t('choice'):x[0])+'</b> ':''}${x[1].replace(/\n/g,' ')}</p>`).join('')||'<p>'+t('noLog')+'</p>';l.style.display='block';l.scrollTop=1e9};
 $('#b3').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);aut()};$('#b4').onclick=e=>{skip=!skip;e.target.classList.toggle('on',skip);if(skip&&typ)window._f();aut()};
@@ -802,7 +855,7 @@ async function preloadAssets(){
   const cache=await caches.open(ASSET_CACHE);
   const metadataCache=await caches.open(ASSET_META_CACHE);
   const metadata=await readAssetCacheMetadata(metadataCache);
-  const files=[...manifest.files].sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));
+  const files=manifest.files.filter(file=>!file.url.startsWith('./TextAsset/')).sort((a,b)=>assetPriority(a.url)-assetPriority(b.url)||(a.size||0)-(b.size||0));
   const currentPaths=new Set(files.map(file=>file.url));
   for(const key of Object.keys(metadata.assets))if(!currentPaths.has(key))delete metadata.assets[key];
 
@@ -928,7 +981,7 @@ async function pingAssetServiceWorker(worker,timeoutMs=4000){
   const channel=new MessageChannel();
   const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.port1.close();channel.port2.close();resolve(value)};
   const timer=setTimeout(()=>finish(false),timeoutMs);
-  channel.port1.onmessage=event=>finish(event.data?.type==='ASSET_CACHE_PONG'&&event.data?.version===4);
+  channel.port1.onmessage=event=>finish(event.data?.type==='ASSET_CACHE_PONG'&&event.data?.version===5);
   try{worker.postMessage({type:'ASSET_CACHE_PING'},[channel.port2])}catch(error){finish(false)}
  });
 }

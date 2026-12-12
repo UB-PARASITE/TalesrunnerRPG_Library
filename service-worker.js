@@ -1,5 +1,5 @@
 const CACHE_NAME = 'trrpg-story-assets-v1';
-const ASSET_CACHE_BEHAVIOR_VERSION = 4;
+const ASSET_CACHE_BEHAVIOR_VERSION = 5;
 const FORCE_REFRESH_HEADER = 'x-trrpg-force-asset-refresh';
 
 self.addEventListener('message', event => {
@@ -35,8 +35,32 @@ self.addEventListener('fetch', event => {
   if (isAppShell) return;
 
   const forceRefresh = request.headers.get(FORCE_REFRESH_HEADER) === '1';
+  const isTextAsset = url.pathname.toLowerCase().includes('/textasset/');
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+
+    // TextAsset files are required by the app at startup. Revalidate them
+    // against the server on each entry, then retain the successful response
+    // for offline fallback. They are intentionally excluded from manual preload.
+    if (isTextAsset && !forceRefresh) {
+      try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response.ok && response.type !== 'opaque') {
+          try {
+            const cacheKey = new Request(url.href, { method: 'GET' });
+            await cache.put(cacheKey, response.clone());
+          } catch (error) {
+            console.warn('TextAsset cache write failed:', url.pathname, error);
+          }
+        }
+        return response;
+      } catch (error) {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        throw error;
+      }
+    }
+
     if (!forceRefresh) {
       const cached = await cache.match(request, { ignoreSearch: true });
       if (cached) return cached;

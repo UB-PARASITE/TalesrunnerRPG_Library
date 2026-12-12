@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "totalBytes": 1745331681,
+  "version": 9,
+  "totalBytes": 1740705586,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -6853,116 +6853,6 @@
       "sha": "c8c4e6f12f90c31a1d3bb0537a3884733324c494"
     },
     {
-      "url": "./TextAsset/Text_Chapter_loc_cht.txt",
-      "size": 810,
-      "sha": "99a8d5fed288ab279131d3a6598e4e9a8decf2ab"
-    },
-    {
-      "url": "./TextAsset/Text_Chapter_loc_kor.txt",
-      "size": 931,
-      "sha": "d5b5bbe49a4cf63f3ce87cf4f66e42b56e14d793"
-    },
-    {
-      "url": "./TextAsset/Text_Dialog_loc_kor.txt",
-      "size": 4266231,
-      "sha": "e6584a055c02f0d602f9d83cd40173d7cf3a3e5f"
-    },
-    {
-      "url": "./TextAsset/Text_FriendshipStory_loc_kor.txt",
-      "size": 17652,
-      "sha": "e35ce7d476bb035f1e48538ebe4bd616689c29dc"
-    },
-    {
-      "url": "./TextAsset/Text_Hero_loc_cht.txt",
-      "size": 7925,
-      "sha": "33fefc29cb51aeff2a05523f1e19a63d52a5ce8d"
-    },
-    {
-      "url": "./TextAsset/Text_Hero_loc_kor.txt",
-      "size": 7969,
-      "sha": "4a974f18af6938477f1aa23fa70200c856098ed6"
-    },
-    {
-      "url": "./TextAsset/Text_HeroEnglish_loc_cht.txt",
-      "size": 3669,
-      "sha": "dc498eaa0b36f6e006f7bf69869d7919abb2ad6b"
-    },
-    {
-      "url": "./TextAsset/Text_HeroEnglish_loc_kor.txt",
-      "size": 3713,
-      "sha": "e2ece0c0c167d6bf9dd33090ec4434d6d4d07394"
-    },
-    {
-      "url": "./TextAsset/Text_HeroProfile_loc_cht.txt",
-      "size": 59165,
-      "sha": "4a0c3312692fb76ff03844d38df3655804e3e950"
-    },
-    {
-      "url": "./TextAsset/Text_HeroProfile_loc_kor.txt",
-      "size": 59685,
-      "sha": "08b25eba3d909ac88acb1c5fe31b14d2c2012812"
-    },
-    {
-      "url": "./TextAsset/Text_MainStorySet_loc_cht.txt",
-      "size": 8479,
-      "sha": "92b43e24a013004b84a8c56926b4cb0baa748da9"
-    },
-    {
-      "url": "./TextAsset/Text_MainStorySet_loc_kor.txt",
-      "size": 8270,
-      "sha": "d532a620244db790c499cf9c386ef7a133b47ac9"
-    },
-    {
-      "url": "./TextAsset/Text_Mob_loc_cht.txt",
-      "size": 343,
-      "sha": "2770eb63d6935ced71e12bb2713b7cfafcc4a28e"
-    },
-    {
-      "url": "./TextAsset/Text_Mob_loc_kor.txt",
-      "size": 351,
-      "sha": "2d9d189435d67906054915eaad8f082db0888df2"
-    },
-    {
-      "url": "./TextAsset/Text_Portrait_loc_cht.txt",
-      "size": 6424,
-      "sha": "4760d162eb00a31517afdf663f21cba514ad7445"
-    },
-    {
-      "url": "./TextAsset/Text_Portrait_loc_kor.txt",
-      "size": 13652,
-      "sha": "b6ea63592c90240322306c12130212d4229c2489"
-    },
-    {
-      "url": "./TextAsset/Text_SubStory_loc_cht.txt",
-      "size": 723,
-      "sha": "b3a485560eb38868850a4380d0731ec144f4f459"
-    },
-    {
-      "url": "./TextAsset/Text_SubStory_loc_kor.txt",
-      "size": 793,
-      "sha": "12bc86feb10982ee76eb781e878e821923e3b3b9"
-    },
-    {
-      "url": "./TextAsset/Text_SubStoryRead_loc_kor.txt",
-      "size": 2988,
-      "sha": "4964ba14cd1d38b11176268fe89bed843956a8eb"
-    },
-    {
-      "url": "./TextAsset/Text_Talk_loc_kor.txt",
-      "size": 156274,
-      "sha": "d68bb36cd08a38bdde8044b886c97005ceb99dd5"
-    },
-    {
-      "url": "./TextAsset/Text_Writer_loc_cht.txt",
-      "size": 24,
-      "sha": "2ec9d582633df8d4373c5f5c6118d4ab6103df53"
-    },
-    {
-      "url": "./TextAsset/Text_Writer_loc_kor.txt",
-      "size": 24,
-      "sha": "de264c069ce342e8ca8600fedf920984739a05ae"
-    },
-    {
       "url": "./UI/BgButterfly (Left).png",
       "size": 864305,
       "sha": "f983b8749ce1657a629955eead2f94fbe794cd83"
@@ -7087,5 +6977,6 @@
       "size": 17257004,
       "sha": "463b65c078377edf5be29179bafc674d9b84bbea"
     }
-  ]
+  ],
+  "fileCount": 1395
 }
