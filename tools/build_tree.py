@@ -52,6 +52,14 @@ def parse(rows,i,stop):
         elif t1 in(4,23):
             if t2==1: out.append(['F',1,key,t3])
             elif t2==2: out.append(['F',0])
+        elif t1==8:  # CenterImage: images live in CenterImage/<name>.png
+            sv=d['strValue']
+            if t2==1 and sv: out.append(['CI',sv,d['delay']])      # show image (fade seconds)
+            elif t2==2: out.append(['CX',d['delay']])               # hide image (fade seconds)
+            elif t2==5: out.append(['CQ',d['delay']])               # quake (duration seconds)
+            elif t2==6:
+                try: out.append(['CR',float(sv or 0),d['delay']])   # rotate to degrees
+                except ValueError: pass
         elif t1==7:
             if t2==1 and d['strValue']: out.append(['B',d['strValue'],d['delay']])
         elif t1==6:

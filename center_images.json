@@ -1,0 +1,387 @@
+{
+ "_note": "Names used by CenterImage \"On\" rows (type1=8,type2=1) matched case-insensitively to files in repo folder CenterImage/ (listing read from UB-PARASITE/TalesrunnerRPG_Library). Match by lowercase key; keep the file name as stored in \"file\".",
+ "images": {
+  "C05_05_Kidnap": {
+   "count": 1,
+   "file": "CenterImage/C05_05_Kidnap.png",
+   "caseDiffers": false
+  },
+  "C1_01_Cake": {
+   "count": 1,
+   "file": null,
+   "caseDiffers": false
+  },
+  "C1_01_Cookies": {
+   "count": 2,
+   "file": "CenterImage/C1_01_Cookies.png",
+   "caseDiffers": false
+  },
+  "C1_02_Cake": {
+   "count": 1,
+   "file": "CenterImage/C1_02_Cake.png",
+   "caseDiffers": false
+  },
+  "C1_03_Sign": {
+   "count": 1,
+   "file": "CenterImage/C1_03_Sign.png",
+   "caseDiffers": false
+  },
+  "C2_02_CaveOpen": {
+   "count": 1,
+   "file": "CenterImage/C2_02_CaveOpen.png",
+   "caseDiffers": false
+  },
+  "C2_03_CaveClosed": {
+   "count": 1,
+   "file": "CenterImage/C2_03_CaveClosed.png",
+   "caseDiffers": false
+  },
+  "C2_04_Sign1": {
+   "count": 2,
+   "file": "CenterImage/C2_04_Sign1.png",
+   "caseDiffers": false
+  },
+  "C2_04_Sign2": {
+   "count": 1,
+   "file": "CenterImage/C2_04_Sign2.png",
+   "caseDiffers": false
+  },
+  "C2_AliceRoseGarden": {
+   "count": 1,
+   "file": "CenterImage/C2_AliceRoseGarden.png",
+   "caseDiffers": false
+  },
+  "C3_01_Flowers": {
+   "count": 1,
+   "file": "CenterImage/C3_01_Flowers.png",
+   "caseDiffers": false
+  },
+  "C3_02_Hammer1": {
+   "count": 7,
+   "file": "CenterImage/C3_02_Hammer1.png",
+   "caseDiffers": false
+  },
+  "C3_03_Hammer2": {
+   "count": 2,
+   "file": "CenterImage/C3_03_Hammer2.png",
+   "caseDiffers": false
+  },
+  "C3_04_Onepiece": {
+   "count": 1,
+   "file": "CenterImage/C3_04_Onepiece.png",
+   "caseDiffers": false
+  },
+  "C3_05_Masterkey": {
+   "count": 1,
+   "file": "CenterImage/C3_05_Masterkey.png",
+   "caseDiffers": false
+  },
+  "C4_01_Wheel": {
+   "count": 4,
+   "file": "CenterImage/C4_01_Wheel.png",
+   "caseDiffers": false
+  },
+  "C4_02_Compass": {
+   "count": 2,
+   "file": "CenterImage/C4_02_Compass.png",
+   "caseDiffers": false
+  },
+  "C4_03_Cartoon": {
+   "count": 1,
+   "file": "CenterImage/C4_03_Cartoon.png",
+   "caseDiffers": false
+  },
+  "C4_05_Mace1": {
+   "count": 10,
+   "file": "CenterImage/C4_05_Mace1.png",
+   "caseDiffers": false
+  },
+  "C4_05_Mace2": {
+   "count": 10,
+   "file": "CenterImage/C4_05_Mace2.png",
+   "caseDiffers": false
+  },
+  "C4_06_Diary": {
+   "count": 5,
+   "file": "CenterImage/C4_06_Diary.png",
+   "caseDiffers": false
+  },
+  "C5_01_Necklace": {
+   "count": 3,
+   "file": "CenterImage/C5_01_Necklace.png",
+   "caseDiffers": false
+  },
+  "C5_02_SleepingHerb": {
+   "count": 2,
+   "file": "CenterImage/C5_02_SleepingHerb.png",
+   "caseDiffers": false
+  },
+  "C5_03_Bread": {
+   "count": 6,
+   "file": "CenterImage/C5_03_Bread.png",
+   "caseDiffers": false
+  },
+  "C5_04_Squirell": {
+   "count": 1,
+   "file": "CenterImage/C5_04_Squirell.png",
+   "caseDiffers": false
+  },
+  "C5_05_Sign": {
+   "count": 1,
+   "file": "CenterImage/C5_05_Sign.png",
+   "caseDiffers": false
+  },
+  "C6_01_RiceBall": {
+   "count": 1,
+   "file": "CenterImage/C6_01_RiceBall.png",
+   "caseDiffers": false
+  },
+  "C6_02_ArmModel": {
+   "count": 1,
+   "file": "CenterImage/C6_02_ArmModel.png",
+   "caseDiffers": false
+  },
+  "C6_03_Stationery": {
+   "count": 1,
+   "file": "CenterImage/C6_03_Stationery.png",
+   "caseDiffers": false
+  },
+  "C6_04_Kitchen": {
+   "count": 1,
+   "file": "CenterImage/C6_04_Kitchen.png",
+   "caseDiffers": false
+  },
+  "C6_05_Fireworks": {
+   "count": 1,
+   "file": "CenterImage/C6_05_Fireworks.png",
+   "caseDiffers": false
+  },
+  "C7_01_Wanted": {
+   "count": 1,
+   "file": "CenterImage/C7_01_Wanted.png",
+   "caseDiffers": false
+  },
+  "C7_02_Shoes": {
+   "count": 2,
+   "file": "CenterImage/C7_02_Shoes.png",
+   "caseDiffers": false
+  },
+  "C7_02_shoes": {
+   "count": 1,
+   "file": "CenterImage/C7_02_Shoes.png",
+   "caseDiffers": true
+  },
+  "C7_03_Necklace": {
+   "count": 1,
+   "file": "CenterImage/C7_03_Necklace.png",
+   "caseDiffers": false
+  },
+  "C7_04_Dagger": {
+   "count": 3,
+   "file": "CenterImage/C7_04_Dagger.png",
+   "caseDiffers": false
+  },
+  "C8_01_Rumor": {
+   "count": 1,
+   "file": "CenterImage/C8_01_Rumor.png",
+   "caseDiffers": false
+  },
+  "C8_02_WateringCan": {
+   "count": 2,
+   "file": "CenterImage/C8_02_WateringCan.png",
+   "caseDiffers": false
+  },
+  "C8_03_LetherBag": {
+   "count": 7,
+   "file": "CenterImage/C8_03_LetherBag.png",
+   "caseDiffers": false
+  },
+  "C8_04_LenternOff": {
+   "count": 3,
+   "file": "CenterImage/C8_04_LenternOff.png",
+   "caseDiffers": false
+  },
+  "C8_05_LenternOn": {
+   "count": 2,
+   "file": "CenterImage/C8_05_LenternOn.png",
+   "caseDiffers": false
+  },
+  "C9_01_FireFlower": {
+   "count": 2,
+   "file": "CenterImage/C9_01_FireFlower.png",
+   "caseDiffers": false
+  },
+  "C9_02_WishStone": {
+   "count": 3,
+   "file": "CenterImage/C9_02_WishStone.png",
+   "caseDiffers": false
+  },
+  "E01_01_G3": {
+   "count": 1,
+   "file": "CenterImage/E01_01_G3.png",
+   "caseDiffers": false
+  },
+  "F004_02_Invitation": {
+   "count": 1,
+   "file": "CenterImage/F004_02_Invitation.png",
+   "caseDiffers": false
+  },
+  "F004_03_Teabag": {
+   "count": 1,
+   "file": "CenterImage/F004_03_Teabag.png",
+   "caseDiffers": false
+  },
+  "F00_01_Band": {
+   "count": 1,
+   "file": "CenterImage/F00_01_Band.png",
+   "caseDiffers": false
+  },
+  "F018_01_Locket": {
+   "count": 2,
+   "file": "CenterImage/F018_01_Locket.png",
+   "caseDiffers": false
+  },
+  "F01_01_Symbol": {
+   "count": 2,
+   "file": "CenterImage/F01_01_Symbol.png",
+   "caseDiffers": false
+  },
+  "F021_01_Dessert": {
+   "count": 1,
+   "file": "CenterImage/F021_01_Dessert.png",
+   "caseDiffers": false
+  },
+  "F021_02_Dessert": {
+   "count": 1,
+   "file": "CenterImage/F021_02_Dessert.png",
+   "caseDiffers": false
+  },
+  "F022_01_Destroyed": {
+   "count": 1,
+   "file": "CenterImage/F022_01_Destroyed.png",
+   "caseDiffers": false
+  },
+  "F026_01_FishBun": {
+   "count": 1,
+   "file": "CenterImage/F026_01_FishBun.png",
+   "caseDiffers": false
+  },
+  "F026_02_FishBunHead": {
+   "count": 1,
+   "file": "CenterImage/F026_02_FishBunHead.png",
+   "caseDiffers": false
+  },
+  "F026_03_FishBunChest": {
+   "count": 1,
+   "file": "CenterImage/F026_03_FishBunChest.png",
+   "caseDiffers": false
+  },
+  "F026_04_FishBunTail": {
+   "count": 1,
+   "file": "CenterImage/F026_04_FishBunTail.png",
+   "caseDiffers": false
+  },
+  "F028_01_Pillow": {
+   "count": 1,
+   "file": "CenterImage/F028_01_Pillow.png",
+   "caseDiffers": false
+  },
+  "F033_01_Fiqure": {
+   "count": 1,
+   "file": "CenterImage/F033_01_Fiqure.png",
+   "caseDiffers": false
+  },
+  "F042_01_Mushroom": {
+   "count": 1,
+   "file": "CenterImage/F042_01_Mushroom.png",
+   "caseDiffers": false
+  },
+  "F042_02_DogGum": {
+   "count": 2,
+   "file": "CenterImage/F042_02_DogGum.png",
+   "caseDiffers": false
+  },
+  "F16_01_Grave": {
+   "count": 1,
+   "file": "CenterImage/F16_01_Grave.png",
+   "caseDiffers": false
+  },
+  "F18_01_Bear": {
+   "count": 1,
+   "file": "CenterImage/F18_01_Bear.png",
+   "caseDiffers": false
+  },
+  "F18_02_Vipticket": {
+   "count": 1,
+   "file": "CenterImage/F18_02_Vipticket.png",
+   "caseDiffers": false
+  },
+  "F22_01_Ticket": {
+   "count": 1,
+   "file": "CenterImage/F22_01_Ticket.png",
+   "caseDiffers": false
+  },
+  "F40_01_Photo": {
+   "count": 1,
+   "file": "CenterImage/F40_01_Photo.png",
+   "caseDiffers": false
+  },
+  "F40_02_Pen": {
+   "count": 1,
+   "file": "CenterImage/F40_02_Pen.png",
+   "caseDiffers": false
+  },
+  "F51_01_Behind": {
+   "count": 1,
+   "file": "CenterImage/F51_01_Behind.png",
+   "caseDiffers": false
+  },
+  "F54_01_Can": {
+   "count": 1,
+   "file": "CenterImage/F54_01_Can.png",
+   "caseDiffers": false
+  },
+  "F54_02_Catphoto": {
+   "count": 1,
+   "file": "CenterImage/F54_02_Catphoto.png",
+   "caseDiffers": false
+  },
+  "F54_03_Catphoto": {
+   "count": 1,
+   "file": "CenterImage/F54_03_Catphoto.png",
+   "caseDiffers": false
+  },
+  "F55_01_paperboat": {
+   "count": 1,
+   "file": "CenterImage/F55_01_paperboat.png",
+   "caseDiffers": false
+  },
+  "F60_01_Feather": {
+   "count": 1,
+   "file": "CenterImage/F60_01_Feather.png",
+   "caseDiffers": false
+  },
+  "S03_01_Card": {
+   "count": 1,
+   "file": "CenterImage/S03_01_Card.png",
+   "caseDiffers": false
+  },
+  "S03_02_PandoraBox": {
+   "count": 3,
+   "file": "CenterImage/S03_02_PandoraBox.png",
+   "caseDiffers": false
+  },
+  "S03_03_StarCandy": {
+   "count": 1,
+   "file": "CenterImage/S03_03_StarCandy.png",
+   "caseDiffers": false
+  }
+ },
+ "usedButMissingInRepo": [
+  "C1_01_Cake"
+ ],
+ "inRepoButUnused": [
+  "F004_01_Sign",
+  "F012_01_Fan"
+ ]
+}
