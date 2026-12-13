@@ -593,7 +593,7 @@ function renderCenterImage(fadeSeconds=0){
  image.style.opacity=fade>0?'0':'1';
  image.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
  image.onerror=()=>{if(revision===centerImageRevision)console.warn('Center image failed to load:',image.src)};
- image.onload=()=>{if(revision!==centerImageRevision||sc?.centerImage?.name!==state.name)return;image.style.opacity='1'};
+ image.onload=()=>{if(revision!==centerImageRevision||sc?.centerImage?.name!==state.name)return;void image.offsetWidth;image.style.opacity='1'};
  layer.append(image);
  image.src='./'+resolveCenterImageFile(state.name).split('/').map(encodeURIComponent).join('/');
 }
