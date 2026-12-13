@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "totalBytes": 1750369742,
+  "version": 12,
+  "totalBytes": 1762921094,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -7371,7 +7371,17 @@
       "url": "./CenterImage/S03_03_StarCandy.png",
       "size": 75734,
       "sha": "a866f4122212f334f09d8b99fc7a98c42f1b0a9f"
+    },
+    {
+      "url": "./Font/경기천년제목OTF Medium.otf",
+      "size": 1112000,
+      "sha": "dfa79fe7fe0731debbbcdf6aecc62d407e947396"
+    },
+    {
+      "url": "./Font/FZCuYuan.ttC",
+      "size": 11439352,
+      "sha": "10b66a4edb4edf655ac227d8808a0237d42c2fdd"
     }
   ],
-  "fileCount": 1474
+  "fileCount": 1476
 }
