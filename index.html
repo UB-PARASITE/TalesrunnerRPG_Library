@@ -1300,23 +1300,20 @@ async function prepareAssetServiceWorker(){
  }
 }
 async function startApplication(){
- const cacheReady=await prepareAssetServiceWorker();
+ // Do not let a stalled Service Worker registration/activation block the story UI.
+ // The application can still load online; preloading remains unavailable until a controller exists.
+ let cacheReady=false;
+ try{
+  cacheReady=await Promise.race([
+   prepareAssetServiceWorker(),
+   new Promise(resolve=>setTimeout(()=>resolve(false),15000))
+  ]);
+ }catch(error){console.warn('Asset cache startup failed; continuing with network loading:',error)}
  applyLanguage();setHeroGender(gender);
- if(!cacheReady){
-  const main=$('#mn');main.innerHTML='';
-  const message=document.createElement('p');
-  message.textContent=uiLang==='zh'
-   ?'無法確認素材快取服務已啟動。為避免繞過已預載入的素材，已暫停載入。請重新整理頁面後再試。'
-   :'리소스 캐시 서비스가 활성화되었는지 확인할 수 없습니다. 미리 불러온 자료를 우회하지 않도록 로드를 중단했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.';
-  const retry=document.createElement('button');retry.className='tab';
-  retry.textContent=uiLang==='zh'?'重新載入':'새로고침';
-  retry.onclick=()=>location.reload();
-  main.append(message,retry);
-  return;
- }
+ if(!cacheReady)console.warn('Asset cache service is not ready; continuing with normal network requests.');
  setSiteBackground((()=>{try{return localStorage.getItem('siteBackgroundMode')||'library'}catch(e){return'library'}})());
  playHomeBgm(homeBgmTrack);load();
- // Load click FX only after the cache-first worker has been positively verified.
+ // Load click FX after startup; the story UI must not depend on this optional script.
  const clickEffect=document.createElement('script');clickEffect.src='./click-effect.js';clickEffect.async=false;document.body.append(clickEffect);
 }
 startApplication();
