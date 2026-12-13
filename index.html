@@ -73,8 +73,8 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #bg .bg-image-layer>img{position:relative;z-index:1;display:block;flex:none;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain}
 #bg .bg-solid-layer{position:absolute;inset:0;pointer-events:none}
 #bg .bg-spine-layer canvas{display:block;width:100%;height:100%}#im{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}#im img{display:block;max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;transform:scale(.75);transform-origin:bottom center}
-#ci{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;isolation:isolate}
-#ci img{position:absolute;left:50%;top:50%;display:block;width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;will-change:transform,opacity;pointer-events:none}
+#ci{position:absolute;inset:0;z-index:2.5;display:block;visibility:visible;overflow:hidden;pointer-events:none;isolation:isolate}
+#ci img{position:absolute;left:50%;top:50%;z-index:1;display:block;width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;will-change:transform,opacity;visibility:visible;pointer-events:none}
 @keyframes centerQuake{0%,100%{transform:translate3d(0,0,0)}12%{transform:translate3d(-6px,3px,0)}24%{transform:translate3d(5px,-4px,0)}36%{transform:translate3d(-5px,-2px,0)}48%{transform:translate3d(6px,4px,0)}60%{transform:translate3d(-4px,3px,0)}72%{transform:translate3d(3px,-3px,0)}84%{transform:translate3d(-2px,2px,0)}}
 
 body{background:transparent}
@@ -647,7 +647,8 @@ function renderCenterImage(fadeSeconds=0){
  layer.replaceChildren();
  if(!state?.name)return;
  const fade=centerEffectSeconds(fadeSeconds),angle=Number.isFinite(Number(state.angle))?Number(state.angle):0;
- const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';image.style.position='absolute';image.style.left='50%';image.style.top='50%';image.style.width='82%';image.style.height='82%';image.style.maxWidth='none';image.style.maxHeight='none';image.style.objectFit='contain';
+ layer.style.display='block';layer.style.visibility='visible';
+ const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';image.style.position='absolute';image.style.left='50%';image.style.top='50%';image.style.width='auto';image.style.height='auto';image.style.maxWidth='82%';image.style.maxHeight='82%';image.style.objectFit='contain';image.style.display='block';image.style.visibility='visible';image.style.zIndex='1';
  image.style.transition='opacity '+fade+'s ease, transform 0.3s ease';
  image.style.opacity=fade>0?'0':'1';
  image.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
