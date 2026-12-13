@@ -652,7 +652,7 @@ function renderCenterImage(fadeSeconds=0){
  layer.style.display='block';layer.style.visibility='visible';
  const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';image.style.position='absolute';image.style.left='50%';image.style.top='50%';image.style.width='auto';image.style.height='auto';image.style.maxWidth='82%';image.style.maxHeight='82%';image.style.objectFit='contain';image.style.display='block';image.style.visibility='visible';image.style.zIndex='1';
  image.style.transition='transform 0.3s ease';
- image.style.opacity=fade>0?'0':'1';
+ image.style.opacity='1';
  image.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
  image.onerror=()=>{if(revision===centerImageRevision)console.warn('Center image failed to load:',image.src)};
  image.onload=()=>{if(revision!==centerImageRevision||sc?.centerImage?.name!==state.name)return;if(fade>0){image.style.opacity='1';image.style.animation='centerImageFadeIn '+fade+'s ease-out both'}else{image.style.opacity='1'}};
