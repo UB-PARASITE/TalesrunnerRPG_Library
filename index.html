@@ -77,6 +77,10 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #ci img{position:absolute;left:50%;top:50%;display:block;width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;will-change:transform,opacity;pointer-events:none}
 @keyframes centerQuake{0%,100%{transform:translate3d(0,0,0)}12%{transform:translate3d(-6px,3px,0)}24%{transform:translate3d(5px,-4px,0)}36%{transform:translate3d(-5px,-2px,0)}48%{transform:translate3d(6px,4px,0)}60%{transform:translate3d(-4px,3px,0)}72%{transform:translate3d(3px,-3px,0)}84%{transform:translate3d(-2px,2px,0)}}
 
+@font-face{font-family:"TalesRunnerKorean";src:url("./Font/%EA%B2%BD%EA%B8%B0%EC%B2%9C%EB%85%84%EC%A0%9C%EB%AA%A9OTF%20Medium.otf") format("opentype");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"TalesRunnerChinese";src:url("./Font/FZCuYuan.ttC") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+html[lang="ko"] body{font-family:"TalesRunnerKorean",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+html[lang="zh-Hant"] body{font-family:"TalesRunnerChinese",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans TC","Microsoft JhengHei",sans-serif}
 body{background:transparent}
 #siteBg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#17151d;pointer-events:none}
 .site-library-pair{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;width:max-content;height:100%;align-items:center;justify-content:center;gap:0}
