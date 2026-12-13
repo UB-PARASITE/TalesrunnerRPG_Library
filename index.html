@@ -74,7 +74,7 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #bg .bg-solid-layer{position:absolute;inset:0;pointer-events:none}
 #bg .bg-spine-layer canvas{display:block;width:100%;height:100%}#im{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}#im img{display:block;max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;transform:scale(.75);transform-origin:bottom center}
 #ci{position:absolute;inset:0;z-index:2.5;display:block;visibility:visible;overflow:hidden;pointer-events:none;isolation:isolate}
-#ci img{position:absolute;left:50%;top:45%;z-index:1;display:block;width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain;transform:translate(-50%,-50%) scale(.75);transform-origin:center center;will-change:transform,opacity;visibility:visible;pointer-events:none}
+#ci img{position:absolute;left:50%;top:45%;z-index:1;display:block;width:auto;height:auto;max-width:61.5%;max-height:61.5%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;will-change:transform,opacity;visibility:visible;pointer-events:none}
 @keyframes centerImageFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes centerQuake{0%,100%{transform:translate3d(0,0,0)}12%{transform:translate3d(-6px,3px,0)}24%{transform:translate3d(5px,-4px,0)}36%{transform:translate3d(-5px,-2px,0)}48%{transform:translate3d(6px,4px,0)}60%{transform:translate3d(-4px,3px,0)}72%{transform:translate3d(3px,-3px,0)}84%{transform:translate3d(-2px,2px,0)}}
 
@@ -650,10 +650,10 @@ function renderCenterImage(fadeSeconds=0){
  if(!state?.name)return;
  const fade=centerEffectSeconds(fadeSeconds),angle=Number.isFinite(Number(state.angle))?Number(state.angle):0;
  layer.style.display='block';layer.style.visibility='visible';
- const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';image.style.position='absolute';image.style.left='50%';image.style.top='45%';image.style.width='auto';image.style.height='auto';image.style.maxWidth='82%';image.style.maxHeight='82%';image.style.objectFit='contain';image.style.display='block';image.style.visibility='visible';image.style.zIndex='1';
+ const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';image.style.position='absolute';image.style.left='50%';image.style.top='45%';image.style.width='auto';image.style.height='auto';image.style.maxWidth='61.5%';image.style.maxHeight='61.5%';image.style.objectFit='contain';image.style.display='block';image.style.visibility='visible';image.style.zIndex='1';
  image.style.transition='transform 0.3s ease';
  image.style.opacity='1';
- image.style.transform='translate(-50%,-50%) scale(.75) rotate('+angle+'deg)';
+ image.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
  image.onerror=()=>{if(revision===centerImageRevision)console.warn('Center image failed to load:',image.src)};
  image.onload=()=>{if(revision!==centerImageRevision||sc?.centerImage?.name!==state.name)return;if(fade>0){image.style.opacity='1';image.style.animation='centerImageFadeIn '+fade+'s ease-out both'}else{image.style.opacity='1'}};
  layer.append(image);
