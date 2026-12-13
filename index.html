@@ -63,7 +63,7 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #end button{background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:8px 18px}
 #volctl{display:flex;align-items:center;gap:5px;background:#ffffff1f;border-radius:8px;padding:2px 7px;color:#fff;font-size:12px;white-space:nowrap}#vol{width:82px;accent-color:var(--ac);cursor:pointer}#preload:disabled{opacity:.65;cursor:wait}
 .portrait-test-character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}.character-profile-layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(320px,1fr);gap:12px;width:100%;margin-top:12px;align-items:start}.character-profile-portrait,.character-profile-info{min-width:0;box-sizing:border-box;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px}.character-profile-portrait h3{margin:0 0 10px}.character-profile-portrait h4{margin:14px 0 8px}.character-profile-stage{position:relative;height:min(62vh,620px);min-height:340px;background:radial-gradient(ellipse at center,#393545,#111);border-radius:10px;overflow:hidden}.character-profile-stage .spine-stage{position:absolute;inset:0;width:100%;height:100%;display:block}.character-profile-info{width:100%;box-sizing:border-box;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;min-height:220px}@media(max-width:760px){.character-profile-layout{grid-template-columns:1fr}.character-profile-stage{height:480px;min-height:320px}}.portrait-foldout{margin-bottom:10px}.portrait-foldout-body{padding:0 12px 12px}.character-profile-info h2{margin:0 0 4px;font-size:clamp(22px,3vw,30px)}.character-profile-fullname{color:var(--mu);margin-bottom:16px}.character-profile-field{margin:12px 0}.character-profile-field b{display:block;color:var(--mu);font-size:13px;margin-bottom:3px}.character-profile-story{white-space:pre-line;line-height:1.85;overflow-wrap:anywhere}.character-profile-status{color:var(--mu);font-size:13px;margin-top:8px}
-.portrait-test-stage{position:relative;isolation:isolate;contain:layout paint;width:100%;height:min(62vh,620px);min-height:340px;box-sizing:border-box;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
+.portrait-test-stage{position:relative;isolation:isolate;contain:layout paint;width:100%;height:min(62vh,620px);min-height:340px;box-sizing:border-box;background:radial-gradient(ellipse at center,#393545,#111);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0}.portrait-test-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}.portrait-test-viewport.dragging{cursor:grabbing}.portrait-test-canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:center center;will-change:transform}.portrait-test-stage .spine-stage{position:absolute;left:50%;bottom:-1100px;width:min(168vw,1200px);height:calc(120% + 1440px);display:block;transform-origin:center center;will-change:transform;pointer-events:none}.portrait-test-status{color:var(--mu);font-size:13px}.chapter10-static-preview img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.portrait-test-controls,.portrait-test-animation-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.portrait-test-animation-list .tab{border-radius:8px}.portrait-test-animation-list .tab.on{background:var(--ac);color:var(--ac2)}
 
 #bg{display:block}
 #bg .bg-image-layer,#bg .bg-spine-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -126,6 +126,7 @@ const CATEGORY_LABELS={main:'main',sub:'sub',fr:'affinity',bd:'birthday',etc:'ot
 const categoryName=c=>CATEGORY_LABELS[c.k]?t(CATEGORY_LABELS[c.k]):c.n;
 const HERO_SPINE_MAP={"0":"Chowon","1":"Helya","2":"Luna","3":"Ellin","4":"QueenHeart","5":"Mingming","6":"Alice","7":"Bigbo","8":"Lala","9":"Elims","10":"JaneDoeHunter","11":"Pinocchio","12":"Lina","13":"Scarlet","14":"Gretel","15":"Chocola","16":"Hansel","17":"CheshireCat","18":"Flare","19":"BriarRose","20":"Malfi","21":"Zepeto","22":"DnD","23":"Sasha","24":"Drosselmeyer","25":"Cecilia","26":"Marie","27":"Dieter","28":"Aire","29":"Florence","30":"Vera","31":"Kismet","32":"WitchCecilia","33":"Haru","34":"Kai","35":"Lucian","36":"Leila","37":"Maximilien","38":"Olivier","39":"Ophelia","40":"Anastasia","41":"PeachCrush","42":"Jargal","43":"JaneDoe","44":"Saya","45":"Bada","46":"Lilith","47":"Arc","48":"Monica","49":"Meimei","50":"Harang","51":"Clode","52":"Rough","53":"Cain","54":"Miho","55":"Larissa","56":"Ameli","57":"Yeono","58":"Mikhail","59":"Siho","60":"Saladin","61":"Sherazard","62":"Chrystian","63":"Joan","64":"CainDevil","65":"Sophie","66":"Tabris","67":"Tina"},PORTRAIT_SPINE_MAP={"1327":"Eden","3000":"Lala","3002":"Efrat_Mask","3010":"QueenSpade","3023":"Pinocchio","3024":"Pinocchio","3043":"Jargal","3046":"Drosselmeyer","3047":"Dieter","3048":"Marie","3059":"Efrat","3061":"Aire","3083":"Florence","3124":"CainDevil","3126":"Efrat","3127":"Haru","3133":"Npcgirl1","3134":"VeraJuJu","3135":"VeraJuJu","3136":"VeraWangnoon","3139":"Npcgirl1","3140":"Npcboy1","3141":"Npcgirl1","3142":"Npcboy1","3147":"Dobi","3148":"KKobi","3152":"OrientalMan","3153":"OrientalZombie","3154":"OrientalZombie","3155":"OrientalZombie","3157":"OrientalMan","3158":"DobiBoss","3159":"KKobiBoss","3161":"Meimei","3167":"Hoseon","3168":"Undine","3169":"Undine","3172":"CheonNyeonHo","3174":"RaccoonPandora","3175":"RaccoonPandora","3180":"YanZisuka","3182":"IronMask","3187":"IronMask2","3192":"Sophie","3193":"RabbitNana","3196":"Tabris"},STORY_PORTRAIT_SPINE_MAP={"1057":"SoldierSpear","1303":"Celouneige","1306":"SpringSpirit","1309":"CelouneigeBoss","3001":"ArtefactBook","3003":"TrumpSoldier","3004":"TrumpSoldier","3006":"RaccoonLeaf","3007":"NpcMan","3008":"NpcWoman","3009":"EfratCat","3011":"NpcWoman","3012":"NpcMan","3014":"RaccoonBully","3015":"RaccoonBully","3016":"RaccoonBully","3017":"NpcMan","3018":"MobMimi","3019":"MobPipi","3020":"MobMimi","3021":"MobPipi","3026":"SoldierSpear","3027":"SoldierSpear","3028":"SoldierSpear","3032":"BlackSheep","3033":"BlackSheep","3034":"BlackSheep","3035":"BlackSheep","3036":"NpcKing1","3038":"SoldierSpear","3039":"NpcRapel","3040":"NpcWoman","3041":"RaccoonLeaf","3042":"RaccoonLeaf","3044":"SashaGrandma","3045":"SashaGrandma","3049":"RatKnight","3050":"RatKnight","3051":"RatKnight","3052":"RatKnight","3053":"NutcrackerSpear","3054":"NutcrackerSpear","3055":"NutcrackerSpear","3056":"RatKnight","3057":"NutcrackerSpear","3058":"NpcMan","3060":"NpcEdward","3062":"RaccoonMermaid","3063":"RaccoonMermaid","3065":"DonutziBerry","3067":"NpcEdward","3068":"NpcEdward","3069":"NpcReina","3078":"SoldierSpear","3079":"NpcMan","3080":"NpcMan","3081":"NpcWoman","3082":"NpcMan","3084":"Celouneige","3085":"Celouneige","3086":"Celouneige","3087":"CelouneigeBoss","3088":"OwlNascha","3089":"SpringSpirit","3097":"PeachCrushDrone","3102":"LittleAmungC","3103":"LittleAmungA","3104":"LittleAmungB","3105":"MantaDog","3106":"MantaDog","3108":"NpcMan","3109":"NpcWoman","3115":"Sight","3118":"DrHell","3123":"NpcMan","3144":"NpcMan","3145":"NpcWoman","3146":"NpcWoman","3162":"TrumpSoldier","3194":"NpcMan"};
 const PORTRAIT_TEST_CHARACTERS=["Old/JaneDoe","Old/Lilith","Aire","Alice","Ameli","Anastasia","Arc","Bada","Bigbo","Boss/Asla","Boss/Gomdolking","Boss/Voltaire","Boss/Windia","BriarRose","Cain","CainDevil","Cecilia","CheonNyeonHo","CheshireCat","Chocola","Chowon","Chrystian","Clode","Dieter","DnD","Dobi","DobiBoss","Drosselmeyer","Eden","Efrat","Efrat_Mask","Elims","Ellin","Flare","Florence","Gretel","Hansel","Harang","Haru","Helya","Hoseon","IronMask","IronMask2","JaneDoe","JaneDoeHunter","Jargal","Joan","Kai","Kismet","KKobi","KKobiBoss","Lala","Larissa","Leila","Lilith","Lina","Lucian","Luna","Malfi","Marie","Maximilien","Meimei","Miho","Mikhail","Mingming","Monica","Npcboy1","Npcgirl1","Olivier","Ophelia","OrientalMan","OrientalZombie","PeachCrush","Pinocchio","QueenHeart","QueenSpade","RabbitNana","RaccoonPandora","Rough","Saladin","Sasha","Saya","Scarlet","Sherazard","Siho","Sophie","Story/ArtefactBook","Story/BlackSheep","Story/Celouneige","Story/CelouneigeBoss","Story/DonutziBerry","Story/DrHell","Story/EfratCat","Story/LittleAmungA","Story/LittleAmungB","Story/LittleAmungC","Story/MantaDog","Story/MobMimi","Story/MobPipi","Story/NpcEdward","Story/NpcKing1","Story/NpcKing2","Story/NpcMan","Story/NpcRapel","Story/NpcReina","Story/NpcWoman","Story/NutcrackerSpear","Story/OwlNascha","Story/PeachCrushDrone","Story/RaccoonBully","Story/RaccoonFire","Story/RaccoonLeaf","Story/RaccoonMermaid","Story/RaccoonRudolf","Story/RaccoonSleep","Story/RaccoonSnow","Story/RatKnight","Story/SashaGrandma","Story/Sight","Story/SightOfDarkness","Story/SoldierSpear","Story/SpringSpirit","Story/TrumpSoldier","Tabris","Tina","Undine","Vera","VeraJuJu","VeraWangnoon","WitchCecilia","WriterFemale","WriterMale","YanZisuka","Yeono","Zepeto"];
+let CHAPTER10_STATIC_PORTRAITS=[],staticImagePortraitPreview=null;
 let PORTRAIT_TEST_LABELS={};
 let PORTRAIT_EXPRESSION_DATA=null;
 let portraitTestFolder=null,portraitTestRuntime=null,portraitTestAnimation=null,portraitTestStaticMode=false;
@@ -180,13 +181,20 @@ function openPortraitPreview(folder,staticMode=false){
  activeTab='characters';
  renderPortraitBrowser($('#q').value,portraitTestStaticMode);
 }
+function openChapter10StaticPortraitPreview(item){stopPortraitTest();stopHeroProfile();portraitTestFolder=null;staticImagePortraitPreview=item;portraitTestStaticMode=true;activeTab='characters';renderCombinedBrowser($('#q').value)}
+function renderChapter10StaticPortraitPreview(){
+ const item=staticImagePortraitPreview,m=$('#mn');if(!item)return renderCombinedBrowser($('#q').value);m.innerHTML='';
+ const label=uiLang==='zh'?(item.cht||item.kor||item.id):(item.kor||item.cht||item.id);
+ const back=document.createElement('button');back.className='tab';back.textContent=uiLang==='zh'?'← 返回角色列表':'← 캐릭터 목록';back.onclick=closePortraitPreview;m.append(back);
+ const title=document.createElement('h2');title.textContent=label;m.append(title);
+ const stage=document.createElement('div');stage.className='portrait-test-stage chapter10-static-preview';
+ const image=new Image();image.alt=label;image.decoding='async';image.src=item.src;
+ const status=document.createElement('p');status.className='portrait-test-status';status.textContent=uiLang==='zh'?'正在載入靜態立繪…':'정적 일러스트 불러오는 중…';
+ image.onload=()=>status.remove();image.onerror=()=>{status.textContent=uiLang==='zh'?'靜態立繪載入失敗，請檢查圖片檔案。':'정적 일러스트 로드 실패: 이미지 파일을 확인하세요.'};
+ stage.append(image);m.append(stage,status);
+}
 function closePortraitPreview(){
- stopPortraitTest();
- portraitTestFolder=null;
- portraitTestRuntime=null;
- portraitTestAnimation=null;
- portraitTestStaticMode=false;
- renderCombinedBrowser($('#q').value);
+ stopPortraitTest();portraitTestFolder=null;portraitTestRuntime=null;portraitTestAnimation=null;portraitTestStaticMode=false;staticImagePortraitPreview=null;renderCombinedBrowser($('#q').value);
 }
 
 const HERO_PROFILE_ASSET_OVERRIDES={MingMing:{name:'Mingming',folder:'Mingming'},BigBo:{name:'Bigbo',folder:'Bigbo'},LaLa:{name:'Lala',folder:'Lala'},MeiMei:{name:'Meimei',folder:'Meimei'}};
@@ -244,6 +252,7 @@ function renderCharacterBrowser(filter=''){
  const grid=document.createElement('div');grid.className='portrait-test-character-grid';matches.forEach(item=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=item.name;b.append(name);b.onclick=()=>{stopHeroProfile();heroProfileId=item.id;renderCharacterBrowser($('#q').value)};grid.append(b)});m.append(grid);
 }
 function renderCombinedBrowser(filter=''){
+ if(staticImagePortraitPreview!==null)return renderChapter10StaticPortraitPreview();
  if(heroProfileId!==null)return renderCharacterBrowser(filter);
  if(portraitTestFolder!==null)return renderPortraitBrowser(filter,portraitTestStaticMode);
  const m=$('#mn');m.innerHTML='';const q=String(filter||'').trim().toLowerCase();
@@ -278,14 +287,16 @@ function renderCombinedBrowser(filter=''){
  const staticPortraits=availablePortraits.filter(folder=>!isDynamicPortrait(folder));
  const filtered=list=>list.filter(folder=>!q||folder.toLowerCase().includes(q)||portraitLabel(folder).toLowerCase().includes(q));
  const buildPortraits=(portraits,staticMode)=>body=>{
-  const matches=filtered(portraits),info=document.createElement('p');info.className='portrait-test-status';
-  info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+matches.length+' / '+portraits.length;body.append(info);
+  const matches=filtered(portraits),imageMatches=staticMode?CHAPTER10_STATIC_PORTRAITS.filter(item=>!q||[item.id,item.kor,item.cht].some(value=>String(value||'').toLowerCase().includes(q))):[],total=portraits.length+(staticMode?CHAPTER10_STATIC_PORTRAITS.length:0),info=document.createElement('p');info.className='portrait-test-status';
+  info.textContent=(uiLang==='zh'?'角色數量：':'캐릭터 수: ')+(matches.length+imageMatches.length)+' / '+total;body.append(info);
   const grid=document.createElement('div');grid.className='portrait-test-character-grid';
   matches.forEach(folder=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=portraitLabel(folder);b.append(name);b.onclick=()=>openPortraitPreview(folder,staticMode);grid.append(b)});
+  imageMatches.forEach(item=>{const b=document.createElement('button');b.className='card';const name=document.createElement('b');name.textContent=uiLang==='zh'?(item.cht||item.kor||item.id):(item.kor||item.cht||item.id);b.title=item.id;b.append(name);b.onclick=()=>openChapter10StaticPortraitPreview(item);grid.append(b)});
   body.append(grid);
  };
  makeSection('dynamic',uiLang==='zh'?'動態立繪':'동적 일러스트',filtered(dynamicPortraits).length,buildPortraits(dynamicPortraits,false));
- makeSection('static',uiLang==='zh'?'靜態立繪':'정적 일러스트',filtered(staticPortraits).length,buildPortraits(staticPortraits,true));
+ const chapter10StaticCount=CHAPTER10_STATIC_PORTRAITS.filter(item=>!q||[item.id,item.kor,item.cht].some(value=>String(value||'').toLowerCase().includes(q))).length;
+ makeSection('static',uiLang==='zh'?'靜態立繪':'정적 일러스트',filtered(staticPortraits).length+chapter10StaticCount,buildPortraits(staticPortraits,true));
 }
 const characterSpineCache=new Map();
 function getCharacterSpine(folder){if(!characterSpineCache.has(folder))characterSpineCache.set(folder,createSpinePortrait(folder,folder));return characterSpineCache.get(folder)};
@@ -358,7 +369,7 @@ async function load(){
    return textAssetRequests.get(path);
   };
   const coreTextNames=tr.textFiles.map(file=>file.replace('{lang}',tr.lang));
-  const [coreTextContents,heroTextRaw,dynamicPortraitText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor,translationContents]=await Promise.all([
+  const [coreTextContents,heroTextRaw,dynamicPortraitText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor,translationContents,chapter10NamesRaw]=await Promise.all([
    Promise.all(coreTextNames.map(loadTextAsset)),
    loadTextAsset('Text_HeroEnglish_loc_kor.txt'),
    get('dynamic.txt',''),
@@ -366,7 +377,8 @@ async function load(){
    loadTextAsset('Text_Hero_loc_kor.txt'),
    loadTextAsset('Text_HeroProfile_loc_cht.txt'),
    loadTextAsset('Text_HeroProfile_loc_kor.txt'),
-   Promise.all(translationFiles.map(loadTextAsset))
+   Promise.all(translationFiles.map(loadTextAsset)),
+   get('Chapter%2010/Character%20Name.txt','./Characters/').catch(error=>{console.warn('Chapter 10 character names unavailable:',error);return ''})
   ]);
   coreTextContents.forEach(raw=>raw.replace(/^\uFEFF/,'').split('\n').forEach(line=>{const i=line.indexOf('\t');if(i>0)tx[line.slice(0,i)]=line.slice(i+1).replace(/\r$/,'')}));
   if(!Object.keys(tx).some(k=>k.includes('Dialog_Text')))throw Error(t('readTextFail',tr.textDir));
@@ -374,7 +386,7 @@ async function load(){
   const dynamicPortraits=new Set(dynamicPortraitText.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(value=>value.trim().toLowerCase()).filter(Boolean));
   const translations={};
   translationContents.forEach(raw=>Object.entries(parseTextAsset(raw)).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
-  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,centerImages,dynamicPortraits,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
+  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,centerImages,dynamicPortraits,chapter10Portraits:parseChapter10CharacterNames(chapter10NamesRaw),tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
   renderLocalizedData();
  }catch(e){
   $('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`
@@ -383,6 +395,7 @@ async function load(){
 function renderLocalizedData(){
  if(!loadedSourceBundle)return;
  const {tr,sc,portraitMap,portraitExpressions,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor}=loadedSourceBundle;
+ CHAPTER10_STATIC_PORTRAITS=loadedSourceBundle.chapter10Portraits||[];
  HERO_INFO_TEXT={cht:parseTextAsset(heroInfoCht),kor:parseTextAsset(heroInfoKor)};HERO_PROFILE_TEXT={cht:parseTextAsset(heroProfileCht),kor:parseTextAsset(heroProfileKor)};
  const activeText={...tx};
  if(uiLang==='zh')Object.entries(translations).forEach(([key,value])=>{if(Object.prototype.hasOwnProperty.call(activeText,key))activeText[key]=value});
@@ -395,6 +408,21 @@ function parseTextAsset(raw){
   if(i>0)out[line.slice(0,i)]=line.slice(i+1);
  });
  return out;
+}
+function parseChapter10CharacterNames(raw){
+ const entries=[];
+ String(raw||'').replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{
+  if(!line.trim())return;
+  const columns=line.split('\t').map(value=>value.trim()),id=columns.shift();
+  if(!id||/^ID$/i.test(id))return;
+  let kor=columns[0]||id,cht=columns[1]||'';
+  // Melanie's source row currently has a missing tab between Korean and Chinese.
+  // Recover the two labels when a Hangul name is followed by a CJK name.
+  if(!cht){const split=kor.match(/^(.+[\uac00-\ud7a3])\s+([\u3400-\u9fff].+)$/);if(split){kor=split[1].trim();cht=split[2].trim()}}
+  if(!kor)kor=id;if(!cht)cht=kor;
+  entries.push({id,kor,cht,src:'./Characters/Chapter%2010/'+encodeURIComponent(id)+'.png'});
+ });
+ return entries;
 }
 let chapterZhTranslations={};
 function applyChapterLanguage(){
