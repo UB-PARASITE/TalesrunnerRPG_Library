@@ -1,0 +1,4 @@
+ID	Name_kor	Name_cht
+Melanie	멜라니 梅拉妮
+Remy	레미	蕾米
+Siena	시에나	絲埃娜
