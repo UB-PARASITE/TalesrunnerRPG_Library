@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "totalBytes": 1740705586,
+  "version": 11,
+  "totalBytes": 1750369742,
   "files": [
     {
       "url": "./Background/Alice_Forest (Left).png",
@@ -3246,6 +3246,26 @@
       "url": "./Characters/Cecilia/Cecilia.skel",
       "size": 1508941,
       "sha": "a1c72c7d40b7889469c7107e327243ddc3a42b23"
+    },
+    {
+      "url": "./Characters/Chapter 10/Character Name.txt",
+      "size": 94,
+      "sha": "cd56505c037e0330a8488868d6438ce1c3fa981f"
+    },
+    {
+      "url": "./Characters/Chapter 10/Melanie.png",
+      "size": 1495598,
+      "sha": "42c54218ff7a2770df23982a0a6288ae9dcf1a96"
+    },
+    {
+      "url": "./Characters/Chapter 10/Remy.png",
+      "size": 758526,
+      "sha": "7ddc463a2e5e93f589e94d42e72c53e9749bf291"
+    },
+    {
+      "url": "./Characters/Chapter 10/Siena.png",
+      "size": 997079,
+      "sha": "7b4b3f3d6dad0193ce7c413c70415920df1e514d"
     },
     {
       "url": "./Characters/CheonNyeonHo/CheonNyeonHo_2.png",
@@ -7353,5 +7373,5 @@
       "sha": "a866f4122212f334f09d8b99fc7a98c42f1b0a9f"
     }
   ],
-  "fileCount": 1395
+  "fileCount": 1474
 }
