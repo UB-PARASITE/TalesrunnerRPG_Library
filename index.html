@@ -72,6 +72,9 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #bg .bg-image-layer>img{position:relative;z-index:1;display:block;flex:none;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain}
 #bg .bg-solid-layer{position:absolute;inset:0;pointer-events:none}
 #bg .bg-spine-layer canvas{display:block;width:100%;height:100%}#im{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}#im img{display:block;max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;transform:scale(.75);transform-origin:bottom center}
+#ci{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#ci img{position:absolute;left:50%;top:50%;display:block;width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;will-change:transform,opacity;pointer-events:none}
+@keyframes centerQuake{0%,100%{transform:translate3d(0,0,0)}12%{transform:translate3d(-6px,3px,0)}24%{transform:translate3d(5px,-4px,0)}36%{transform:translate3d(-5px,-2px,0)}48%{transform:translate3d(6px,4px,0)}60%{transform:translate3d(-4px,3px,0)}72%{transform:translate3d(3px,-3px,0)}84%{transform:translate3d(-2px,2px,0)}}
 
 body{background:transparent}
 #siteBg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#17151d;pointer-events:none}
@@ -105,7 +108,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:b
 <header><div class="row"><h1 id="appTitle">📖 테일즈 라이브러리</h1><input id="q" placeholder="대사·제목 검색 (2자 이상)"><button class="tab" id="preload" title="스토리·이미지·캐릭터·오디오 리소스를 브라우저에 미리 저장">⬇️ 자료 미리 불러오기</button><button class="tab" id="lang" type="button">中文</button><button class="tab" id="th">🌓</button></div><div class="tabs" id="tabs"></div></header>
 <main id="mn"><p id="loadingText">데이터 불러오는 중…</p></main>
 <div id="pl"><div id="bar"><button id="bk">← 목록</button><span id="ttl"></span><button id="guideBtn" type="button" hidden>導覽</button><button id="pv">◀ 이전 화</button><button id="b1">↩ 되돌리기</button><button id="b2">로그</button><button id="b3">오토</button><button id="storyLang" type="button">中文</button><button id="b5">주인공 ♂</button><label id="volctl" title="전체 음량">🔊 <input id="vol" type="range" min="0" max="1" step="0.05" value="1"><span id="volpct">100%</span></label><button id="nxs">다음 화 ▶</button></div><div id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-card"><div class="guide-head"><span id="guideTitle">劇情導覽</span><button id="guideClose" type="button">關閉</button></div><div id="guideText"></div></div></div><div id="prog"><i></i></div>
-<div id="st"><div id="bg"></div><div id="im"></div><div id="chars"></div><div id="cur"></div><div id="ov"></div>
+<div id="st"><div id="bg"></div><div id="im"></div><div id="chars"></div><div id="ci" aria-hidden="true"></div><div id="cur"></div><div id="ov"></div>
 <div id="dlg"><div id="nm"></div><div id="tx"></div><span id="nx">▼</span></div><div id="cho"></div><div id="lg"></div><div id="end"><div id="endLabel">— 끝 —</div><button id="e1">다음 화</button><button id="e2">목록으로</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-webgl@4.1.24/dist/iife/spine-webgl.js"></script>
 <script>
@@ -333,7 +336,7 @@ async function load(){
  $('#mn').innerHTML='<p>'+t('loading')+'</p>';
  try{
   await loadPortraitSizeSettings().catch(e=>{PORTRAIT_SIZE_SETTINGS=Object.create(null);console.warn('Portrait size settings unavailable; using defaults:',e)});
-  const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),tx={},miss=[];
+  const tr=JSON.parse(await get('story_tree.json','')),sc=JSON.parse(await get('story_scripts.json','')),portraitMap=JSON.parse(await get('portrait_spine_map.json','')),portraitExpressions=JSON.parse(await get('portrait_expressions.json','')),centerImages=JSON.parse(await get('center_images.json','')),tx={},miss=[];
   const translationFiles=[
    'Text_Chapter_loc_cht.txt',
    'Text_Dialog_loc_cht.txt',
@@ -369,7 +372,7 @@ async function load(){
   const dynamicPortraits=new Set(dynamicPortraitText.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(value=>value.trim().toLowerCase()).filter(Boolean));
   const translations={};
   translationContents.forEach(raw=>Object.entries(parseTextAsset(raw)).forEach(([key,value])=>{if(String(value).trim())translations[key]=value}));
-  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,dynamicPortraits,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
+  loadedSourceBundle={tr,sc,portraitMap,portraitExpressions,centerImages,dynamicPortraits,tx,miss,translations,heroText,heroInfoCht,heroInfoKor,heroProfileCht,heroProfileKor};
   renderLocalizedData();
  }catch(e){
   $('#mn').innerHTML=`<p><b>${t('loadFail')}</b> ${esc(String(e.message||e))}</p><p>Open this page on GitHub Pages or a local web server that can access <code>story_tree.json</code>, <code>story_scripts.json</code> and <code>TextAsset</code> resources.</p>`
@@ -537,8 +540,67 @@ function stopAudio(){
 const BGM_ALIAS={'bgm_newpark':'BGM_NewPark','bgm_happy':'BGM_Happy','bgm_smilingbaby':'BGM_SmilingBaby','bgm_love':'BGM_Love','bgm_rain':'BGM_Rain','bgm_mysterycat':'BGM_MysteryCat','bgm_chill':'BGM_Chill','bgm_squidgame':'BGM_SquidGame','bgm_sad':'BGM_Sad','bgm_spookynight':'BGM_SpookyNight','bgm_pianoversion':'BGM_PianoVersion','bgm_memories':'BGM_Memories','bgm_badastory':'BGM_BadaStory','bgm_block':'BGM_Block'};
 function audioCommand(value){const name=String(value||'').trim();if(!name||name.toLowerCase()==='black'){if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0;bgmAudio=null}bgmKey='';return}if(/^sfx_/i.test(name)){const audio=new Audio();audio.src='./SFX/'+encodeURIComponent(name)+'.wav';audio.preload='auto';audio.loop=false;audio.volume=masterVolume*sfxVolume;sfxAudios.push(audio);const cleanup=()=>{sfxAudios=sfxAudios.filter(a=>a!==audio)};audio.addEventListener('ended',cleanup,{once:true});audio.addEventListener('error',()=>{console.warn('SFX file failed to load:',audio.currentSrc||audio.src,audio.error);cleanup()},{once:true});audio.play().catch(e=>console.warn('SFX playback failed:',name,audio.src,e));return}if(/^bgm_/i.test(name)||/^birthday$/i.test(name)){const file=BGM_ALIAS[name.toLowerCase()]||name,key=file.toLowerCase();if(bgmKey===key&&bgmAudio&&!bgmAudio.paused)return;if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0}bgmKey=key;bgmAudio=new Audio('./BGM/'+encodeURIComponent(file)+'.wav');bgmAudio.volume=masterVolume;bgmAudio.loop=true;bgmAudio.preload='auto';bgmAudio.play().catch(e=>console.warn('BGM playback blocked or unavailable:',file,e));}}
 function restoreStoryBgm(){const name=String(sc.bgm||'').trim();if(!name)return;const lower=name.toLowerCase();if(lower==='black'){if(bgmKey)audioCommand(name);return}const target=(BGM_ALIAS[lower]||name).toLowerCase();if(bgmKey!==target||!bgmAudio||bgmAudio.paused)audioCommand(name)}
-function start(){clearTimeout(tmr);stopAudio();$('#im').innerHTML='';$('#guideModal').classList.remove('on');const guide=DB.S[cur]?.sm||'';$('#guideBtn').hidden=!guide;$('#guideText').textContent=guide;$('#end').style.display=$('#lg').style.display=$('#cho').style.display='none';sc={bg:'',ch:{},ord:[],ov:null,cur:0,spk:null,log:[],bgm:'',pendingBackgrounds:[],deferredBackgroundIndices:[],backgroundQueueReady:false,currentLine:null};stack=[[DB.S[cur].st,0]];hist=[];total=cntT(DB.S[cur].st)||1;bg();rch();ovr();step()}
+function start(){clearTimeout(tmr);stopAudio();$('#im').innerHTML='';$('#guideModal').classList.remove('on');const guide=DB.S[cur]?.sm||'';$('#guideBtn').hidden=!guide;$('#guideText').textContent=guide;$('#end').style.display=$('#lg').style.display=$('#cho').style.display='none';sc={bg:'',ch:{},ord:[],ov:null,cur:0,spk:null,log:[],bgm:'',centerImage:null,pendingBackgrounds:[],deferredBackgroundIndices:[],backgroundQueueReady:false,currentLine:null};renderCenterImage(0);stack=[[DB.S[cur].st,0]];hist=[];total=cntT(DB.S[cur].st)||1;bg();rch();ovr();step()}
 const cntT=st=>st.reduce((a,x)=>a+(x[0]=='T'?1:x[0]=='Q'?1+Math.max(0,...x[2].map(cntT)):0),0);
+let centerImageRevision=0,centerImageFadeTimer=0,centerImageRotationTimer=0,centerQuakeRevision=0;
+function centerEffectSeconds(value){const seconds=Number(value);return Number.isFinite(seconds)?Math.max(0,Math.min(30,seconds)):0}
+function resolveCenterImageFile(name){
+ const cleanName=String(name||'').trim().replace(/\.png$/i,'');
+ const images=loadedSourceBundle?.centerImages?.images||{};
+ const key=Object.keys(images).find(candidate=>candidate.toLowerCase()===cleanName.toLowerCase());
+ const mapped=key?images[key]?.file:null;
+ return String(mapped||('CenterImage/'+cleanName+'.png')).replace(/^\.\//,'');
+}
+function renderCenterImage(fadeSeconds=0){
+ const revision=++centerImageRevision,layer=$('#ci'),state=sc?.centerImage;
+ clearTimeout(centerImageFadeTimer);centerImageFadeTimer=0;
+ clearTimeout(centerImageRotationTimer);centerImageRotationTimer=0;
+ layer.replaceChildren();
+ if(!state?.name)return;
+ const fade=centerEffectSeconds(fadeSeconds),angle=Number.isFinite(Number(state.angle))?Number(state.angle):0;
+ const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';
+ image.style.transition='opacity '+fade+'s ease, transform 0.3s ease';
+ image.style.opacity=fade>0?'0':'1';
+ image.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
+ image.onerror=()=>{if(revision===centerImageRevision)console.warn('Center image failed to load:',image.src)};
+ image.onload=()=>{if(revision!==centerImageRevision||sc?.centerImage?.name!==state.name)return;image.style.opacity='1'};
+ layer.append(image);
+ image.src='./'+resolveCenterImageFile(state.name).split('/').map(encodeURIComponent).join('/');
+}
+function showCenterImage(name,fadeSeconds=0){
+ const imageName=String(name||'').trim().replace(/\.png$/i,'');
+ if(!imageName)return;
+ sc.centerImage={name:imageName,angle:0};
+ renderCenterImage(fadeSeconds);
+}
+function hideCenterImage(fadeSeconds=0){
+ const revision=++centerImageRevision,layer=$('#ci'),image=layer.querySelector('img'),fade=centerEffectSeconds(fadeSeconds);
+ clearTimeout(centerImageFadeTimer);centerImageFadeTimer=0;
+ clearTimeout(centerImageRotationTimer);centerImageRotationTimer=0;
+ sc.centerImage=null;
+ if(!image){layer.replaceChildren();return}
+ image.style.transition='opacity '+fade+'s ease';image.style.opacity='0';
+ if(fade===0){layer.replaceChildren();return}
+ centerImageFadeTimer=setTimeout(()=>{if(revision===centerImageRevision&&!sc?.centerImage)layer.replaceChildren();centerImageFadeTimer=0},fade*1000+50);
+}
+function rotateCenterImage(angle,delaySeconds=0){
+ if(!sc?.centerImage)return;
+ const target=Number(angle);if(!Number.isFinite(target))return;
+ const name=sc.centerImage.name,revision=centerImageRevision,delay=centerEffectSeconds(delaySeconds);
+ sc.centerImage.angle=target;
+ clearTimeout(centerImageRotationTimer);centerImageRotationTimer=0;
+ const apply=()=>{if(revision!==centerImageRevision||sc?.centerImage?.name!==name)return;const image=$('#ci img');if(image)image.style.transform='translate(-50%,-50%) rotate('+target+'deg)'};
+ if(delay>0)centerImageRotationTimer=setTimeout(()=>{centerImageRotationTimer=0;apply()},delay*1000);
+ else apply();
+}
+function quakeStoryStage(durationSeconds){
+ const duration=centerEffectSeconds(durationSeconds);
+ if(duration<=0)return;
+ const stage=$('#st'),revision=++centerQuakeRevision;
+ stage.style.animation='none';void stage.offsetWidth;
+ stage.style.animation='centerQuake '+duration+'s ease-in-out';
+ stage.onanimationend=()=>{if(revision!==centerQuakeRevision)return;stage.style.animation='';stage.onanimationend=null};
+}
 function step(){if(sc.lOverlayActive){sc.lOverlayActive=false;sc.ov=null;ovr()}while(1){const t=stack[stack.length-1];if(!t)return fin();if(t[1]>=t[0].length){stack.pop();continue}const s=t[0][t[1]++];if(ex(s))return}}
 function snap(l){hist.push({st:stack.map(x=>[x[0],x[1]]),sc:JSON.parse(JSON.stringify(sc)),l,n:sc.log.length});}
 function ex(s){const k=s[0];
@@ -548,7 +610,7 @@ function ex(s){const k=s[0];
  if(k=='F'){if(s[1]){sc.ov={c:'',t:s[2]};sc.log.push(['',strip(s[2])]);snap(['O']);ovr();pause();return 1}sc.ov=null;ovr();return 0}
  if(k=='Q'){snap(['Q',s]);choice(s);return 1}
  if(k=='B'){const frame=stack[stack.length-1],depth=stack.length-1,index=frame[1]-1,deferred=sc.deferredBackgroundIndices||[],mark=deferred.findIndex(item=>item.depth===depth&&item.index===index);if(mark>=0){deferred.splice(mark,1);sc.pendingBackgrounds=(sc.pendingBackgrounds||[]).concat([s]);return 0}for(let i=frame[1];i<frame[0].length;i++){const op=frame[0][i];if(op?.[0]==='T'||op?.[0]==='Q')break;if(op?.[0]==='B')deferred.push({depth,index:i})}sc.bg=s[1];bg()}else if(k=='C'){if(!sc.ch[s[1]])sc.ord.push(s[1]);sc.ch[s[1]]={p:s[2],e:208};rch()}
- else if(k=='IM'){const box=$('#im');box.innerHTML='';const img=new Image();img.alt=s[1]||'';img.src='./BirthdayUI/'+encodeURIComponent(s[1])+'.png';img.onerror=()=>{console.warn('Story image failed to load:',img.src);img.remove()};box.append(img)}else if(k=='X'){delete sc.ch[s[1]];sc.ord=sc.ord.filter(x=>x!=s[1]);rch()}else if(k=='XA'){sc.ch={};sc.ord=[];rch()}
+ else if(k=='IM'){const box=$('#im');box.innerHTML='';const img=new Image();img.alt=s[1]||'';img.src='./BirthdayUI/'+encodeURIComponent(s[1])+'.png';img.onerror=()=>{console.warn('Story image failed to load:',img.src);img.remove()};box.append(img)}else if(k=='CI')showCenterImage(s[1],s[2]);else if(k=='CX')hideCenterImage(s[1]);else if(k=='CQ')quakeStoryStage(s[1]);else if(k=='CR')rotateCenterImage(s[1],s[2]);else if(k=='X'){delete sc.ch[s[1]];sc.ord=sc.ord.filter(x=>x!=s[1]);rch()}else if(k=='XA'){sc.ch={};sc.ord=[];rch()}
  else if(k=='E'){if(sc.ch[s[1]])sc.ch[s[1]].e=s[2];rch()}else if(k=='P'){if(sc.ch[s[1]]){sc.ch[s[1]].p=s[2];rch()}}
  
  else if(k=='K'){sc.cur=s[1];$('#cur').style.opacity=s[1]}else if(k=='G'){sc.bgm=s[1];audioCommand(s[1])}else if(k=='S'){audioCommand(s[1])}
@@ -826,7 +888,7 @@ function aut(){clearTimeout(tmr);if(!auto)return;tmr=setTimeout(()=>{if(!typ&&$(
 function adv(){if($('#lg').style.display=='block'||$('#end').style.display=='flex'||$('#cho').style.display=='flex')return;if(typ){window._f();return}if(sc.backgroundQueueReady&&sc.pendingBackgrounds?.length){const next=sc.pendingBackgrounds.shift();sc.bg=next[1];bg();if(!sc.pendingBackgrounds.length)sc.backgroundQueueReady=false;snap(['B',sc.currentLine||null]);$('#nx').style.display='';aut();return}step()}
 function choice(s){const c=$('#cho');c.innerHTML='';c.style.display='flex';$('#nx').style.display='none';s[1].forEach((o,i)=>{const b=document.createElement('button');b.innerHTML=o;b.onclick=e=>{e.stopPropagation();c.style.display='none';sc.log.push([t('choice'),strip(o)]);stack.push([s[2][i]||[],0]);adv()};c.append(b)})}
 function fin(){if(sc.pendingBackgrounds?.length&&!sc.backgroundQueueReady){sc.backgroundQueueReady=true;$('#nx').style.display='';return}total=sc.log.length;$('#prog i').style.width='100%';read[cur]=1;try{localStorage.setItem('rd',JSON.stringify(read))}catch(e){}const i=list.indexOf(cur);$('#e1').style.display=i<list.length-1?'':'none';$('#end').style.display='flex'}
-function back(){if(hist.length<2)return;clearInterval(typ);typ=null;hist.pop();const h=hist[hist.length-1];stack=h.st.map(x=>[x[0],x[1]]);sc=JSON.parse(JSON.stringify(h.sc));restoreStoryBgm();$('#end').style.display='none';bg();rch();$('#cur').style.opacity=sc.cur;if(h.l[0]=='T'){hist.pop();ovr();ex2(h.l[1])}else if(h.l[0]=='Q'){$('#ov').style.display='none';hist.pop();choice(h.l[1])}else if(h.l[0]=='B'){ovr();if(h.l[1])line(h.l[1]);else $('#nx').style.display=''}else{ovr()}}
+function back(){if(hist.length<2)return;clearInterval(typ);typ=null;hist.pop();const h=hist[hist.length-1];stack=h.st.map(x=>[x[0],x[1]]);sc=JSON.parse(JSON.stringify(h.sc));restoreStoryBgm();$('#end').style.display='none';renderCenterImage(0);bg();rch();$('#cur').style.opacity=sc.cur;if(h.l[0]=='T'){hist.pop();ovr();ex2(h.l[1])}else if(h.l[0]=='Q'){$('#ov').style.display='none';hist.pop();choice(h.l[1])}else if(h.l[0]=='B'){ovr();if(h.l[1])line(h.l[1]);else $('#nx').style.display=''}else{ovr()}}
 function ex2(s){hist.push({st:stack.map(x=>[x[0],x[1]]),sc:JSON.parse(JSON.stringify(sc)),l:['T',s]});line(s)}
 function go(d){const local=list.indexOf(String(cur)),next=local+d;if(local<0||next<0||next>=list.length)return;const target=String(list[next]);cur=target;const item=allStories.find(x=>x.id===cur);if(item)$('#ttl').textContent=item.title;start()}
 $('#dlg').onclick=adv;$('#ov').onclick=adv;$('#end').onclick=e=>e.stopPropagation();$('#guideBtn').onclick=()=>{if($('#guideBtn').hidden)return;$('#guideModal').classList.add('on')};$('#guideClose').onclick=()=>$('#guideModal').classList.remove('on');$('#guideModal').onclick=e=>{if(e.target===$('#guideModal'))$('#guideModal').classList.remove('on')};
@@ -857,7 +919,7 @@ async function deletePreloadedAssets(){if(!('caches'in window)){alert(uiLang==='
  try{const results=await Promise.all([caches.delete(ASSET_CACHE),caches.delete(ASSET_META_CACHE)]);const deleted=results.some(Boolean);alert(uiLang==='zh'?(deleted?'已刪除預載入素材及版本索引。':'找不到預載入素材快取。'):(deleted?'미리 불러온 자료와 버전 색인을 삭제했습니다.':'삭제할 미리 불러온 자료 캐시가 없습니다.'))}
  catch(error){alert((uiLang==='zh'?'刪除失敗：':'삭제 실패: ')+String(error?.message||error))}
 }
-function assetPriority(path){if(['./Character_size.txt','./dynamic.txt','./portrait_spine_map.json','./portrait_expressions.json'].includes(path))return 0;return path.startsWith('./story_')?0:path.startsWith('./TextAsset/')?1:path.startsWith('./Background/')?2:path.startsWith('./Characters/')?3:path.startsWith('./SFX/')?4:path.startsWith('./BGM/')?5:6}
+function assetPriority(path){if(['./Character_size.txt','./dynamic.txt','./portrait_spine_map.json','./portrait_expressions.json'].includes(path))return 0;return path.startsWith('./story_')?0:path.startsWith('./TextAsset/')?1:path.startsWith('./Background/')?2:path.startsWith('./CenterImage/')?3:path.startsWith('./Characters/')?4:path.startsWith('./SFX/')?5:path.startsWith('./BGM/')?6:7}
 async function readAssetCacheMetadata(metadataCache){
  try{
   const response=await metadataCache.match(ASSET_META_URL);
