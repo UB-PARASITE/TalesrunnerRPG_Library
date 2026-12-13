@@ -73,7 +73,7 @@ summary{padding:11px 14px;font-weight:600;cursor:pointer}summary small{color:var
 #bg .bg-image-layer>img{position:relative;z-index:1;display:block;flex:none;width:auto;height:100%;max-width:none;max-height:none;object-fit:contain}
 #bg .bg-solid-layer{position:absolute;inset:0;pointer-events:none}
 #bg .bg-spine-layer canvas{display:block;width:100%;height:100%}#im{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}#im img{display:block;max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;transform:scale(.75);transform-origin:bottom center}
-#ci{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#ci{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;isolation:isolate}
 #ci img{position:absolute;left:50%;top:50%;display:block;width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;will-change:transform,opacity;pointer-events:none}
 @keyframes centerQuake{0%,100%{transform:translate3d(0,0,0)}12%{transform:translate3d(-6px,3px,0)}24%{transform:translate3d(5px,-4px,0)}36%{transform:translate3d(-5px,-2px,0)}48%{transform:translate3d(6px,4px,0)}60%{transform:translate3d(-4px,3px,0)}72%{transform:translate3d(3px,-3px,0)}84%{transform:translate3d(-2px,2px,0)}}
 
@@ -554,7 +554,7 @@ function search(){if(activeTab==='characters')return renderCombinedBrowser($('#q
   b.innerHTML=`<small>${ti[sid][0]}</small><br>${s?'<b>'+s+'</b>: ':''}${e(t.slice(Math.max(0,p-30),p))}<mark>${e(t.slice(p,p+q.length))}</mark>${e(t.slice(p+q.length,p+q.length+50))}`;b.onclick=()=>play(sid,ti[sid][1],ti[sid][0]);m.append(b)}
  if(!n)m.innerHTML='<p>'+t('noResults')+'</p>'}
 function play(id,l,title){cur=String(id);list=l.map(String);$('#ttl').textContent=title;$('#pl').classList.add('on');start()}
-function stopAudio(){
+function stopAudio(){stopFadingBgm();
  const audio=bgmAudio,key=bgmKey;
  homeBgmRequestId++;homeAudioPending=false;
  if(audio){
@@ -568,8 +568,66 @@ function stopAudio(){
  sfxAudios=[];
 }
 const BGM_ALIAS={'bgm_newpark':'BGM_NewPark','bgm_happy':'BGM_Happy','bgm_smilingbaby':'BGM_SmilingBaby','bgm_love':'BGM_Love','bgm_rain':'BGM_Rain','bgm_mysterycat':'BGM_MysteryCat','bgm_chill':'BGM_Chill','bgm_squidgame':'BGM_SquidGame','bgm_sad':'BGM_Sad','bgm_spookynight':'BGM_SpookyNight','bgm_pianoversion':'BGM_PianoVersion','bgm_memories':'BGM_Memories','bgm_badastory':'BGM_BadaStory','bgm_block':'BGM_Block'};
-function audioCommand(value){const name=String(value||'').trim();if(!name||name.toLowerCase()==='black'){if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0;bgmAudio=null}bgmKey='';return}if(/^sfx_/i.test(name)){const audio=new Audio();audio.src='./SFX/'+encodeURIComponent(name)+'.wav';audio.preload='auto';audio.loop=false;audio.volume=masterVolume*sfxVolume;sfxAudios.push(audio);const cleanup=()=>{sfxAudios=sfxAudios.filter(a=>a!==audio)};audio.addEventListener('ended',cleanup,{once:true});audio.addEventListener('error',()=>{console.warn('SFX file failed to load:',audio.currentSrc||audio.src,audio.error);cleanup()},{once:true});audio.play().catch(e=>console.warn('SFX playback failed:',name,audio.src,e));return}if(/^bgm_/i.test(name)||/^birthday$/i.test(name)){const file=BGM_ALIAS[name.toLowerCase()]||name,key=file.toLowerCase();if(bgmKey===key&&bgmAudio&&!bgmAudio.paused)return;if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0}bgmKey=key;bgmAudio=new Audio('./BGM/'+encodeURIComponent(file)+'.wav');bgmAudio.volume=masterVolume;bgmAudio.loop=true;bgmAudio.preload='auto';bgmAudio.play().catch(e=>console.warn('BGM playback blocked or unavailable:',file,e));}}
-function restoreStoryBgm(){const name=String(sc.bgm||'').trim();if(!name)return;const lower=name.toLowerCase();if(lower==='black'){if(bgmKey)audioCommand(name);return}const target=(BGM_ALIAS[lower]||name).toLowerCase();if(bgmKey!==target||!bgmAudio||bgmAudio.paused)audioCommand(name)}
+const AUDIO_FILES={"bgm":{"bgm_adreamworld":"BGM_ADreamWorld","bgm_action":"BGM_Action","bgm_anubisinvasion":"BGM_AnubisInvasion","bgm_awakening":"BGM_Awakening","bgm_badastory":"BGM_BadaStory","bgm_beyondstars":"BGM_BeyondStars","bgm_block":"BGM_Block","bgm_bownavidogtown":"BGM_BownaviDogTown","bgm_bownavipark":"BGM_BownaviPark","bgm_bownavislide":"BGM_BownaviSlide","bgm_chill":"BGM_Chill","bgm_christmasrunner":"BGM_ChristmasRunner","bgm_cinderella2":"BGM_Cinderella2","bgm_cosyliving":"BGM_CosyLiving","bgm_developerscare":"BGM_DeveloperScare","bgm_dimensionamon":"BGM_DimensionAmon","bgm_dimensionarcade":"BGM_DimensionArcade","bgm_dokkaebiden":"BGM_DokkaebiDen","bgm_dokkaebigoldsilver":"BGM_DokkaebiGoldSilver","bgm_dokkaebinote":"BGM_DokkaebiNote","bgm_dwellingplace":"BGM_DwellingPlace","bgm_elfofspring":"BGM_ElfOfSpring","bgm_goodorevil":"BGM_GoodOrEvil","bgm_hanselgretelboss":"BGM_HanselGretelBoss","bgm_happy":"BGM_Happy","bgm_healinglight":"BGM_HealingLight","bgm_henrygardenfire":"BGM_HenryGardenFire","bgm_horrorhouse":"BGM_HorrorHouse","bgm_horrorpark":"BGM_HorrorPark","bgm_hungbunolbu1":"BGM_HungbuNolbu1","bgm_hungbunolbu2":"BGM_HungbuNolbu2","bgm_kingdomofsadness":"BGM_KingdomOfSadness","bgm_littlematchsurvival":"BGM_LittleMatchSurvival","bgm_littlematchtale":"BGM_LittleMatchTale","bgm_love":"BGM_Love","bgm_memories":"BGM_Memories","bgm_mermaid":"BGM_Mermaid","bgm_mousegangster":"BGM_MouseGangster","bgm_mysterycat":"BGM_MysteryCat","bgm_newpark":"BGM_NewPark","bgm_pandoraboss":"BGM_PandoraBoss","bgm_pandoraland":"BGM_PandoraLand","bgm_pandoraraid1":"BGM_PandoraRaid1","bgm_pandoraraid2":"BGM_PandoraRaid2","bgm_parkwinter":"BGM_ParkWinter","bgm_pianoversion":"BGM_PianoVersion","bgm_pinocchio":"BGM_Pinocchio","bgm_rain":"BGM_Rain","bgm_redridinghood":"BGM_RedRidinghood","bgm_relaxintosleep":"BGM_RelaxIntoSleep","bgm_reminiscence":"BGM_Reminiscence","bgm_sad":"BGM_Sad","bgm_secretgarden":"BGM_SecretGarden","bgm_shadowlandcity":"BGM_ShadowlandCity","bgm_shadowlandghost":"BGM_ShadowlandGhost","bgm_shadowlandpark":"BGM_ShadowlandPark","bgm_smilingbaby":"BGM_SmilingBaby","bgm_snowqueen":"BGM_SnowQueen","bgm_spookynight":"BGM_SpookyNight","bgm_squidgame":"BGM_SquidGame","bgm_strangeland":"BGM_StrangeLand","bgm_strangematter":"BGM_StrangeMatter","bgm_underworldvera":"BGM_UnderworldVera","bgm_g3_alone":"BGM_g3_Alone","bgm_g3_blueconcerto":"BGM_g3_BlueConcerto","bgm_g3_conspiracy2":"BGM_g3_Conspiracy2","bgm_g3_happymercenary":"BGM_g3_HappyMercenary","bgm_g3_hearttoheart":"BGM_g3_HeartToHeart","bgm_g3_lonelywanderer":"BGM_g3_LonelyWanderer","bgm_g3_riskyvoices":"BGM_g3_RiskyVoices","bgm_g3_shivanscimitar":"BGM_g3_ShivanScimitar","bgm_g3_tears":"BGM_g3_Tears","bgm_g3_timeoffate":"BGM_g3_TimeOfFate","beach":"Beach","birthday":"BirthDay","devil'sfollower":"Devil'sFollower","warmhappytown":"WarmHappyTown","bgm_g3_bravemarch":"bgm_g3_BraveMarch","bgm_g3_corale":"bgm_g3_Corale","bgm_g3_exodus":"bgm_g3_Exodus"},"sfx":{"fountain":"Fountain","manycrow":"ManyCrow","sfx_bam2":"SFX_Bam2","sfx_bam3":"SFX_Bam3","sfx_bam4":"SFX_Bam4","sfx_battle":"SFX_Battle","sfx_bird":"SFX_Bird","sfx_bird2":"SFX_Bird2","sfx_bite":"SFX_Bite","sfx_bite2":"SFX_Bite2","sfx_bleak":"SFX_Bleak","sfx_blood1":"SFX_Blood1","sfx_boke":"SFX_Boke","sfx_boke2":"SFX_Boke2","sfx_boke3":"SFX_Boke3","sfx_boke4":"SFX_Boke4","sfx_boots":"SFX_Boots","sfx_break":"SFX_Break","sfx_breakingglass":"SFX_BreakingGlass","sfx_broken":"SFX_Broken","sfx_brokenglass":"SFX_BrokenGlass","sfx_bubble":"SFX_Bubble","sfx_burning":"SFX_Burning","sfx_camera":"SFX_Camera","sfx_card1":"SFX_Card1","sfx_card2":"SFX_Card2","sfx_card3":"SFX_Card3","sfx_cat":"SFX_Cat","sfx_celouneige":"SFX_Celouneige","sfx_cheer":"SFX_Cheer","sfx_click":"SFX_Click","sfx_clock":"SFX_Clock","sfx_computer":"SFX_Computer","sfx_crowded":"SFX_Crowded","sfx_crumble":"SFX_Crumble","sfx_cutesound1":"SFX_CuteSound1","sfx_cutestep":"SFX_CuteStep","sfx_dash":"SFX_Dash","sfx_ding":"SFX_Ding","sfx_dive":"SFX_Dive","sfx_dive2":"SFX_Dive2","sfx_doorchime":"SFX_DoorChime","sfx_doorclosed":"SFX_DoorClosed","sfx_dooropen":"SFX_DoorOpen","sfx_doubleclick":"SFX_DoubleClick","sfx_drink":"SFX_Drink","sfx_drum":"SFX_Drum","sfx_fall":"SFX_Fall","sfx_fallsword":"SFX_FallSword","sfx_falldown":"SFX_Falldown","sfx_falldown2":"SFX_Falldown2","sfx_falldown3":"SFX_Falldown3","sfx_fast":"SFX_Fast","sfx_fingersnap":"SFX_FingerSnap","sfx_fireworks":"SFX_Fireworks","sfx_fireworks2":"SFX_Fireworks2","sfx_flick":"SFX_Flick","sfx_forestwalk":"SFX_Forestwalk","sfx_fuse":"SFX_Fuse","sfx_gun1":"SFX_Gun1","sfx_gun2":"SFX_Gun2","sfx_gun3":"SFX_Gun3","sfx_gun3_2":"SFX_Gun3_2","sfx_gun4":"SFX_Gun4","sfx_heal":"SFX_Heal","sfx_heartbeatonce":"SFX_HeartBeatOnce","sfx_heartbeat":"SFX_Heartbeat","sfx_hug":"SFX_Hug","sfx_hungry":"SFX_Hungry","sfx_kick":"SFX_Kick","sfx_kickdoor":"SFX_KickDoor","sfx_kill":"SFX_Kill","sfx_knocking":"SFX_Knocking","sfx_koong":"SFX_Koong","sfx_koong2":"SFX_Koong2","sfx_levelup":"SFX_Levelup","sfx_lunatic":"SFX_Lunatic","sfx_magic1":"SFX_Magic1","sfx_magic2":"SFX_Magic2","sfx_magicfire":"SFX_MagicFire","sfx_mail":"SFX_Mail","sfx_monster":"SFX_Monster","sfx_monster2":"SFX_Monster2","sfx_monster3":"SFX_Monster3","sfx_monster4":"SFX_Monster4","sfx_monster5":"SFX_Monster5","sfx_noise":"SFX_Noise","sfx_nyut":"SFX_Nyut","sfx_opendoor1":"SFX_Opendoor1","sfx_opendoor2":"SFX_Opendoor2","sfx_paper":"SFX_Paper","sfx_piano":"SFX_Piano","sfx_punch":"SFX_Punch","sfx_punchwind":"SFX_PunchWind","sfx_quake":"SFX_Quake","sfx_quiz":"SFX_Quiz","sfx_quizo":"SFX_QuizO","sfx_quizx":"SFX_QuizX","sfx_runaway":"SFX_RunAway","sfx_running":"SFX_Running","sfx_scenechange":"SFX_SceneChange","sfx_scratch":"SFX_Scratch","sfx_scream":"SFX_Scream","sfx_seaside":"SFX_Seaside","sfx_shield":"SFX_Shield","sfx_shinning":"SFX_Shinning","sfx_shinning2":"SFX_Shinning2","sfx_shinning3":"SFX_Shinning3","sfx_shoesbreak":"SFX_ShoesBreak","sfx_shuk":"SFX_Shuk","sfx_slap":"SFX_Slap","sfx_slash":"SFX_Slash","sfx_slash2":"SFX_Slash2","sfx_specialmove":"SFX_SpecialMove","sfx_squeeze":"SFX_Squeeze","sfx_standup":"SFX_StandUp","sfx_stone":"SFX_Stone","sfx_stringinstrument":"SFX_StringInstrument","sfx_sword":"SFX_Sword","sfx_sword2":"SFX_Sword2","sfx_sword3":"SFX_Sword3","sfx_sword4":"SFX_Sword4","sfx_symbals":"SFX_Symbals","sfx_teleport":"SFX_Teleport","sfx_tensiondown":"SFX_TensionDown","sfx_timer":"SFX_Timer","sfx_timpani":"SFX_Timpani","sfx_trumpet":"SFX_Trumpet","sfx_tsukkomi":"SFX_Tsukkomi","sfx_walk":"SFX_Walk","sfx_walksnow":"SFX_WalkSnow","sfx_wind":"SFX_Wind","sfx_wind2":"SFX_Wind2","sfx_applause":"SFX_applause","sfx_gogogo":"SFX_gogogo","trainambience":"TrainAmbience"}};
+const audioFile=(kind,name)=>AUDIO_FILES[kind][String(name||'').trim().toLowerCase()]||null;
+let bgmFadeInTimer=0;
+function fadeInBgm(audio,seconds){
+ clearInterval(bgmFadeInTimer);const t0=performance.now();audio.volume=0;
+ bgmFadeInTimer=setInterval(()=>{
+  if(bgmAudio!==audio){clearInterval(bgmFadeInTimer);bgmFadeInTimer=0;return}
+  const r=Math.min(1,(performance.now()-t0)/(seconds*1000));
+  try{audio.volume=masterVolume*r}catch(e){}
+  if(r>=1){clearInterval(bgmFadeInTimer);bgmFadeInTimer=0}
+ },50);
+}
+function stopSfx(){sfxAudios.forEach(a=>{try{a.pause();a.currentTime=0}catch(e){}});sfxAudios=[]}
+function playBgmFile(folder,file,fadeIn){
+ const key=file.toLowerCase();
+ if(bgmKey===key&&bgmAudio&&!bgmAudio.paused)return;
+ clearInterval(bgmFadeInTimer);bgmFadeInTimer=0;
+ if(bgmAudio){try{bgmAudio.pause();bgmAudio.currentTime=0}catch(e){}}
+ const fade=Number(fadeIn)>0?Math.min(30,Number(fadeIn)):0;
+ bgmKey=key;bgmAudio=new Audio('./'+folder+'/'+encodeURIComponent(file)+'.wav');
+ bgmAudio.volume=fade?0:masterVolume;bgmAudio.loop=true;bgmAudio.preload='auto';
+ const audio=bgmAudio;audio.play().catch(e=>console.warn('BGM playback blocked or unavailable:',file,e));
+ if(fade)fadeInBgm(audio,fade);
+}
+function playSfxFile(file){
+ const audio=new Audio();audio.src='./SFX/'+encodeURIComponent(file)+'.wav';audio.preload='auto';audio.loop=false;audio.volume=masterVolume*sfxVolume;sfxAudios.push(audio);
+ const cleanup=()=>{sfxAudios=sfxAudios.filter(a=>a!==audio)};
+ audio.addEventListener('ended',cleanup,{once:true});
+ audio.addEventListener('error',()=>{console.warn('SFX file failed to load:',audio.currentSrc||audio.src,audio.error);cleanup()},{once:true});
+ audio.play().catch(e=>console.warn('SFX playback failed:',file,audio.src,e));
+}
+// opts.bgm: true = G step (looping), false = S step (one-shot), undefined = decide by file table.
+function audioCommand(value,opts){
+ opts=opts||{};const name=String(value||'').trim();
+ if(!name||name.toLowerCase()==='black'){if(bgmAudio){try{bgmAudio.pause();bgmAudio.currentTime=0}catch(e){}bgmAudio=null}bgmKey='';return}
+ const bgmFile=audioFile('bgm',name),sfxFile=audioFile('sfx',name);
+ if(opts.bgm===true||(opts.bgm===undefined&&bgmFile&&!sfxFile)){
+  if(bgmFile)playBgmFile('BGM',bgmFile,opts.fadeIn);else if(sfxFile)playBgmFile('SFX',sfxFile,opts.fadeIn);else console.warn('BGM file not found:',name);
+  return;
+ }
+ if(sfxFile)playSfxFile(sfxFile);else console.warn('SFX file not found:',name);
+}
+function audioCommandLegacy(value){const name=String(value||'').trim();if(!name||name.toLowerCase()==='black'){if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0;bgmAudio=null}bgmKey='';return}if(/^sfx_/i.test(name)){const audio=new Audio();audio.src='./SFX/'+encodeURIComponent(name)+'.wav';audio.preload='auto';audio.loop=false;audio.volume=masterVolume*sfxVolume;sfxAudios.push(audio);const cleanup=()=>{sfxAudios=sfxAudios.filter(a=>a!==audio)};audio.addEventListener('ended',cleanup,{once:true});audio.addEventListener('error',()=>{console.warn('SFX file failed to load:',audio.currentSrc||audio.src,audio.error);cleanup()},{once:true});audio.play().catch(e=>console.warn('SFX playback failed:',name,audio.src,e));return}if(/^bgm_/i.test(name)||/^birthday$/i.test(name)){const file=BGM_ALIAS[name.toLowerCase()]||name,key=file.toLowerCase();if(bgmKey===key&&bgmAudio&&!bgmAudio.paused)return;if(bgmAudio){bgmAudio.pause();bgmAudio.currentTime=0}bgmKey=key;bgmAudio=new Audio('./BGM/'+encodeURIComponent(file)+'.wav');bgmAudio.volume=masterVolume;bgmAudio.loop=true;bgmAudio.preload='auto';bgmAudio.play().catch(e=>console.warn('BGM playback blocked or unavailable:',file,e));}}
+const bgmFading=new Set();
+function stopFadingBgm(){bgmFading.forEach(f=>{clearInterval(f.timer);try{f.audio.pause();f.audio.currentTime=0}catch(e){}});bgmFading.clear()}
+function stopBgmWithFade(seconds){
+ const audio=bgmAudio;
+ bgmAudio=null;bgmKey='';
+ if(!audio)return;
+ const fade=Math.max(0,Math.min(30,Number(seconds)||0));
+ if(fade<=0){try{audio.pause();audio.currentTime=0}catch(e){}return}
+ const from=audio.volume,t0=performance.now(),entry={audio,timer:0};
+ entry.timer=setInterval(()=>{
+  const r=Math.min(1,(performance.now()-t0)/(fade*1000));
+  try{audio.volume=Math.max(0,from*(1-r))}catch(e){}
+  if(r>=1){clearInterval(entry.timer);bgmFading.delete(entry);try{audio.pause();audio.currentTime=0}catch(e){}}
+ },50);
+ bgmFading.add(entry);
+}
+function restoreStoryBgm(){const name=String(sc.bgm||'').trim();if(!name){if(bgmAudio&&!bgmKey.startsWith('home:'))stopBgmWithFade(0);return}const lower=name.toLowerCase();if(lower==='black'){if(bgmKey)audioCommand(name);return}const target=(BGM_ALIAS[lower]||name).toLowerCase();if(bgmKey!==target||!bgmAudio||bgmAudio.paused)audioCommand(name,{bgm:true})}
 function start(){clearTimeout(tmr);stopAudio();$('#im').innerHTML='';$('#guideModal').classList.remove('on');const guide=DB.S[cur]?.sm||'';$('#guideBtn').hidden=!guide;$('#guideText').textContent=guide;$('#end').style.display=$('#lg').style.display=$('#cho').style.display='none';sc={bg:'',ch:{},ord:[],ov:null,cur:0,spk:null,log:[],bgm:'',centerImage:null,pendingBackgrounds:[],deferredBackgroundIndices:[],backgroundQueueReady:false,currentLine:null};renderCenterImage(0);stack=[[DB.S[cur].st,0]];hist=[];total=cntT(DB.S[cur].st)||1;bg();rch();ovr();step()}
 const cntT=st=>st.reduce((a,x)=>a+(x[0]=='T'?1:x[0]=='Q'?1+Math.max(0,...x[2].map(cntT)):0),0);
 let centerImageRevision=0,centerImageFadeTimer=0,centerImageRotationTimer=0,centerQuakeRevision=0;
@@ -588,7 +646,7 @@ function renderCenterImage(fadeSeconds=0){
  layer.replaceChildren();
  if(!state?.name)return;
  const fade=centerEffectSeconds(fadeSeconds),angle=Number.isFinite(Number(state.angle))?Number(state.angle):0;
- const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';
+ const image=new Image();image.alt=state.name;image.draggable=false;image.decoding='async';image.style.position='absolute';image.style.left='50%';image.style.top='50%';image.style.width='82%';image.style.height='82%';image.style.maxWidth='none';image.style.maxHeight='none';image.style.objectFit='contain';
  image.style.transition='opacity '+fade+'s ease, transform 0.3s ease';
  image.style.opacity=fade>0?'0':'1';
  image.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
@@ -643,7 +701,7 @@ function ex(s){const k=s[0];
  else if(k=='IM'){const box=$('#im');box.innerHTML='';const img=new Image();img.alt=s[1]||'';img.src='./BirthdayUI/'+encodeURIComponent(s[1])+'.png';img.onerror=()=>{console.warn('Story image failed to load:',img.src);img.remove()};box.append(img)}else if(k=='CI')showCenterImage(s[1],s[2]);else if(k=='CX')hideCenterImage(s[1]);else if(k=='CQ')quakeStoryStage(s[1]);else if(k=='CR')rotateCenterImage(s[1],s[2]);else if(k=='X'){delete sc.ch[s[1]];sc.ord=sc.ord.filter(x=>x!=s[1]);rch()}else if(k=='XA'){sc.ch={};sc.ord=[];rch()}
  else if(k=='E'){if(sc.ch[s[1]])sc.ch[s[1]].e=s[2];rch()}else if(k=='P'){if(sc.ch[s[1]]){sc.ch[s[1]].p=s[2];rch()}}
  
- else if(k=='K'){sc.cur=s[1];$('#cur').style.opacity=s[1]}else if(k=='G'){sc.bgm=s[1];audioCommand(s[1])}else if(k=='S'){audioCommand(s[1])}
+ else if(k=='K'){sc.cur=s[1];$('#cur').style.opacity=s[1]}else if(k=='G'){sc.bgm=s[1];audioCommand(s[1],{bgm:true,fadeIn:s[2]})}else if(k=='GS'){sc.bgm='';stopBgmWithFade(s[1])}else if(k=='S'){audioCommand(s[1],{bgm:false})}else if(k=='SX'){stopSfx()}
  else if(k=='Z'){sc.ov={c:'l',t:'⚔ 장면 전환\n'+(s[1]||'')};snap(['O']);ovr();pause();return 1}
  return 0}
 function pause(){$('#tx').textContent='';$('#nm').style.display='none';$('#nx').style.display='';aut()}
