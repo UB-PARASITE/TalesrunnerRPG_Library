@@ -605,7 +605,7 @@ function audioCommand(value,opts){
  if(!name||name.toLowerCase()==='black'){if(bgmAudio){try{bgmAudio.pause();bgmAudio.currentTime=0}catch(e){}bgmAudio=null}bgmKey='';return}
  const bgmFile=audioFile('bgm',name),sfxFile=audioFile('sfx',name);
  if(opts.bgm===true||(opts.bgm===undefined&&bgmFile&&!sfxFile)){
-  if(bgmFile)playBgmFile('BGM',bgmFile,opts.fadeIn);else if(sfxFile)playBgmFile('SFX',sfxFile,opts.fadeIn);else console.warn('BGM file not found:',name);
+  if(bgmFile)playBgmFile('BGM',bgmFile,opts.fadeIn);else if(sfxFile)playBgmFile('SFX',sfxFile,opts.fadeIn);else{stopBgmWithFade(0);console.warn('BGM file not found:',name)}
   return;
  }
  if(sfxFile)playSfxFile(sfxFile);else console.warn('SFX file not found:',name);
